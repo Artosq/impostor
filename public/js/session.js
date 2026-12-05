@@ -138,6 +138,7 @@ function handleBack() {
     // okno z pytaniem (askConfirm / paczka w sklepie): "wstecz" = "nie"
     const ask = document.querySelector('.ask-overlay');
     if (ask) return ask.click(), true;
+    if (!byId('more-menu').classList.contains('hidden')) return closeMoreMenu(), true;
     if (isOpen('rules')) return closeRules(), true;
     if (isOpen('invite')) return closeInvite(), true;
     if (isOpen('guess')) return closeGuess(), true;

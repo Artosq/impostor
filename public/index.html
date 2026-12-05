@@ -118,20 +118,31 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4H6v16h8"/><path d="M10 12h11M17 8l4 4-4 4"/></svg>
             <span class="corner-label">Na pewno?</span>
         </button>
-        <!-- Prawy róg: sklep (tylko menu, shop.js), dźwięk, zasady (tylko menu), instalacja (tylko menu) -->
+        <!-- Prawy róg: sklep, instalacja i "więcej" (tylko menu), dźwięk (poza menu - w menu jest w "więcej") -->
         <div class="corner-group">
             <button class="corner-btn corner-shop hidden" id="btn-shop" onclick="openShop()" title="Sklep" aria-label="Sklep">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>
             </button>
-            <button class="corner-btn corner-help" id="btn-sound" onclick="toggleSound()" title="Wycisz" aria-label="Wycisz">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="sound-on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="sound-off" d="M16 9l5 6M21 9l-5 6"/></svg>
-            </button>
-            <button class="corner-btn corner-help hidden" id="btn-rules" onclick="openRules()" title="Jak grać?" aria-label="Jak grać?">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .9-1 1.7V14"/><path d="M12 18h.01"/></svg>
-            </button>
             <button class="corner-btn corner-install hidden" id="btn-download" onclick="installApp()" title="Zainstaluj aplikację" aria-label="Zainstaluj aplikację">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>
             </button>
+            <button class="corner-btn corner-help" id="btn-sound" onclick="toggleSound()" title="Wycisz" aria-label="Wycisz">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="sound-on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="sound-off" d="M16 9l5 6M21 9l-5 6"/></svg>
+            </button>
+            <button class="corner-btn corner-help hidden" id="btn-more" onclick="toggleMoreMenu()" title="Więcej" aria-label="Więcej" aria-haspopup="true" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="19" cy="12" r="2.3"/></svg>
+            </button>
+            <div id="more-menu" class="more-menu hidden" role="menu">
+                <button class="more-item more-main" role="menuitem" onclick="closeMoreMenu(); openShareGame()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h3v-3"/></svg>Zaproś do gry
+                </button>
+                <button class="more-item" role="menuitem" onclick="closeMoreMenu(); openRules()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .9-1 1.7V14"/><path d="M12 18h.01"/></svg>Jak grać?
+                </button>
+                <button class="more-item" id="more-sound" role="menuitem" onclick="toggleSound(); renderMoreMenu()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="sound-on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="sound-off" d="M16 9l5 6M21 9l-5 6"/></svg>Dźwięk<span id="more-sound-state" class="more-tag"></span>
+                </button>
+            </div>
         </div>
         <!-- Instrukcja instalacji na iPhonie/iPadzie (Safari nie ma okna instalacji) - strzałka wskazuje przycisk "Udostępnij" -->
         <div id="install-help" class="install-help hidden" onclick="closeInstallHelp()">
@@ -190,6 +201,13 @@
                     </button>
                 </div>
                 <button class="btn-join" onclick="joinRoom()">Dołącz do Pokoju</button>
+                <!-- Zachęta do instalacji (app.js: updateInstallCard) - tylko gdy da się zainstalować; ✕ chowa na 3 dni -->
+                <div id="install-card" class="install-card hidden">
+                    <img src="icons/icon-192.png" width="36" height="36" alt="">
+                    <div class="install-card-text">Zainstaluj grę<span>+ odznaka <b>Stały bywalec</b></span></div>
+                    <button class="install-card-go" onclick="installApp()">Instaluj</button>
+                    <button class="install-card-close" onclick="snoozeInstallCard()" title="Ukryj" aria-label="Ukryj">✕</button>
+                </div>
                 <div id="rooms-list">
                     <!-- szkielet do pierwszej listy z serwera -->
                     <div class="room-skeleton" aria-hidden="true"><span class="skeleton sk-avatar"></span><span class="sk-lines"><span class="skeleton sk-line"></span><span class="skeleton sk-line sk-short"></span></span></div>
@@ -554,7 +572,8 @@
         <div class="picker-window invite-window">
             <div class="picker-title">— Zaproś do gry —</div>
             <div id="invite-qr" class="invite-qr"></div>
-            <div class="invite-code">Kod: <span id="invite-code"></span></div>
+            <div id="invite-code-row" class="invite-code">Kod: <span id="invite-code"></span></div>
+            <div id="invite-game-hint" class="invite-code invite-game-hint hidden">Zeskanuj aparatem,<br>żeby wejść do gry</div>
             <div id="invite-link" class="invite-link"></div>
             <button id="invite-copy" class="btn-join" onclick="copyInviteLink()">Kopiuj link</button>
             <button id="invite-share" class="btn-create hidden" onclick="shareInvite()">Udostępnij</button>

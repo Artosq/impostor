@@ -5897,3 +5897,103 @@ body[data-screen="screen-game"] #logo img, body[data-screen="screen-vote"] #logo
 @media (prefers-reduced-motion: reduce){
     .hint{ animation: none; }
 }
+
+/* ===== "WIĘCEJ" W MENU (app.js: toggleMoreMenu) - lista pod przyciskiem w prawym rogu ===== */
+.more-menu{
+    position: absolute;
+    top: 50px;
+    right: 0;
+    z-index: 30;
+    width: 220px;
+    padding: 6px;
+    border: 4px solid #111;
+    border-radius: 12px;
+    background: #262626;
+    box-shadow: 0 6px 0 #111, 0 10px 30px rgba(0, 0, 0, 0.6);
+    animation: pickerItemIn 0.2s ease-out;
+}
+.more-menu.hidden{ display: none; }
+.more-item{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: 11px 10px;
+    border: none;
+    border-radius: 8px;
+    background: none;
+    box-shadow: none;
+    color: #ddd;
+    font-family: inherit;
+    font-size: 0.72em;
+    letter-spacing: 1px;
+    text-align: left;
+    cursor: pointer;
+}
+.more-item:hover{ background: #303030; color: #fff; }
+.more-item + .more-item{ border-top: 2px solid #1d1d1d; border-radius: 0 0 8px 8px; }
+.more-item svg{ flex: none; width: 22px; height: 22px; color: #aaa; }
+.more-main{ color: #fff; }
+.more-main svg{ color: var(--secondary); }
+.more-tag{ margin-left: auto; color: #777; font-size: 0.85em; }
+.more-item .sound-off,
+.more-item.muted .sound-on{ display: none; }
+.more-item.muted .sound-off{ display: inline; }
+.invite-game-hint{ line-height: 1.5; }
+
+/* ===== KARTA "ZAINSTALUJ GRĘ" W MENU (app.js: updateInstallCard) ===== */
+.install-card{
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0 4px;
+    padding: 8px 10px;
+    border: 4px solid #111;
+    border-radius: 10px;
+    background: rgba(46, 204, 113, 0.1);
+    box-shadow: 0 4px 0 #111, inset 0 0 0 2px rgba(46, 204, 113, 0.3);
+    text-align: left;
+    animation: pickerItemIn 0.3s ease-out;
+}
+.install-card.hidden{ display: none; }
+.install-card img{ flex: none; width: 36px; height: 36px; border: 3px solid #111; border-radius: 9px; }
+.install-card-text{ flex: 1; min-width: 0; color: #fff; font-size: 0.7em; letter-spacing: 1px; }
+.install-card-text span{ display: block; margin-top: 3px; color: #8fcfa8; font-size: 0.8em; }
+.install-card-text b{ color: #f1c40f; font-weight: inherit; }
+.install-card-go{
+    flex: none;
+    width: auto;
+    margin: 0;
+    padding: 8px 10px;
+    border: 3px solid #111;
+    border-radius: 7px;
+    background: var(--secondary);
+    color: #111;
+    font-family: inherit;
+    font-size: 0.6em;
+    letter-spacing: 1px;
+    box-shadow: 0 3px 0 #111;
+    cursor: pointer;
+}
+.install-card-go:hover{ box-shadow: 0 0 14px var(--secondary), 0 3px 0 #111; }
+.install-card-go:active{ transform: translateY(2px); box-shadow: 0 1px 0 #111; }
+.install-card-close{
+    position: absolute;
+    top: -9px;
+    right: -9px;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    padding: 0;
+    border: 3px solid #111;
+    border-radius: 50%;
+    background: #333;
+    color: #999;
+    font-size: 0.55em;
+    line-height: 15px;
+    box-shadow: none;
+    cursor: pointer;
+}
+.install-card-close:hover{ color: #fff; }

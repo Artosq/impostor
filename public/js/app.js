@@ -854,15 +854,42 @@ const CONFIRM_LEAVE_SCREENS = ['screen-game', 'screen-vote'];   // w trakcie run
 const LEAVE_CONFIRM_MS = 3000;
 let leaveConfirmTimer = null;
 
+// "Więcej" w menu: zaproszenie do gry (kod QR do strony), zasady, dźwięk. Zamyka je kliknięcie obok, Esc i zmiana ekranu.
+function renderMoreMenu() {
+    byId('more-sound').classList.toggle('muted', sfx.isMuted());
+    byId('more-sound-state').textContent = sfx.isMuted() ? 'wył.' : 'wł.';
+}
+
+function toggleMoreMenu() {
+    const menu = byId('more-menu');
+    if (!menu.classList.contains('hidden')) return closeMoreMenu();
+    renderMoreMenu();
+    menu.classList.remove('hidden');
+    byId('btn-more').setAttribute('aria-expanded', 'true');
+}
+
+function closeMoreMenu() {
+    byId('more-menu').classList.add('hidden');
+    byId('btn-more').setAttribute('aria-expanded', 'false');
+}
+
+document.addEventListener('pointerdown', event => {
+    if (!byId('more-menu').classList.contains('hidden') && !event.target.closest('#more-menu, #btn-more')) closeMoreMenu();
+});
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMoreMenu(); });
+
 function updateCornerButtons() {
     resetLeaveConfirm();
     byId('btn-leave').classList.toggle('hidden', !ROOM_SCREENS.includes(currentScreen));
-    byId('btn-rules').classList.toggle('hidden', currentScreen !== 'screen-login');
+    byId('btn-more').classList.toggle('hidden', currentScreen !== 'screen-login');
+    closeMoreMenu();
     byId('btn-shop').classList.toggle('hidden', currentScreen !== 'screen-login');     // shop.js
-    byId('btn-sound').classList.toggle('hidden', currentScreen === 'screen-results');   // na wynikach zasłaniałby napis
+    // na wynikach zasłaniałby napis; w menu dźwięk jest w "więcej"
+    byId('btn-sound').classList.toggle('hidden', currentScreen === 'screen-results' || currentScreen === 'screen-login');
     if (typeof updateWakeLock === 'function') updateWakeLock();     // session.js
     byId('btn-download').classList.toggle('hidden', !(canInstall() && currentScreen === 'screen-login'));
-    byId('btn-download').classList.toggle('has-new', installOfferState().dismissed && canInstall());   // przypomnienie po "Nie teraz"
+    byId('btn-download').classList.toggle('has-new', installOfferState().dismissed && canInstall());
+    updateInstallCard();   // przypomnienie po "Nie teraz"
     byId('install-help').classList.add('hidden');
     if (currentScreen !== 'screen-results') closeInstallOffer();     // np. host od razu zaczął kolejną rundę
 }
@@ -924,6 +951,22 @@ async function installApp() {
     await installPrompt.userChoice;
     installPrompt = null;
     updateCornerButtons();
+}
+
+// Karta "Zainstaluj grę" w menu: widoczna, dopóki da się zainstalować. ✕ chowa ją na kilka dni
+// (zostaje zielony przycisk w rogu), po instalacji znika sama.
+const INSTALL_CARD_KEY = 'installCardHiddenUntil';
+const INSTALL_CARD_SNOOZE_MS = 3 * 24 * 60 * 60 * 1000;
+
+function updateInstallCard() {
+    let hiddenUntil = 0;
+    try { hiddenUntil = Number(localStorage.getItem(INSTALL_CARD_KEY)) || 0; } catch (e) { /* bez pamięci */ }
+    byId('install-card').classList.toggle('hidden', !(canInstall() && currentScreen === 'screen-login' && Date.now() > hiddenUntil));
+}
+
+function snoozeInstallCard() {
+    try { localStorage.setItem(INSTALL_CARD_KEY, String(Date.now() + INSTALL_CARD_SNOOZE_MS)); } catch (e) { /* bez pamięci */ }
+    updateInstallCard();
 }
 
 function closeInstallHelp() {

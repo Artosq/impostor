@@ -1,13 +1,15 @@
 // ZAPROSZENIA: okno z kodem QR, kopiowaniem linku i systemowym udostępnianiem (Messenger, WhatsApp, SMS...).
-// Link ma postać https://<strona>/1234 - serwer przekierowuje go do menu z wpisanym kodem.
+// Dwa rodzaje: do pokoju (link https://<strona>/1234 - serwer przekierowuje go do menu z wpisanym kodem)
+// i do samej gry z menu ("Więcej" -> "Zaproś do gry": link do strony głównej).
 // Ładowany po app.js (korzysta z byId, currentRoomCode, showError).
 
 const INVITE_CLOSE_MS = 250;           // długość animacji wyjścia okna (style.css)
 const COPIED_LABEL_MS = 1800;
 let qrLibrary = null;                  // biblioteka QR pobierana dopiero przy pierwszym otwarciu okna
+let inviteToGame = false;              // true: zaproszenie do samej gry (bez pokoju)
 
 function inviteLink() {
-    return `${location.origin}/${currentRoomCode}`;
+    return inviteToGame ? `${location.origin}/` : `${location.origin}/${currentRoomCode}`;
 }
 
 function loadQrLibrary() {
@@ -41,9 +43,22 @@ async function renderInviteQr(link) {
 
 function openInvite() {
     if (!currentRoomCode) return;
+    inviteToGame = false;
+    showInvite();
+}
+
+// Z menu: kod QR i link do strony gry - znajomi wchodzą i dołączają do pokoju kodem
+function openShareGame() {
+    inviteToGame = true;
+    showInvite();
+}
+
+function showInvite() {
     const link = inviteLink();
-    byId('invite-code').textContent = currentRoomCode;
-    byId('invite-link').textContent = link.replace(/^https?:\/\//, '');
+    byId('invite-code-row').classList.toggle('hidden', inviteToGame);
+    byId('invite-game-hint').classList.toggle('hidden', !inviteToGame);
+    if (!inviteToGame) byId('invite-code').textContent = currentRoomCode;
+    byId('invite-link').textContent = link.replace(/^https?:\/\//, '').replace(/\/$/, '');
     byId('invite-copy').textContent = 'Kopiuj link';
     byId('invite-share').classList.toggle('hidden', !navigator.share);
     byId('invite').classList.remove('hidden', 'closing');
