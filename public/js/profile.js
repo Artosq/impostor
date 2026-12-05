@@ -139,6 +139,7 @@ function formStrip(history) {
 
 // Pasek skuteczności: nazwa, procent i wypełnienie
 function rateBar(label, part, all, color = 'var(--secondary)') {
+    part = Math.min(part, all);      // starsze statystyki mogły liczyć głosy impostora - nie ponad 100%
     const row = createElement('div', 'stat-bar');
     const head = createElement('div', 'stat-bar-head');
     head.append(createElement('span', '', label), createElement('span', 'stat-bar-value', all ? `${Math.round(ratio(part, all) * 100)}%` : '–'));

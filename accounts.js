@@ -261,9 +261,17 @@ function claimReward(account, level) {
 }
 
 // DEWELOPER: wyczyszczenie ścieżki (odebrane nagrody i kupony), żeby przetestować odbieranie od nowa
-function resetPath(account) {
-    if (!account.dev) return false;
+function resetPath(account, devTools = false) {
+    if (!account.dev && !devTools) return false;
     account.profile.path = { claimed: {}, extra: [], trialUntil: 0, trialsUsed: 0, deals: {} };
+    scheduleSave(account);
+    return true;
+}
+
+// DEWELOPER: dodatkowe EXP do testów ścieżki (poziomy liczy ta sama funkcja co po rundzie)
+function devAddExp(account, amount, devTools = false) {
+    if (!account.dev && !devTools) return false;
+    Core.addExp(account.profile, amount);
     scheduleSave(account);
     return true;
 }
@@ -316,7 +324,7 @@ function welcome(account) {
 }
 
 module.exports = {
-    enabled, attach, detach, recordRound, importGuest, previewAnonymous, mergeAnonymous, markBadgesSeen, recordFeat, welcome, flushAll, refreshUnlocks, grantDev, setRewards, publicPath, claimReward, dealReward, pickReward, startTrial, resetPath,
+    enabled, attach, detach, recordRound, importGuest, previewAnonymous, mergeAnonymous, markBadgesSeen, recordFeat, welcome, flushAll, refreshUnlocks, grantDev, setRewards, publicPath, claimReward, dealReward, pickReward, startTrial, resetPath, devAddExp,
     // do testów
     verifyToken, loaded
 };

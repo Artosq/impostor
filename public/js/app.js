@@ -84,11 +84,13 @@ function startEntering(element) {
 function showScreen(screenId, instant = false) {
     const previous = currentScreen;
     currentScreen = screenId;
+    document.body.dataset.screen = screenId;     // np. START GRY przyklejony do dołu tylko w poczekalni (style.css)
     const changed = previous !== screenId;
 
     // poprzednie przejście jeszcze trwa - kończymy je od razu. Ten sam ekran drugi raz (np. poczekalnia pokazana
     // od razu po kliknięciu, a po chwili odpowiedź serwera) nie przerywa wygaszania - stary ekran znikał skokiem
     if (changed) document.querySelectorAll('.screen-leaving').forEach(finishLeaving);
+    if (changed) Hints.clear();      // dymek podpowiedzi należy do poprzedniego ekranu (hints.js)
 
     // Logo leży nad ekranami - przechodzi razem z nimi. Wcześniej pojawiało się i znikało
     // bez animacji, wpychając się w środek przejścia (cała karta podskakiwała)
@@ -321,6 +323,7 @@ function closeCustomize() {
 function customizeAvatar() {
     if (!avatarCatalog) return;     // katalog jeszcze się wczytuje
     customizeReturnScreen = currentScreen === 'screen-profile' ? 'screen-profile' : 'screen-login';
+    byId('btn-customize-back').textContent = customizeReturnScreen === 'screen-profile' ? 'Powrót do profilu' : 'Powrót do menu';
 
     renderCustomizeTabs();
     updateCustomizePreview();
@@ -1108,6 +1111,7 @@ function renderGameOptions(fresh = false) {
         element.classList.toggle('is-on', Boolean(roomOptions[element.dataset.option]));
         element.classList.toggle('option-locked', element.classList.contains('option-pack') && !roomHostPack);
     });
+    byId('options-list').querySelectorAll('.options-section-lock').forEach(lock => lock.classList.toggle('hidden', roomHostPack));
     const extra = roles.filter(option => roomOptions[option.id]).length;
     const count = byId('options-roles-count');
     if (count) count.textContent = `${extra} / ${roles.length}`;
@@ -1122,11 +1126,12 @@ function buildGameOptions(mode, options, roles) {
         if (option.color) element.style.setProperty('--option-color', option.color);
         // od razu u siebie (szybkie kliknięcia kilku opcji nie cofają się nawzajem), potem do serwera,
         // który i tak odsyła ustawienia pokoju wszystkim
+        // opcja z Pakietu Hosta: bez Pakietu kłódka zamiast kółka / obok przełącznika (style.css: .option-locked)
         if (option.hostPack) {
             element.classList.add('option-pack');
-            const badge = createElement('span', 'option-crown');
-            badge.innerHTML = PIX_CROWN_SVG;
-            element.append(badge);
+            const lock = createElement('span', 'option-padlock');
+            lock.innerHTML = PIX_LOCK_SVG;
+            element.append(lock);
         }
         element.onclick = () => {
             if (option.hostPack && !roomHostPack) return showError('Ta opcja jest w Pakiecie Hosta', true);
@@ -1138,7 +1143,7 @@ function buildGameOptions(mode, options, roles) {
     };
 
     // Zasady (bez dodatkowych graczy): wiersz z opisem i przełącznikiem
-    const rules = options.filter(option => !option.players).map(option => {
+    const ruleRow = option => {
         const row = prepare(createElement('div', 'option-row'), option);
         const text = createElement('div', 'option-text');
         text.append(createElement('div', 'option-name', option.name), createElement('div', 'option-description', option.description));
@@ -1146,21 +1151,34 @@ function buildGameOptions(mode, options, roles) {
         switcher.append(createElement('span', 'privacy-knob'));
         if (GameIcons.has(option.id)) row.append(GameIcons.element(option.id, 'option-icon'));      // icons.js
         row.append(text, switcher);
+        const lock = row.querySelector('.option-padlock');      // kłódka przy przełączniku
+        if (lock) row.append(lock);
         return row;
-    });
+    };
 
-    // Dodatkowe role: kafelki 2x2 z ikoną, krótkim opisem i kółkiem zaznaczenia
-    const tiles = roles.map(option => {
+    // Dodatkowe role: kafelki 2 w rzędzie z ikoną, krótkim opisem i kółkiem zaznaczenia
+    const roleTile = option => {
         const tile = prepare(createElement('div', 'option-tile'), option);
         tile.title = option.description;
         tile.append(createElement('span', 'option-check'), GameIcons.element(GameIcons.has(option.id) ? option.id : 'secret', 'option-tile-icon'),
             createElement('div', 'option-name', option.name), createElement('div', 'option-description', option.short || option.description));
         return tile;
-    });
+    };
+    // darmowe na górze, opcje z Pakietu Hosta razem w osobnej sekcji na dole
+    const rules = options.filter(option => !option.players && !option.hostPack).map(ruleRow);
+    const tiles = roles.filter(option => !option.hostPack).map(roleTile);
+    const packTiles = roles.filter(option => option.hostPack).map(roleTile);
+    const packRules = options.filter(option => !option.players && option.hostPack).map(ruleRow);
 
-    const section = (title, countId) => {
+    const section = (title, countId, lockIcon) => {
         const head = createElement('div', 'options-section');
-        head.append(createElement('span', '', title));
+        const label = createElement('span', '', title);
+        if (lockIcon) {
+            const lock = createElement('span', 'options-section-lock');
+            lock.innerHTML = PIX_LOCK_SVG;
+            label.prepend(lock);
+        }
+        head.append(label);
         if (countId) {
             const count = createElement('span');
             count.id = countId;
@@ -1175,8 +1193,13 @@ function buildGameOptions(mode, options, roles) {
         grid.append(...tiles);
         list.push(section('Dodatkowe role', 'options-roles-count'), grid);
     }
+    if (packTiles.length || packRules.length) {
+        const grid = createElement('div', 'option-tiles');
+        grid.append(...packTiles);
+        list.push(section('Z Pakietem Hosta', null, true), ...(packTiles.length ? [grid] : []), ...packRules);
+    }
     // wjazd po kolei: nagłówki, wiersze i kafelki
-    [...list.filter(element => !element.classList.contains('option-tiles')), ...tiles].forEach((element, i) => {
+    [...list.filter(element => !element.classList.contains('option-tiles')), ...tiles, ...packTiles].forEach((element, i) => {
         element.classList.add('picker-enter');
         element.style.animationDelay = `${i * 40}ms`;
     });
@@ -1295,11 +1318,57 @@ function renderCategoryPicker() {
         list.append(createElement('p', 'picker-empty', 'Brak takiej kategorii'));
     }
     if (mode.custom) list.append(createNewCategoryTile());
-    // paczki ze sklepu osobno, pod nagłówkiem
-    if (locked.length) list.append(createElement('div', 'picker-section', 'W sklepie'), ...locked);
+    // paczki ze sklepu osobno, pod nagłówkiem; bez wyszukiwania na górze kafelek "+N w sklepie", który do nich przewija
+    if (locked.length) {
+        const section = createElement('div', 'picker-section', 'W sklepie');
+        if (!query) list.append(createMoreCategoriesTile(locked, section));
+        list.append(section, ...locked);
+    }
+}
+
+// Kafelek "+13 W sklepie" (zaraz po "Nowej kategorii"): ile płatnych paczek czeka i kilka przykładów
+function createMoreCategoriesTile(locked, section) {
+    const tile = createElement('button', 'category-card category-more');
+    const names = locked.map(t => t.querySelector('.category-name').textContent);
+    const text = createElement('div', 'category-text');
+    text.append(
+        createElement('div', 'category-name', 'W sklepie'),
+        createElement('div', 'category-description', names.slice(0, 3).join(', ') + (names.length > 3 ? '…' : ''))
+    );
+    tile.append(createElement('div', 'category-more-count', `+${locked.length}`), text);
+    tile.onclick = () => section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return tile;
 }
 
 const PICKER_CLOSE_MS = 250;    // długość animacji wyjścia w style.css
+
+// Pytanie w stylu gry zamiast systemowego confirm() (białe okienko z adresem strony).
+// Zwraca Promise<boolean>. danger: czerwony przycisk przy akcjach, których nie da się cofnąć
+function askConfirm({ title, text, yes, no = 'Anuluj', danger = false }) {
+    return new Promise(resolve => {
+        const old = byId('ask-confirm');
+        if (old) old.click();                       // poprzednie pytanie = "nie"
+        const overlay = createElement('div', 'picker-overlay ask-overlay');
+        overlay.id = 'ask-confirm';
+        const onKey = event => { if (event.key === 'Escape') done(false); };
+        const done = answer => {
+            overlay.remove();
+            document.removeEventListener('keydown', onKey);
+            resolve(answer);
+        };
+        overlay.onclick = event => { if (event.target === overlay) done(false); };
+        const box = createElement('div', 'picker-window ask-window');
+        box.append(createElement('div', 'picker-title', `— ${title} —`), createElement('p', 'ask-text', text));
+        const yesButton = createElement('button', danger ? 'btn-end' : 'btn-join', yes);
+        yesButton.onclick = () => done(true);
+        const noButton = createElement('button', 'btn-secondary', no);
+        noButton.onclick = () => done(false);
+        box.append(yesButton, noButton);
+        overlay.append(box);
+        document.body.append(overlay);
+        document.addEventListener('keydown', onKey);
+    });
+}
 
 // Zablokowana paczka haseł: najpierw pytamy - ze sklepu wraca się do pokoju (shop.js: shopReturnScreen)
 function askOpenShop(name, product) {
@@ -1394,11 +1463,11 @@ function createElement(tag, className, text) {
     return element;
 }
 
-// Wpis listy pokoi z serwera: [kod, stan, liczba graczy, nick hosta, awatar hosta, [awatary graczy]]
-const MAX_ROOM_PLAYERS = 16;    // jak MAX_PLAYERS w server.js
+// Wpis listy pokoi z serwera: [kod, stan, liczba graczy, nick hosta, awatar hosta, [awatary graczy], limit graczy]
+const MAX_ROOM_PLAYERS = 16;    // jak MAX_PLAYERS w server.js - gdy serwer nie przysłał limitu pokoju
 const LIST_FULL = 1, LIST_PLAYING = 2;
 
-function createRoomRow([code, state, playerCount, hostName, hostCode, playerCodes]) {
+function createRoomRow([code, state, playerCount, hostName, hostCode, playerCodes, limit]) {
     const joinable = state !== LIST_FULL && state !== LIST_PLAYING;
     const row = createElement('div', 'room-row');
 
@@ -1429,7 +1498,7 @@ function createRoomRow([code, state, playerCount, hostName, hostCode, playerCode
         row.classList.add('locked');
     }
 
-    row.append(hostAvatar, info, createElement('div', 'room-row-count', `${playerCount}/${MAX_ROOM_PLAYERS}`));
+    row.append(hostAvatar, info, createElement('div', 'room-row-count', `${playerCount}/${limit || MAX_ROOM_PLAYERS}`));
     return row;
 }
 
@@ -1541,6 +1610,7 @@ function renderLobby(room) {
         if (current !== element) list.insertBefore(element, current || null);
     });
     fitPlayerTags(list);
+    Hints.onLobby(isHost);          // hints.js - pierwszy raz: jak zaprosić znajomych
 }
 
 // Skórka karty roli (dodatek ze ścieżki / sklepu - widzi ją tylko właściciel karty)
@@ -1582,6 +1652,7 @@ function renderHostPackBar(room) {
         bar.append(box, button);
         return;
     }
+    bar.classList.remove('hidden');     // gospodarz ma Pakiet albo darmowy wieczór
     bar.classList.toggle('trial', Boolean(perks.trialUntil));
     const text = perks.trialUntil
         ? ['Darmowy wieczór z Pakietem Hosta', `Nagroda ze ścieżki · zostało ${formatLeft(perks.trialUntil - Date.now())}`]
@@ -1749,9 +1820,9 @@ function togglePrivacy() {
 }
 
 function kickPlayer(player) {
-    if (confirm(`Wyrzucić gracza ${player.name}? Nie będzie mógł wrócić do tego pokoju.`)) {
-        socket.emit('kick_player', { roomCode: currentRoomCode, targetId: player.id });
-    }
+    askConfirm({ title: 'Wyrzucić?', text: `${player.name} wyleci z pokoju i nie wróci już do niego.`, yes: 'Wyrzuć', danger: true }).then(ok => {
+        if (ok) socket.emit('kick_player', { roomCode: currentRoomCode, targetId: player.id });
+    });
 }
 
 function playAgain() {
@@ -1807,7 +1878,8 @@ function startGame() {
 }
 
 function castVote() {
-    if (confirm("Zacząć głosowanie?")) socket.emit('cast_vote', currentRoomCode);
+    askConfirm({ title: 'Głosowanie', text: 'Zacząć głosowanie? Wszyscy przejdą do wybierania impostora.', yes: 'Zacznij głosowanie', no: 'Jeszcze nie', danger: true })
+        .then(ok => { if (ok) socket.emit('cast_vote', currentRoomCode); });
 }
 
 // Nowe hasło / pytanie dla wszystkich (ktoś nie zna hasła, pytanie nie pasuje do grupy) - role zostają
@@ -1823,11 +1895,14 @@ function updateSkipButton(data) {
 }
 
 function skipContent() {
-    if (confirm(`Wylosować nowe ${SKIP_CONTENT[skipMode]} dla wszystkich?`)) socket.emit('skip_content', currentRoomCode);
+    const what = SKIP_CONTENT[skipMode];
+    askConfirm({ title: `Nowe ${what}`, text: `Wylosować nowe ${what} dla wszystkich? Role zostają bez zmian.`, yes: 'Losuj' })
+        .then(ok => { if (ok) socket.emit('skip_content', currentRoomCode); });
 }
 
 function endGame() {
-    if (confirm("Zakończyć grę?")) socket.emit('end_game', currentRoomCode);
+    askConfirm({ title: 'Koniec głosowania', text: 'Zakończyć głosowanie i pokazać wyniki?', yes: 'Pokaż wyniki', no: 'Jeszcze nie', danger: true })
+        .then(ok => { if (ok) socket.emit('end_game', currentRoomCode); });
 }
 
 function voteOn(selectedTile, maxVotes, playerId) {
@@ -1970,6 +2045,7 @@ function renderVoteTiles(vote) {
 
     selectedPlayers = [];
     voteDisplay.replaceChildren();
+    voteDisplay.classList.toggle('many', vote.players.length > 4);    // więcej osób - 3 kafelki w rzędzie (style.css)
 
     vote.players.forEach(p => {
         const tile = document.createElement('div');
@@ -2018,6 +2094,14 @@ function lockEndButton(lockMs) {
     clearInterval(endLockTimer);
     endLockTimer = setInterval(tick, 200);
     tick();
+}
+
+// START GRY przyklejony do dołu (sticky, bottom: -1px): gdy wystaje o piksel poza dół ekranu, jest przyklejony
+if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+        const stuck = entry.intersectionRatio < 1 && entry.boundingClientRect.bottom > window.innerHeight - 2;
+        byId('host-start').classList.toggle('stuck', stuck);
+    }, { threshold: [1] }).observe(byId('host-start'));
 }
 
 function setHostControls(isHost) {
@@ -2134,7 +2218,7 @@ function renderResultVotes(results) {
         if (roleTag) tags.push(roleTag);
         if (kickedIds.includes(p.id)) {
             row.classList.add('res-vote-kicked');
-            tags.push('Wyrzucony');
+            tags.push('Wyrzucenie');
         }
         if (tags.length) who.append(createElement('div', 'res-vote-tag', tags.join(' · ')));
 
@@ -2196,7 +2280,7 @@ function showResults(results) {
     // ten sam moment co zrzucenie przebrania przez impostora na awatarze
     if (results.impostors.length > 0) resultsTimers.push(setTimeout(() => sfx.play('reveal'), REVEAL_DELAY_MS));
     byId('res-summary').textContent = mode.resultSummary(results);
-    byId('res-player-status').textContent = wasIKicked ? 'Zostałeś zabity!' : 'Przeżyłeś!';
+    byId('res-player-status').textContent = wasIKicked ? 'Odpadasz!' : 'Udało się przeżyć!';
 
     byId('res-mode-sections').replaceChildren(...mode.resultSections(results));
 
@@ -2328,6 +2412,7 @@ socket.on('game_start', (data) => {
     updateSkipButton(data);
     if (data.countdown) startCountdown();
     else if (!restored) sfx.play('roundStart');
+    if (!restored) Hints.onGame(data);      // hints.js - kto zaczyna, rola specjalna, tryb Pytania
     if (data.skipped) showError(`Host wylosował nowe ${SKIP_CONTENT[data.mode] || 'zadanie'} - sprawdź kartę`, true);
     socket.emit('check_host', currentRoomCode);
 });
@@ -2339,6 +2424,7 @@ socket.on('start_vote', (vote) => {
     if (!restored) sfx.play('voteStart');
     noteVote(vote);             // profile.js - odpowiedzi w "Kto z nas" do statystyk
     renderVoteTiles(vote);
+    if (!restored) Hints.onVote();          // hints.js - jak głosować, ostatnia szansa impostora
 });
 
 socket.on('vote_status', renderVoteStatus);

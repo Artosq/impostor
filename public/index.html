@@ -236,6 +236,7 @@
                     </button>
                 </div>
 
+                <!-- START GRY: przykleja się do dołu ekranu, gdy poczekalnia jest dłuższa niż ekran (style.css, app.js) -->
                 <div id="host-start" class="hidden">
                     <button id="btn-start" class="btn-start" onclick="startGame()">START GRY</button>
                 </div>
@@ -367,7 +368,7 @@
                 <div id="customize-options">
                     <div class="customize-category" id="customize-list"></div>
                 </div>
-                <button class="btn-join" onclick="closeCustomize()">Powrót -></button>
+                <button class="btn-join" id="btn-customize-back" onclick="closeCustomize()">Powrót do menu</button>
             </div>
 
             <!-- Strona gracza: statystyki, odznaki, historia (profile.js) -->
@@ -392,8 +393,9 @@
                 <button id="account-chip" class="account-chip hidden" onclick="openLogin()"></button>
                 <div id="profile-tabs" class="profile-tabs"></div>
                 <div id="profile-content" class="profile-content"></div>
+                <button class="profile-more" onclick="byId('profile-content').scrollBy({ top: 220, behavior: 'smooth' })" aria-label="Przewiń w dół">▼ więcej</button>
                 <p id="profile-account" class="profile-account">Gość - postęp zapisany w tej przeglądarce.</p>
-                <button class="btn-join" onclick="closeProfile()">Powrót do menu -></button>
+                <button class="btn-join" onclick="closeProfile()">Powrót do menu</button>
             </div>
 
             <!-- Ścieżka nagród (path.js): każdy poziom = nagroda -->
@@ -404,7 +406,7 @@
                 <div id="path-voucher" class="path-voucher hidden"></div>
                 <div id="path-list" class="path-list"></div>
                 <p id="path-next" class="shop-sub path-next"></p>
-                <button class="btn-join" onclick="closePath()">Powrót do menu -></button>
+                <button class="btn-join" onclick="closePath()">Powrót do menu</button>
             </div>
 
             <!-- Sklep: Pakiet Hosta, Wspierający, zestawy wyglądu, paczki haseł (shop.js, płatności: payments.js) -->
@@ -412,7 +414,7 @@
                 <h1 class="shop-title">Sklep</h1>
                 <div id="shop-tabs" class="profile-tabs shop-tabs"></div>
                 <div id="shop-content" class="shop-content"></div>
-                <button class="btn-join" id="btn-shop-back" onclick="closeShop()">Powrót do menu -></button>
+                <button class="btn-join" id="btn-shop-back" onclick="closeShop()">Powrót do menu</button>
             </div>
 
             <!-- Szczegóły Pakietu Hosta (shop.js) - osobny ekran, żeby działało przejście -->
@@ -422,7 +424,8 @@
                 <div id="shop-host-content" class="shop-content shop-host-content"></div>
                 <div class="shop-price"><b id="shop-host-price">19,99 zł</b><span>na zawsze</span></div>
                 <button id="shop-host-buy" class="shop-buy shop-buy-gold shop-buy-wide" onclick="shopBuy('host')">Kup Pakiet Hosta</button>
-                <button class="btn-join" onclick="closeHostPack()">Powrót do sklepu -></button>
+                <p class="shop-once">Płacisz raz - zestaw zostaje na zawsze</p>
+                <button id="shop-detail-back" class="btn-join" onclick="closeHostPack()">Powrót do sklepu</button>
             </div>
 
             <!-- Ekran edytora własnej kategorii (otwierany z okna kategorii) -->
@@ -440,7 +443,7 @@
                     <p id="editor-status" class="editor-status"></p>
                     <button class="btn-join" onclick="saveCategoryEditor()">Zapisz i wybierz</button>
                     <button id="editor-delete" class="btn-end" onclick="deleteCategoryEditor()">Usuń kategorię</button>
-                    <button onclick="closeCategoryEditor()">Wróć do listy</button>
+                    <button class="btn-secondary" onclick="closeCategoryEditor()">Wróć do listy</button>
                 </div>
 
                 <!-- Wklejanie wielu haseł naraz -->
@@ -572,7 +575,7 @@
         </div>
     </div>
 
-    <!-- Zasady gry w 3 obrazkach -->
+    <!-- Zasady gry w 5 scenkach (rules.js) -->
     <div id="rules" class="picker-overlay hidden" onclick="if (event.target === this) closeRules()">
         <div class="picker-window rules-window">
             <div class="picker-title">— Jak grać —</div>
@@ -611,6 +614,7 @@
     <script src="js/rewards.js" defer></script>
     <script src="js/profileStore.js" defer></script>
     <script src="js/auth.js" defer></script>
+    <script src="js/hints.js" defer></script>
     <script src="js/app.js" defer></script>
     <script src="js/inventory.js" defer></script>
     <script src="js/cosmetics.js" defer></script>

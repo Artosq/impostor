@@ -40,12 +40,19 @@ const BUNDLES = {
 const PRODUCTS = {
     host: { name: 'Pakiet Hosta', price: 1999, items: ['host'] },
     supporter: { name: 'Wspierający', price: 999, items: ['supporter'] },
+    'cat-people': { name: 'Paczka haseł: Osoby', price: 499, items: ['cat:people'] },
+    'cat-countries': { name: 'Paczka haseł: Kraje', price: 499, items: ['cat:countries'] },
     'cat-movies': { name: 'Paczka haseł: Seriale', price: 499, items: ['cat:movies'] },
     'cat-poland': { name: 'Paczka haseł: Polska', price: 499, items: ['cat:poland'] },
     'cat-heroes': { name: 'Paczka haseł: Superbohaterowie', price: 499, items: ['cat:heroes'] },
     'cat-food': { name: 'Paczka haseł: Jedzenie', price: 499, items: ['cat:food'] },
     'cat-history': { name: 'Paczka haseł: Historia', price: 499, items: ['cat:history'] },
     'cat-animals': { name: 'Paczka haseł: Zwierzęta', price: 499, items: ['cat:animals'] },
+    'cat-jobs': { name: 'Paczka haseł: Zawody', price: 499, items: ['cat:jobs'] },
+    'cat-places': { name: 'Paczka haseł: Miejsca', price: 499, items: ['cat:places'] },
+    'cat-sport': { name: 'Paczka haseł: Sport', price: 499, items: ['cat:sport'] },
+    'cat-music': { name: 'Paczka haseł: Muzyka', price: 499, items: ['cat:music'] },
+    'cat-cartoons': { name: 'Paczka haseł: Bajki i postacie', price: 499, items: ['cat:cartoons'] },
     ...BUNDLES,
     komplet: { name: 'Komplet: Pakiet Hosta i wszystkie zestawy', price: 4499, items: ['host', ...Object.values(BUNDLES).flatMap(b => b.items)] }
 };

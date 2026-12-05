@@ -24,7 +24,7 @@
         { id: 'streak', name: 'Seria', description: 'Najdłuższa seria wygranych z rzędu', count: s => s.bestStreak, steps: [3, 5, 8, 12] },
         { id: 'host', name: 'Gospodarz', description: 'Gry rozegrane jako host', count: s => s.hostGames, steps: [5, 25, 100, 300] },
         { id: 'pointed', name: 'Wskazany palcem', description: 'Ile razy wskazali Cię inni w „Kto z nas”', count: s => s.pointedAt, steps: [5, 25, 100, 300] },
-        { id: 'scapegoat', name: 'Kozioł ofiarny', description: 'Wyrzucony, choć niewinny', count: s => s.kickedInnocent, steps: [3, 15, 50, 150] },
+        { id: 'scapegoat', name: 'Kozioł ofiarny', description: 'Wyrzucenie mimo niewinności', count: s => s.kickedInnocent, steps: [3, 15, 50, 150] },
         { id: 'jester', name: 'Błazen', description: 'Wygrane jako Błazen', count: roleWins('BLAZEN'), steps: [1, 5, 20, 50] },
         { id: 'accomplice', name: 'Wspólnik', description: 'Wygrane jako Wspólnik', count: roleWins('WSPOLNIK'), steps: [1, 5, 20, 50] },
         { id: 'detective', name: 'Detektyw', description: 'Wygrane jako Detektyw', count: roleWins('DETEKTYW'), steps: [1, 5, 20, 50] },

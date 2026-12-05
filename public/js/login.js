@@ -97,7 +97,7 @@ async function loginEmailSubmit() {
 }
 
 async function logoutClick() {
-    if (!confirm('Wylogować? Na tym urządzeniu zaczniesz od nowa jako gość - Twój postęp zostaje na koncie.')) return;
+    if (!await askConfirm({ title: 'Wylogowanie', text: 'Na tym urządzeniu zaczniesz od nowa jako gość - Twój postęp zostaje na koncie.', yes: 'Wyloguj', danger: true })) return;
     await Auth.logout();
     location.reload();                    // nowa strona = nowe konto tymczasowe
 }

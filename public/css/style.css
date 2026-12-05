@@ -757,15 +757,6 @@ body::before{
     box-shadow: inset 0 -20px 20px -10px rgba(0, 0, 0, 0.6);
     line-height: 0;
 }
-.rules-art svg{
-    width: 100%;
-    height: auto;
-}
-.rules-step{
-    margin-top: 10px;
-    font-size: 0.75em;
-    color: #999;
-}
 .rules-heading{
     margin: 4px 0 8px;
     font-size: 1.25em;
@@ -5357,10 +5348,16 @@ button.path-dev-reset{ display: block; width: 100%; margin: 14px 0 2px; padding:
 
 /* ustawienia gry: opcje z Pakietu Hosta - korona w rogu, bez Pakietu przygaszone */
 .option-pack{ position: relative; }
-.option-crown{ position: absolute; top: -9px; right: -7px; z-index: 2; display: flex; padding: 3px 4px; border: 2px solid #111; border-radius: 6px; background: #2a2410; }
-.option-crown svg{ display: block; width: 16px; }
-.option-locked{ opacity: .45; filter: grayscale(.6); }
-.option-locked .option-crown{ filter: none; }
+/* bez Pakietu: przygaszone, kłódka zamiast kółka zaznaczenia (kafelki) albo obok przełącznika (wiersze) */
+.option-padlock{ display: none; align-items: center; justify-content: center; width: 22px; height: 22px; flex: none; box-sizing: border-box; border: 2px solid #111; border-radius: 6px; background: #333; }
+.option-padlock svg{ width: 12px; color: #bbb; }
+.option-locked{ opacity: .5; filter: grayscale(.7); }
+.option-locked .option-padlock{ display: flex; }
+.option-tile.option-locked .option-check{ display: none; }
+.option-tile .option-padlock{ position: absolute; top: 10px; right: 10px; }
+.option-row .option-padlock{ margin-left: 8px; }
+.options-section-lock{ display: inline-flex; width: 11px; margin-right: 6px; vertical-align: -1px; }
+.options-section-lock svg{ width: 11px; }
 
 /* okienko pytania (np. paczka w sklepie) */
 .ask-window{ max-width: 320px; text-align: center; }
@@ -5375,3 +5372,528 @@ button.path-dev-reset{ display: block; width: 100%; margin: 14px 0 2px; padding:
 .price-badge{ position: absolute; top: 6px; right: 6px; z-index: 2; padding: 3px 6px; border: 2px solid #111; border-radius: 6px; background: #333; color: #fff; font-size: 9px; }
 /* cena paczki jako ukośna czerwona taśma w rogu - jak "Na zawsze" w sklepie (.shop-ribbon) */
 #picker-list .price-badge{ top: 12px; right: -34px; padding: 3px 34px; border: 2px solid #111; border-radius: 0; background: var(--danger); color: #fff; font-size: 9px; transform: rotate(35deg); white-space: nowrap; }
+/* sklep, paczki haseł: ikonka kategorii (categories.js) */
+.shop-pack-icon{ color: var(--danger); }
+.shop-pack-icon svg{ width: 30px; height: 30px; }
+.shop-row-icon.shop-pack-icon{ width: 46px; height: 46px; }
+
+/* ===== SKLEP, wersja minimalistyczna (shop.js: sx-*) - jeden obraz na produkt, jedna cena ===== */
+/* Pakiet Hosta: Twój robot w koronie, trzy liczby, jeden przycisk */
+.sx-hero{ overflow: hidden; padding: 16px; text-align: center; cursor: pointer; background: radial-gradient(circle at 50% 28%, #3a3220, #1f1f1f 70%); }
+.sx-hero-pic{ position: relative; width: 96px; height: 96px; margin: 26px auto 8px; }
+.sx-hero-pic img{ display: block; width: 96px; height: 96px; box-sizing: border-box; border: 4px solid #111; border-radius: 14px; }
+.sx-hero-crown{ position: absolute; left: 50%; top: -30px; width: 46px; margin-left: -23px; }
+.sx-hero-crown svg{ display: block; width: 46px; }
+.sx-hero-title{ margin: 6px 0 4px; font-size: 17px; letter-spacing: 1px; }
+.sx-hero-sub{ margin: 0 0 12px; color: #bbb; font-size: 9px; line-height: 1.6; }
+.sx-stats{ display: flex; justify-content: center; gap: 12px; margin: 0 0 12px; }
+.sx-stats span{ width: 66px; color: #aaa; font-size: 8px; line-height: 1.4; }
+.sx-stats b{ display: block; margin-bottom: 3px; color: #fff; font-size: 15px; }
+button.shop-buy.sx-buy-wide{ display: block; width: 100%; margin: 0; padding: 11px 0; font-size: 12px; }
+
+/* niskie wiersze: Komplet, Wspierający */
+.sx-row{ display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #262626; }
+.sx-row-icon{ display: flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px; }
+.sx-row-icon svg{ width: 30px; }
+.sx-row-text{ flex: 1; min-width: 0; font-size: 11px; text-align: left; }
+.sx-row-text small{ display: block; margin-top: 3px; color: #999; font-size: 8px; line-height: 1.4; }
+.sx-old{ color: #777; font-size: 8px; white-space: nowrap; }
+.sx-row button.shop-buy{ width: auto; margin: 0; padding: 7px 9px; font-size: 10px; white-space: nowrap; }
+
+/* kafelki 2 w rzędzie: zestawy wyglądu i paczki haseł */
+.sx-lead{ margin: 0 0 12px; color: #999; font-size: 9px; text-align: center; }
+.sx-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sx-tile{ position: relative; display: flex; flex-direction: column; margin: 0; padding: 0; overflow: hidden; background: #262626; text-align: left; }
+.sx-tile-name{ padding: 8px 8px 2px; font-size: 11px; }
+.sx-tile-sub{ padding: 0 8px; color: #999; font-size: 8px; line-height: 1.4; }
+.sx-tile button.shop-buy{ width: auto; margin: auto 8px 8px; padding: 6px 0; font-size: 10px; }
+.sx-tile .sx-tile-sub + button.shop-buy{ margin-top: 8px; }
+.sx-look{ cursor: pointer; }
+.sx-look-pic{ display: flex; align-items: center; justify-content: center; height: 118px; background: color-mix(in srgb, var(--bundle) 22%, #262626); }
+.sx-look-pic img{ width: 88px; height: 88px; box-sizing: border-box; border: 4px solid #111; border-radius: 12px; }
+.sx-new{ position: absolute; top: 8px; left: 8px; z-index: 1; padding: 2px 6px; border: 2px solid #111; border-radius: 6px; background: var(--danger); font-size: 8px; }
+.sx-pack{ align-items: center; padding-top: 12px; text-align: center; }
+.sx-pack .sx-tile-name, .sx-pack .sx-tile-sub{ text-align: center; }
+.sx-pack button.shop-buy{ align-self: stretch; }
+.sx-pack-icon{ display: block; width: 44px; height: 44px; color: var(--danger); }
+.sx-pack-icon svg{ width: 44px; height: 44px; }
+button.sx-quiet{ display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin: 0 0 12px; padding: 0; border: none; background: none; box-shadow: none; color: #999; font-size: 9px; }
+button.sx-quiet svg{ width: 16px; }
+button.sx-quiet u{ color: #fff; text-decoration: none; border-bottom: 2px solid #555; }
+.sx-old{ display: block; margin-top: 3px; }
+.options-section-lock.hidden{ display: none; }
+/* odstęp między kafelkami ról a wierszem pod nimi (np. Tryb trudny w sekcji Pakietu Hosta) */
+.option-tiles + .option-row{ margin-top: 10px; }
+
+/* legenda pod paskiem szans skrzynki na drodze (path.js: chestOddsLegend) */
+.path-odds-legend{ display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 7px; margin-top: 4px; color: #999; font-size: 7px; line-height: 1.2; }
+.path-odds-legend span{ display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.path-odds-legend i{ display: inline-block; width: 6px; height: 6px; border: 1px solid #111; }
+
+/* długa nazwa paczki w siatce sklepu (shop.js: renderPackRow) */
+.sx-tile-name.sx-name-long{ font-size: 9px; letter-spacing: 0; overflow-wrap: anywhere; }
+
+/* START GRY hosta: stoi na swoim miejscu, a gdy jest pod ekranem - przykleja się do dołu (position: sticky).
+   Karta przycina treść przez overflow: clip (hidden blokowałoby sticky); starsze przeglądarki zostają przy hidden.
+   Klasa stuck (app.js) - tło pod przyklejonym przyciskiem, żeby nie zlewał się z treścią pod spodem */
+#card{ overflow: hidden; overflow: clip; }
+#host-start{ position: sticky; bottom: -1px; z-index: 5; margin: 0 -30px; padding: 6px 30px calc(6px + env(safe-area-inset-bottom)); transition: background-color .3s, box-shadow .3s; }
+#host-start.stuck{ background-color: rgb(31, 31, 31); box-shadow: 0 -14px 14px -4px rgb(31, 31, 31); }
+
+/* W trakcie rundy (karta roli, głosowanie) mniejsze logo - więcej miejsca na kafelki i przyciski */
+#logo img{ transition: width .4s ease; }
+body[data-screen="screen-game"] #logo img, body[data-screen="screen-vote"] #logo img{ width: 120px; height: auto; }
+/* głosowanie przy 5+ osobach: 3 kafelki w rzędzie (app.js: renderVoteTiles) */
+#vote-display.many{ grid-template-columns: repeat(3, 1fr); gap: 8px; }
+#vote-display.many .vote-tile{ font-size: 9px; }
+
+/* Edytor kategorii: zanim gracz spróbuje zapisać, braki to szara podpowiedź, nie czerwony błąd */
+.editor-status.editor-status-hint{ color: #888; text-shadow: none; }
+/* pusta lista haseł nie zajmuje pół ekranu */
+#screen-editor .editor-list:has(> .picker-empty){ height: 150px; min-height: 0; }
+
+/* Profil: "▼ więcej" pod przewijaną ramką, dopóki niżej jest jeszcze treść (effects.js: has-more) */
+.profile-more{ position: relative; z-index: 1; display: block; width: auto; margin: -16px auto 6px; padding: 3px 10px; border: none; background: transparent; color: var(--secondary); font-size: 9px; letter-spacing: 2px; text-shadow: 0 0 10px var(--secondary); opacity: 0; pointer-events: none; transition: opacity .3s; animation: moreBob 1.4s ease-in-out infinite; }
+.profile-content.has-more + .profile-more{ opacity: 1; pointer-events: auto; }
+@keyframes moreBob{ 50%{ transform: translateY(3px); } }
+/* pusta zakładka (np. Historia przed pierwszą grą) nie jest wielkim pustym polem */
+.profile-content:has(> .profile-empty:only-child){ min-height: 0; padding: 22px 14px; }
+
+/* Okno kategorii: kafelek "+N W sklepie" - przewija do płatnych paczek (app.js: createMoreCategoriesTile) */
+#picker-list .category-more{ border: 4px dashed var(--danger); background: rgba(231, 76, 60, .08); }
+#picker-list .category-more:hover{ border-color: var(--danger); background: rgba(231, 76, 60, .14); }
+.category-more-count{ margin: 4px 0 10px; color: var(--danger); font-size: 34px; line-height: 1; text-shadow: 0 0 14px var(--danger); }
+#picker-list .category-more .category-description{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+/* ===== Szczegóły zestawu wyglądu: "wystawa" (shop.js: renderProductDetails, bundleRow) ===== */
+.shop-once{ display: none; }
+#screen-shop-host.is-bundle .shop-price{ display: none; }
+#screen-shop-host.is-bundle .shop-once{ display: block; margin: 4px 0 10px; color: #888; font-size: 8px; }
+#screen-shop-host.is-bundle #shop-detail-title{ color: #fff; text-shadow: none; }
+.detail-stage{ position: relative; display: flex; align-items: center; justify-content: center; height: 190px; margin-bottom: 12px; border: 4px solid #111; border-radius: 16px; background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--bundle) 45%, #262626), #1c1c1c 75%); box-shadow: 0 4px 0 #111; }
+.detail-stage img{ width: 136px; height: 136px; box-sizing: border-box; border: 5px solid #111; border-radius: 18px; }
+/* kafelki rzeczy po 3 w rzędzie; rzadkość = delikatna poświata w jej kolorze */
+.bundle-tiles{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 6px 4px 10px; }
+/* zestaw: bez wewnętrznego przewijania - poświata się nie ucina, a wszystkie kafelki są widoczne */
+#screen-shop-host.is-bundle .shop-host-content{ max-height: none; overflow: visible; }
+.bundle-tile{ display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 4px 9px; border: 3px solid #111; border-radius: 10px; background: #262626; box-shadow: 0 0 12px color-mix(in srgb, var(--rarity) 45%, transparent), 0 3px 0 #111; text-align: center; }
+.bundle-tile.clickable{ cursor: pointer; }
+.bundle-tile.clickable:active{ transform: translateY(2px); }
+.bundle-thumb{ display: flex; align-items: center; justify-content: center; width: 62px; height: 62px; box-sizing: border-box; overflow: hidden; border: 3px solid #111; border-radius: 10px; box-shadow: 0 0 8px color-mix(in srgb, var(--rarity) 60%, transparent); }
+.bundle-thumb img{ width: 62px; height: 62px; border: none; }
+.bundle-thumb .kick-thumb{ width: 40px; }
+.bundle-thumb .skin-thumb{ width: 30px; }
+.bundle-tile-name{ font-size: 9px; line-height: 1.3; overflow-wrap: anywhere; }
+.bundle-tile-kind{ color: #888; font-size: 7px; line-height: 1.3; }
+
+/* ===== JAK GRAĆ: scenki z prawdziwymi botami (rules.js) ===== */
+.rules-art{ overflow: hidden; }
+.rules-heading{ margin-top: 12px; }
+.rules-text{ min-height: 4.5em; }
+
+.tu-scene{
+    position: relative;
+    height: 200px;
+    line-height: normal;
+    background:
+        radial-gradient(circle at 50% 120%, rgba(46, 204, 113, 0.14), transparent 60%),
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 20px 20px,
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 20px 20px;
+    font-size: 10px;
+    color: #fff;
+    user-select: none;
+}
+.tu-label{ margin: 0; color: #888; font-size: 0.75em; letter-spacing: 1px; text-transform: uppercase; }
+
+/* bot: twarz z awatara + plakietka z imieniem (jak w poczekalni) */
+.tu-row{ position: absolute; left: 0; right: 0; bottom: 20px; display: flex; justify-content: center; gap: 12px; }
+.tu-bot{ position: relative; display: flex; flex-direction: column; align-items: center; }
+.tu-face{ display: block; width: 56px; height: 56px; border: 3px solid #111; border-radius: 10px; background: #111; box-shadow: 0 4px 0 #111; }
+.tu-name{
+    margin-top: -8px;
+    padding: 2px 8px;
+    border: 2px solid #111;
+    border-radius: 10px;
+    background: #fff;
+    color: #111;
+    font-size: 0.8em;
+    font-weight: 700;
+    position: relative;
+}
+.tu-host .tu-name{ background: var(--secondary); box-shadow: 0 0 10px var(--secondary); }
+.tu-crown{ position: absolute; top: -22px; width: 28px; height: 28px; }
+.tu-crown svg{ width: 100%; height: 100%; }
+
+/* 1: zbierzcie się */
+.tu-code{
+    position: absolute;
+    top: 34px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 1.35em;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+.tu-code span{ color: var(--danger); text-shadow: 0 0 14px var(--danger); }
+.tu-s1 .tu-row{ bottom: 34px; }
+.tu-join{ animation: tuJoin 5s var(--d) infinite both; }
+@keyframes tuJoin{
+    0%{ opacity: 0; transform: translateY(14px) scale(0.6); }
+    8%{ opacity: 1; transform: translateY(-6px) scale(1.08); }
+    13%, 84%{ opacity: 1; transform: none; }
+    92%, 100%{ opacity: 0; transform: translateY(14px) scale(0.6); }
+}
+
+/* 2: karta roli - mała wersja kart "Akta" z gry */
+.tu-s2{ display: flex; align-items: center; justify-content: center; gap: 12px; padding-top: 6px; box-sizing: border-box; }
+.tu-card{ position: relative; width: 138px; padding-top: 14px; }
+.tu-card-tab, .tu-card-cover::before{
+    position: absolute;
+    height: 14px;
+    padding: 0 8px;
+    border: 3px solid #111;
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+    color: #111;
+    font-size: 0.7em;
+    line-height: 14px;
+}
+.tu-card-tab{ top: 0; left: 8px; background: var(--role); }
+.tu-card-sheet{
+    height: 132px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 9px 8px;
+    border: 4px solid #111;
+    border-radius: 3px 10px 10px 10px;
+    background: #2a2a2a;
+    box-shadow: 0 4px 0 #111;
+}
+.tu-card-head{ display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+.tu-card-icon{ flex: none; width: 30px; height: 30px; padding: 3px; box-sizing: border-box; border: 2px solid #111; border-radius: 7px; background: #1c1c1c; }
+.tu-card-icon svg{ display: block; width: 100%; height: 100%; }
+.tu-card-role{ margin: 0; color: var(--role); font-size: 1.05em; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.tu-card-word{ margin: 0; padding: 5px 2px; border: 2px dashed #555; border-radius: 5px; text-align: center; font-size: 1.05em; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.tu-card-note{ margin: 2px 0 0; color: #aaa; font-size: 0.7em; text-align: center; }
+.tu-card-cover{
+    position: absolute;
+    inset: 14px 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid #111;
+    border-radius: 3px 10px 10px 10px;
+    background: #2a2a2a;
+    color: #888;
+    font-size: 0.75em;
+    animation: tuCover 5s var(--d) infinite both;
+}
+.tu-card-cover::before{ content: "Akta"; top: -17px; left: 4px; background: #555; }
+.tu-stamp{
+    padding: 3px 6px;
+    border: 3px solid var(--danger);
+    border-radius: 5px;
+    color: var(--danger);
+    font-size: 1.2em;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: center;
+    line-height: 1.1;
+    text-shadow: 0 0 8px rgba(231, 76, 60, 0.5);
+    transform: rotate(-10deg);
+}
+.tu-cover-text{ position: absolute; bottom: 8px; }
+/* palec: kółko, które "naciska" kartę */
+.tu-touch{
+    position: absolute;
+    left: 82%;
+    top: 40%;
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
+    pointer-events: none;
+    animation: tuTouch 5s var(--d) infinite both;
+}
+@keyframes tuTouch{
+    0%, 6%{ opacity: 0; transform: scale(1.6); }
+    12%, 52%{ opacity: 1; transform: scale(0.8); }
+    58%, 100%{ opacity: 0; transform: scale(1.4); }
+}
+@keyframes tuCover{
+    0%, 14%{ opacity: 1; transform: none; }
+    20%, 52%{ opacity: 0; transform: scale(1.04); }
+    56%, 100%{ opacity: 1; transform: none; }
+}
+.tu-card .tu-card-sheet{ animation: tuSheet 5s var(--d) infinite both; }
+@keyframes tuSheet{
+    0%, 14%{ box-shadow: 0 4px 0 #111; }
+    20%, 52%{ box-shadow: 0 4px 0 #111, 0 0 18px var(--role); }
+    56%, 100%{ box-shadow: 0 4px 0 #111; }
+}
+
+/* 3: mówcie po kolei - dymki wyskakują po kolei */
+.tu-talk{ bottom: 18px; gap: 8px; }
+.tu-speaker{ position: relative; display: flex; flex-direction: column; align-items: center; width: 62px; }
+.tu-bubble{
+    position: absolute;
+    bottom: 76px;
+    padding: 5px 7px;
+    border: 2px solid #111;
+    border-radius: 8px;
+    background: #fff;
+    color: #141414;
+    font-size: 0.85em;
+    white-space: nowrap;
+    box-shadow: 0 3px 0 #111;
+    animation: tuSay 5.5s var(--d) infinite both;
+}
+.tu-bubble::after{
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -7px;
+    margin-left: -5px;
+    border: 5px solid transparent;
+    border-top-color: inherit;
+    border-top-color: #fff;
+    border-bottom: 0;
+}
+.tu-speaker:nth-child(even) .tu-bubble{ bottom: 112px; }
+.tu-bubble-sus{ background: #ffd6d1; border-color: var(--danger); }
+.tu-bubble-sus::after{ border-top-color: #ffd6d1; }
+@keyframes tuSay{
+    0%{ opacity: 0; transform: translateY(8px) scale(0.5); }
+    5%{ opacity: 1; transform: translateY(-3px) scale(1.06); }
+    8%, 84%{ opacity: 1; transform: none; }
+    92%, 100%{ opacity: 0; transform: none; }
+}
+.tu-sweat{
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    z-index: 1;
+    width: 8px;
+    height: 11px;
+    border: 2px solid #111;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    background: #4fb3ff;
+    animation: tuSweat 5.5s var(--d) infinite both;
+}
+@keyframes tuSweat{
+    0%, 4%{ opacity: 0; transform: translateY(0); }
+    8%{ opacity: 1; transform: translateY(0); }
+    30%{ opacity: 1; transform: translateY(14px); }
+    34%, 100%{ opacity: 0; transform: translateY(14px); }
+}
+.tu-liar .tu-face{ animation: tuShake 5.5s 2.2s infinite both; }
+@keyframes tuShake{
+    0%, 2%, 12%, 100%{ transform: none; }
+    4%, 8%{ transform: translateX(-2px) rotate(-3deg); }
+    6%, 10%{ transform: translateX(2px) rotate(3deg); }
+}
+
+/* 4: głosowanie - kafelki jak w grze, głosy spadają na impostora */
+.tu-vote-title{
+    padding-top: 12px;
+    text-align: center;
+    color: var(--danger);
+    font-size: 1.05em;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 0 0 12px var(--danger);
+    text-transform: uppercase;
+}
+.tu-vote-grid{ display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+.tu-tile{
+    position: relative;
+    width: 62px;
+    height: 62px;
+    padding: 4px;
+    border: 3px solid #111;
+    border-radius: 10px;
+    background: #1a1a1a;
+}
+.tu-tile-face{ display: block; width: 100%; height: 100%; border-radius: 6px; filter: grayscale(1) brightness(0.85); }
+.tu-tile-name{ position: absolute; left: 0; right: 0; bottom: 5px; text-align: center; font-size: 0.75em; font-weight: 700; text-shadow: 0 1px 2px #000, 0 0 4px #000; }
+.tu-tile-kicked{ position: absolute; inset: 4px; width: auto; height: auto; filter: none; opacity: 0; animation: tuKicked 5.5s infinite both; }
+.tu-votes{ position: absolute; top: -9px; left: 0; right: 0; display: flex; justify-content: center; gap: 3px; }
+.tu-votes i{
+    width: 12px;
+    height: 12px;
+    border: 2px solid #111;
+    border-radius: 50%;
+    background: var(--danger);
+    box-shadow: 0 0 6px var(--danger);
+    animation: tuVote 5.5s var(--d) infinite both;
+}
+@keyframes tuVote{
+    0%{ opacity: 0; transform: translateY(-16px) scale(0.4); }
+    5%{ opacity: 1; transform: translateY(2px) scale(1.15); }
+    8%{ transform: none; }
+    80%{ opacity: 1; transform: none; }
+    86%, 100%{ opacity: 0; transform: none; }
+}
+.tu-tile-imp{ animation: tuCaughtTile 5.5s infinite both; }
+@keyframes tuCaughtTile{
+    0%, 44%{ border-color: #111; box-shadow: none; transform: none; }
+    48%{ transform: scale(1.12); }
+    52%, 86%{ border-color: var(--danger); box-shadow: 0 0 16px var(--danger); transform: scale(1.06); }
+    92%, 100%{ border-color: #111; box-shadow: none; transform: none; }
+}
+@keyframes tuKicked{
+    0%, 46%{ opacity: 0; }
+    50%, 86%{ opacity: 1; }
+    92%, 100%{ opacity: 0; }
+}
+.tu-caught{
+    position: absolute;
+    left: 50%;
+    bottom: -32px;
+    padding: 3px 6px;
+    border: 2px solid #111;
+    border-radius: 5px;
+    background: var(--danger);
+    color: #fff;
+    font-size: 0.8em;
+    font-weight: 700;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    animation: tuStamp 5.5s infinite both;
+}
+@keyframes tuStamp{
+    0%, 48%{ opacity: 0; transform: translateX(-50%) scale(2) rotate(-8deg); }
+    53%, 86%{ opacity: 1; transform: translateX(-50%) scale(1) rotate(-4deg); }
+    92%, 100%{ opacity: 0; transform: translateX(-50%) scale(1) rotate(-4deg); }
+}
+
+/* 5: ostatnia szansa - impostor wpisuje hasło */
+.tu-s5{ display: flex; align-items: center; justify-content: center; gap: 18px; }
+.tu-guesser{ position: relative; }
+.tu-face-big{ width: 78px; height: 78px; border-width: 4px; border-radius: 12px; box-shadow: 0 5px 0 #111, 0 0 18px rgba(231, 76, 60, 0.45); }
+.tu-guess-icon{ position: absolute; right: -14px; bottom: -12px; width: 38px; height: 38px; }
+.tu-guess-icon svg{ width: 100%; height: 100%; }
+.tu-guess{ width: 140px; }
+.tu-input{
+    display: flex;
+    align-items: center;
+    height: 34px;
+    margin-top: 5px;
+    padding: 0 8px;
+    border: 3px solid #111;
+    border-radius: 7px;
+    background: #161616;
+    font-size: 1.15em;
+    font-weight: 700;
+    letter-spacing: 2px;
+    animation: tuInput 6s infinite both;
+}
+.tu-typed{
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 0;
+    animation: tuType 6s steps(6, end) infinite both;
+}
+.tu-caret{ width: 2px; height: 16px; margin-left: 2px; background: var(--secondary); animation: tuCaret 0.8s steps(1) infinite; }
+@keyframes tuType{
+    0%, 10%{ width: 0; }
+    40%, 100%{ width: 6.6em; }
+}
+@keyframes tuCaret{ 50%{ opacity: 0; } }
+@keyframes tuInput{
+    0%, 48%{ border-color: #111; box-shadow: none; }
+    54%, 90%{ border-color: var(--secondary); box-shadow: 0 0 14px var(--secondary); }
+    96%, 100%{ border-color: #111; box-shadow: none; }
+}
+.tu-verdict{
+    margin-top: 10px;
+    color: var(--secondary);
+    font-size: 1.2em;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-align: center;
+    text-shadow: 0 0 12px var(--secondary);
+    text-transform: uppercase;
+    animation: tuVerdict 6s infinite both;
+}
+@keyframes tuVerdict{
+    0%, 50%{ opacity: 0; transform: scale(1.8); }
+    56%, 90%{ opacity: 1; transform: none; }
+    96%, 100%{ opacity: 0; transform: none; }
+}
+
+/* bez animacji: scenki stoją w końcowym stanie - karty odkryte, dymki i głosy widoczne */
+@media (prefers-reduced-motion: reduce){
+    .tu-scene *{ animation: none !important; }
+    .tu-card-cover, .tu-touch{ display: none; }
+    .tu-tile-kicked{ opacity: 1; }
+    .tu-tile-imp{ border-color: var(--danger); box-shadow: 0 0 16px var(--danger); }
+    .tu-typed{ width: auto; }
+    .tu-input{ border-color: var(--secondary); }
+}
+
+/* ===== PODPOWIEDZI W MIEJSCU (hints.js) ===== */
+.hint{
+    position: fixed;
+    z-index: 60;
+    box-sizing: border-box;
+    max-width: min(270px, calc(100vw - 16px));
+    padding: 10px 12px 8px;
+    border: 4px solid #111;
+    border-radius: 10px;
+    background: var(--secondary);
+    box-shadow: 0 5px 0 #111, 0 0 24px rgba(46, 204, 113, 0.45);
+    color: #111;
+    font-size: 0.7em;
+    line-height: 1.5;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    animation: hintIn 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3) both, hintBob 2.4s 0.3s ease-in-out infinite;
+}
+.hint::after{
+    content: "";
+    position: absolute;
+    left: var(--arrow, 50%);
+    bottom: -14px;
+    width: 14px;
+    height: 14px;
+    margin-left: -9px;
+    border: 4px solid #111;
+    border-top: none;
+    border-left: none;
+    background: var(--secondary);
+    transform: translateY(-50%) rotate(45deg);
+}
+.hint.hint-below::after{
+    top: -14px;
+    bottom: auto;
+    transform: translateY(50%) rotate(-135deg);
+}
+.hint-text{ display: block; }
+.hint-text b{ color: #fff; text-shadow: 0 0 2px #111, 1px 1px 0 #111; }
+.hint-ok{
+    display: block;
+    width: fit-content;
+    margin: 6px 0 0 auto;
+    padding: 2px 8px;
+    border: 3px solid #111;
+    border-radius: 6px;
+    background: #111;
+    color: var(--secondary);
+    font-size: 0.9em;
+}
+.hint-leaving{ animation: hintOut 0.2s ease-in both; }
+@keyframes hintIn{ from{ opacity: 0; transform: translateY(8px) scale(0.85); } }
+@keyframes hintOut{ to{ opacity: 0; transform: scale(0.9); } }
+@keyframes hintBob{ 50%{ translate: 0 -3px; } }
+@media (prefers-reduced-motion: reduce){
+    .hint{ animation: none; }
+}

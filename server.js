@@ -205,6 +205,11 @@ const LOOK_SLOTS = ['kick'];
 // DEV_UNLOCK_ALL=1 - TYLKO do testów lokalnych: każdy gracz (także gość) ma wszystko. Nigdy na Renderze.
 const DEV_UNLOCK_ALL = process.env.DEV_UNLOCK_ALL === '1';
 if (DEV_UNLOCK_ALL) console.warn('UWAGA: DEV_UNLOCK_ALL=1 - wszyscy mają wszystko (tylko do testów lokalnych)');
+// DEV_TOOLS=1 - TYLKO lokalnie: przyciski deweloperskie (EXP, reset ścieżki) i darmowy wieczór dla gościa, bez odblokowywania rzeczy
+const DEV_TOOLS = process.env.DEV_TOOLS === '1' || DEV_UNLOCK_ALL;
+if (DEV_TOOLS) console.warn('UWAGA: DEV_TOOLS=1 - narzędzia deweloperskie włączone (tylko do testów lokalnych)');
+// darmowy wieczór gościa w trybie DEV_TOOLS (u konta liczy go profil na serwerze)
+const guestTrial = socket => (DEV_TOOLS && socket && !socket.data.account && socket.data.devTrialUntil > Date.now() ? socket.data.devTrialUntil : 0);
 // wszystkie paczki haseł ze sklepu (payments.js)
 const DEV_GUEST = { unlocks: new Set(['dev:all', 'host', 'supporter', ...Object.values(payments.PRODUCTS).flatMap(p => p.items).filter(i => i.startsWith('cat:'))]) };
 
@@ -242,6 +247,7 @@ function applyLook(socket, player) {
     // złoty nick: Wspierający albo Pakiet Hosta; hostPack: korona i złoty pasek, gdy jest gospodarzem (też darmowy wieczór)
     const perks = {};
     if (DEV_UNLOCK_ALL && !account) { perks.gold = true; perks.hostPack = true; }
+    if (guestTrial(socket)) { perks.hostPack = true; perks.trialUntil = guestTrial(socket); }
     if (account) {
         const trial = rewards.trialState(account.profile).activeUntil;
         if (account.unlocks.has('supporter') || account.unlocks.has('host')) perks.gold = true;
@@ -260,7 +266,7 @@ function roomHasHostPack(room) {
     const host = room.players.find(p => p.userId === room.host);
     const socket = host && io.sockets.sockets.get(host.socketId);
     const account = socket && socket.data.account;
-    if (!account) return Boolean(DEV_UNLOCK_ALL && host);
+    if (!account) return Boolean(DEV_UNLOCK_ALL && host) || Boolean(guestTrial(socket));
     return account.unlocks.has('host') || Boolean(rewards.trialState(account.profile).activeUntil);
 }
 const playerLimit = room => (roomHasHostPack(room) ? MAX_PLAYERS : FREE_MAX_PLAYERS);
@@ -270,6 +276,7 @@ function hostPacks(room) {
     const socket = host && io.sockets.sockets.get(host.socketId);
     const account = socket && socket.data.account;
     if (!account && DEV_UNLOCK_ALL) return new Set(DEV_GUEST.unlocks);
+    if (!account && guestTrial(socket)) return new Set(Object.values(payments.PRODUCTS).flatMap(p => p.items).filter(item => item.startsWith('cat:')));
     if (!account) return new Set();
     const all = account.unlocks.has('host') || rewards.trialState(account.profile).activeUntil;
     const packs = new Set([...account.unlocks].filter(item => item.startsWith('cat:')));
@@ -433,7 +440,7 @@ function emitVoteStatus(room) {
 
 // Publiczne pokoje: najpierw te, do których da się wejść, potem pełne, na końcu gry w toku.
 // Lista idzie często do wielu osób, więc wpis to tablica bez nazw pól i z najkrótszym zapisem awatarów:
-// [kod (null w trakcie gry), stan, liczba graczy, nick hosta, awatar hosta, [awatary kilku graczy]]
+// [kod (null w trakcie gry), stan, liczba graczy, nick hosta, awatar hosta, [awatary kilku graczy], limit graczy]
 const LIST_OPEN = 0, LIST_FULL = 1, LIST_PLAYING = 2;
 
 function roomListView() {
@@ -449,7 +456,8 @@ function roomListView() {
                 room.players.length,
                 host.name,
                 avatars.avatarCode(host.avatar),
-                room.players.filter(p => p !== host).slice(0, LIST_AVATARS).map(p => avatars.avatarCode(p.avatar))
+                room.players.filter(p => p !== host).slice(0, LIST_AVATARS).map(p => avatars.avatarCode(p.avatar)),
+                playerLimit(room)
             ];
         })
         .sort((a, b) => a[1] - b[1])
@@ -626,6 +634,7 @@ io.on('connection', (socket) => {
     }
     if (auth.modesVersion !== MODES_VERSION) socket.emit('mode_list', modeList, MODES_VERSION);
     if (DEV_UNLOCK_ALL) socket.emit('shop_owned', [...DEV_GUEST.unlocks]);
+    if (DEV_TOOLS) socket.emit('dev_tools');
     // gracz ma otwartą starszą wersję gry (np. po wdrożeniu poprawki) - pasek "Dostępna nowa wersja"
     if (typeof auth.appVersion === 'string' && auth.appVersion && auth.appVersion !== assets.appVersion()) socket.emit('new_version');
 
@@ -691,11 +700,23 @@ io.on('connection', (socket) => {
         socket.emit('path_claimed', { level: Number(level), ...result, path: accounts.publicPath(account.profile.path) });
     }));
 
+    // DEWELOPER: +1000 EXP (konto admina albo DEV_UNLOCK_ALL=1)
+    handle('dev_add_exp', withAccount(account => {
+        if (!accounts.devAddExp(account, 1000, DEV_TOOLS)) return;
+        account.sockets.forEach(id => io.to(id).emit('account_profile', { ...account.profile, path: accounts.publicPath(account.profile.path) }));
+    }));
+
     // DEWELOPER: ścieżka od nowa (konto admina albo DEV_UNLOCK_ALL=1)
     handle('dev_path_reset', withAccount(account => {
-        if (!accounts.resetPath(account)) return;
+        if (!accounts.resetPath(account, DEV_TOOLS)) return;
         account.sockets.forEach(id => io.to(id).emit('path_reset', accounts.publicPath(account.profile.path)));
     }));
+    // DEV_TOOLS: gość włącza darmowy wieczór (kupon liczy jego przeglądarka) - pokój dostaje Pakiet Hosta na 24 h
+    handle('dev_guest_trial', until => {
+        if (!DEV_TOOLS || socket.data.account) return;
+        socket.data.devTrialUntil = Math.min(Number(until) || 0, Date.now() + 24 * 60 * 60 * 1000);
+        refreshLook(socket.id);
+    });
     handle('path_trial', withAccount(account => {
         if (!accounts.startTrial(account)) return socket.emit('error', 'Nie masz kuponu na darmowy wieczór albo jeden już trwa');
         account.sockets.forEach(id => { io.to(id).emit('path_trial_started', accounts.publicPath(account.profile.path)); refreshLook(id); });
@@ -743,7 +764,7 @@ io.on('connection', (socket) => {
             return socket.emit('error', 'Pokój nie istnieje lub gra już trwa!');
         }
         if (room.banned.has(userId)) {
-            return socket.emit('error', 'Zostałeś wyrzucony z tego pokoju!');
+            return socket.emit('error', 'Wyrzucono Cię z tego pokoju!');
         }
 
         // Ten sam gracz nie dołącza drugi raz - przejmuje swoje miejsce
@@ -1018,7 +1039,7 @@ io.on('connection', (socket) => {
 
         touch(room);
         room.banned.add(target.userId);
-        ejectPlayer(room, target, 'Zostałeś wyrzucony z pokoju!');
+        ejectPlayer(room, target, 'Wyrzucono Cię z pokoju!');
     });
 
     handle('send_fuck', ({ roomCode, targetId } = {}) => {

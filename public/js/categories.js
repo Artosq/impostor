@@ -90,6 +90,47 @@ const categoryArt = {
             <ellipse cx="38" cy="18" rx="5" ry="7"/>
             <ellipse cx="48" cy="28" rx="5" ry="7"/>`)
     },
+    // walizka z narzędziem - płatna paczka "Zawody"
+    Zawody: {
+        emoji: '👷',
+        svg: categorySvg(`
+            <rect x="8" y="22" width="48" height="32" rx="4"/>
+            <path d="M24 22v-6a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v6"/>
+            <path d="M8 36h48M28 33h8v6h-8z"/>`)
+    },
+    // pinezka na mapie - płatna paczka "Miejsca"
+    Miejsca: {
+        emoji: '📍',
+        svg: categorySvg(`
+            <path d="M32 58S14 38 14 24a18 18 0 0 1 36 0c0 14-18 34-18 34z"/>
+            <circle cx="32" cy="24" r="6"/>`)
+    },
+    // piłka - płatna paczka "Sport"
+    Sport: {
+        emoji: '⚽',
+        svg: categorySvg(`
+            <circle cx="32" cy="32" r="24"/>
+            <path d="M32 20l10 7-4 12H26l-4-12z"/>
+            <path d="M32 20V8M42 27l11-4M38 39l7 10M26 39l-7 10M22 27l-11-4"/>`)
+    },
+    // nuta - płatna paczka "Muzyka"
+    Muzyka: {
+        emoji: '🎵',
+        svg: categorySvg(`
+            <path d="M24 46V14l28-6v32"/>
+            <ellipse cx="18" cy="46" rx="7" ry="5"/>
+            <ellipse cx="46" cy="40" rx="7" ry="5"/>
+            <path d="M24 22l28-6"/>`)
+    },
+    // gwiazdka i chmurka - płatna paczka "Bajki i postacie"
+    'Bajki i postacie': {
+        emoji: '🧸',
+        svg: categorySvg(`
+            <circle cx="22" cy="20" r="7"/><circle cx="42" cy="20" r="7"/>
+            <circle cx="32" cy="36" r="16"/>
+            <circle cx="26" cy="33" r="1.5" fill="currentColor"/><circle cx="38" cy="33" r="1.5" fill="currentColor"/>
+            <path d="M28 42c2 2 6 2 8 0"/>`)
+    },
     Filmy: {
         emoji: '\u{1F3AC}',
         svg: categorySvg(`
@@ -175,7 +216,7 @@ function createCategoryTile(category, description, onClick) {
 
     const text = createElement('div', 'category-text');
     text.append(
-        createElement('div', 'category-name', `${art.emoji} ${category.name}`),
+        createElement('div', 'category-name', category.name),     // bez emoji - ikona kategorii jest już na kafelku
         createElement('div', 'category-description', description)
     );
 

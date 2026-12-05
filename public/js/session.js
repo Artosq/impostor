@@ -135,6 +135,9 @@ function isOpen(id) {
 
 // Zwraca true, gdy "wstecz" zostało obsłużone w grze
 function handleBack() {
+    // okno z pytaniem (askConfirm / paczka w sklepie): "wstecz" = "nie"
+    const ask = document.querySelector('.ask-overlay');
+    if (ask) return ask.click(), true;
     if (isOpen('rules')) return closeRules(), true;
     if (isOpen('invite')) return closeInvite(), true;
     if (isOpen('guess')) return closeGuess(), true;
@@ -155,11 +158,11 @@ function handleBack() {
             closeProfile();
             return true;
         case 'screen-lobby':
-            if (confirm('Wyjść z pokoju?')) leaveRoom();
+            askConfirm({ title: 'Wyjść z pokoju?', text: 'Wrócisz do menu.', yes: 'Wyjdź', danger: true }).then(ok => { if (ok) leaveRoom(); });
             return true;
         case 'screen-game':
         case 'screen-vote':
-            if (confirm('Wyjść z trwającej gry?')) leaveRoom();
+            askConfirm({ title: 'Wyjść z gry?', text: 'Runda jeszcze trwa - wrócisz do menu.', yes: 'Wyjdź', danger: true }).then(ok => { if (ok) leaveRoom(); });
             return true;
         case 'screen-results':
             leaveRoom();

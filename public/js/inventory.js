@@ -132,6 +132,15 @@ const Inventory = (() => {
     const trial = () => (R ? R.trialState(ProfileStore.get()) : { available: false, activeUntil: 0 });
     // Darmowy wieczór z Pakietem Hosta działa tylko na koncie (pokój sprawdza serwer)
     function startTrial() {
+        // DEV_TOOLS: gość włącza kupon u siebie, a serwer dostaje datę końca
+        if (!isAccount() && devTools) {
+            let ok = false;
+            ProfileStore.updateLocal(p => { ok = R.startTrial(p); }).then(() => {
+                if (ok) socket.emit('dev_guest_trial', ProfileStore.get().path.trialUntil);
+                notify();
+            });
+            return true;
+        }
         if (!isAccount() || Auth.isAnonymous()) return false;
         socket.emit('path_trial');
         return true;
@@ -151,7 +160,22 @@ const Inventory = (() => {
     socket.on('path_reset', path => { ProfileStore.applyAccount({ path }); notify(); });
 
     // DEWELOPER: ścieżka od nowa - konto przez serwer, gość u siebie
-    const isDev = () => unlocks.has('dev:all');
+    // tryb deweloperski: dostęp do wszystkiego (dev:all) albo same narzędzia (DEV_TOOLS=1 na serwerze)
+    let devTools = false;
+    const isDev = () => devTools || unlocks.has('dev:all');
+    socket.on('dev_tools', () => {
+        devTools = true;
+        // trwający darmowy wieczór gościa - serwer po ponownym połączeniu znowu o nim wie
+        const t = trial();
+        if (!isAccount() && t.activeUntil) socket.emit('dev_guest_trial', t.activeUntil);
+        notify();
+    });
+    // DEWELOPER: +1000 EXP - konto przez serwer, gość u siebie
+    function devAddExp() {
+        if (!isDev()) return;
+        if (isAccount()) return socket.emit('dev_add_exp');
+        ProfileStore.updateLocal(p => { ProgressCore.addExp(p, 1000); }).then(notify);
+    }
     function devResetPath() {
         if (!isDev()) return;
         if (isAccount()) return socket.emit('dev_path_reset');
@@ -166,7 +190,7 @@ const Inventory = (() => {
     return {
         init, ready, owned, has, canUsePart, partItem, source, info,
         getLook, setLook, lookToSend,
-        unclaimed, rewardAt, claimedAt, claim, deal, pick, trial, startTrial, isDev, devResetPath,
+        unclaimed, rewardAt, claimedAt, claim, deal, pick, trial, startTrial, isDev, devResetPath, devAddExp,
         setUnlocks, hasPack, unlocks: () => new Set(unlocks),
         kicks: () => (R ? R.kicks : {}), skins: () => (R ? R.skins : {}),
         pools: () => (R ? R.pools : {}), chests: () => (R ? R.chests : {}),     // ruletka skrzynki (path.js)

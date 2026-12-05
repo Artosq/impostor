@@ -65,6 +65,19 @@ function rewardLabel(item, reward) {
     return { name: CHEST_NAMES[rarity], rarity, sub: 'szansa na lepszą' };
 }
 
+// Legenda pod paskiem szans na drodze: kwadracik w kolorze i nazwa rzadkości
+function chestOddsLegend(odds) {
+    const legend = createElement('span', 'path-odds-legend');
+    Object.keys(odds || {}).forEach(r => {
+        const entry = createElement('span');
+        const dot = createElement('i');
+        dot.style.background = PATH_COLORS[r];
+        entry.append(dot, (PRIZE_RARITY_NAMES[r] || r).toLowerCase());
+        legend.append(entry);
+    });
+    return legend;
+}
+
 // Pasek szans skrzynki w kolorach rzadkości
 function chestOddsBar(odds) {
     const bar = createElement('span', 'path-odds');
@@ -102,7 +115,9 @@ function renderPath() {
     if (Inventory.isDev()) {
         const reset = createElement('button', 'path-dev-reset', 'DEV: odbierz nagrody od nowa');
         reset.onclick = () => { if (confirm('Wyczyścić odebrane nagrody i kupony?')) Inventory.devResetPath(); };
-        list.append(reset);
+        const exp = createElement('button', 'path-dev-reset', 'DEV: +1000 EXP');
+        exp.onclick = () => Inventory.devAddExp();
+        list.append(exp, reset);
     }
 }
 
@@ -114,7 +129,7 @@ function avatarCatalogLastPathLevel() {
 // Przystanki na przemian: środek, prawo, środek, lewo. Tor jest zielony do obecnego poziomu i dalej
 // tyle, ile EXP masz w tym poziomie; Twój robot stoi jak pionek przy przystanku z następną nagrodą.
 const ROAD_ROW = 128;           // odstęp między przystankami (px)
-const ROAD_TOP = 52;            // środek pierwszego przystanku
+const ROAD_TOP = 86;            // środek pierwszego przystanku (nad nim miejsce na pionek)
 const ROAD_X = [50, 76, 50, 24];    // położenie przystanków w poprzek (% szerokości)
 
 function buildRoad(last, level, progress) {
@@ -168,7 +183,7 @@ function pathNode(l, level, [x, y]) {
     }
     node.append(ring, createElement('div', 'path-node-name', label.name.replace(/^(Oczy|Buzia|Wzór|Tło|Efekt|Karta): /, '')));
     // skrzynka (jeszcze nieotwarta): pasek szans
-    if (!item && reward.odds) node.append(chestOddsBar(reward.odds));
+    if (!item && reward.odds) node.append(chestOddsBar(reward.odds), chestOddsLegend(reward.odds));
 
     if (state === 'claim') {
         const button = createElement('button', 'path-claim', 'Odbierz');
@@ -229,9 +244,9 @@ function renderVoucherBar(bar) {
 }
 
 function activateTrial() {
-    if (!ProfileStore.isAccount() || Auth.isAnonymous()) return openLogin('— Zaloguj się, aby użyć —');
+    if ((!ProfileStore.isAccount() || Auth.isAnonymous()) && !Inventory.isDev()) return openLogin('— Zaloguj się, aby użyć —');
     if (!Inventory.startTrial()) return;
-    showError('Darmowy wieczór włączony - działa przez 24 h, gdy jesteś gospodarzem', true);
+    showError('Darmowy wieczór włączony - działa przez 24 h w pokojach, które prowadzisz', true);
 }
 
 // ===== OTWIERANIE NAGRODY =====

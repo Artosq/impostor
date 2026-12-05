@@ -15,7 +15,6 @@ const { randomItem, shuffle, cleanText, isText, loadData, publicPlayer } = requi
 const shared = require('./shared');
 const { matchesWord } = require('./guess');
 
-const CATEGORY_NAMES = { Przedmioty: 'Inne' };  // nazwa na kafelku, jeśli inna niż w pliku
 const MIN_WORDS = 10;                           // mniejsze kategorie nie trafiają do gry
 
 function isValidEntry(entry) {
@@ -134,7 +133,7 @@ module.exports = {
     name: 'Impostor',
     categories: [
         { id: RANDOM_CATEGORY, name: 'Losowa', count: totalWords, random: true },
-        ...[...categories.entries()].map(([id, words]) => ({ id, name: CATEGORY_NAMES[id] || id, count: words.length, ...(PACKS.has(id) ? { pack: PACKS.get(id) } : {}) }))
+        ...[...categories.entries()].map(([id, words]) => ({ id, name: id, count: words.length, ...(PACKS.has(id) ? { pack: PACKS.get(id) } : {}) }))
     ],
 
     customCategoryId: CUSTOM_CATEGORY,

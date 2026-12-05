@@ -70,8 +70,12 @@ function isCategoryEditorOpen() {
     return currentScreen === 'screen-editor';
 }
 
+// Brak nazwy / za mało haseł: szara podpowiedź, czerwony błąd dopiero po próbie zapisu
+let editorTriedSave = false;
+
 function openCategoryEditor(id) {
     const edited = loadCustomCategories().find(c => c.id === id);
+    editorTriedSave = false;
     const limits = customLimits();
 
     editedCategoryId = edited ? edited.id : null;
@@ -100,8 +104,9 @@ function editorState() {
 
 // Wróć do listy - z pytaniem, jeśli coś zmieniono i nie zapisano
 function closeCategoryEditor() {
-    if (editorState() !== editorSnapshot && !confirm('Wyjść bez zapisywania zmian?')) return;
-    leaveCategoryEditor();
+    if (editorState() === editorSnapshot) return leaveCategoryEditor();
+    askConfirm({ title: 'Niezapisane zmiany', text: 'Wyjść bez zapisywania zmian?', yes: 'Wyjdź', no: 'Zostań', danger: true })
+        .then(ok => { if (ok) leaveCategoryEditor(); });
 }
 
 // Powrót z edytora do poczekalni z otwartą listą kategorii
@@ -298,19 +303,23 @@ function updateEditorStatus() {
     const withHints = entries.filter(entry => entry.hints.length > 0).length;
 
     byId('editor-status').classList.toggle('editor-status-ready', !error);
+    byId('editor-status').classList.toggle('editor-status-hint', Boolean(error) && !editorTriedSave);
     byId('editor-status').textContent = error || `Haseł: ${entries.length} · z podpowiedzią: ${withHints}`;
 }
 
 // Chwilowy komunikat w miejscu statusu - znika przy następnej zmianie
 function showEditorNotice(text) {
-    byId('editor-status').classList.remove('editor-status-ready');
+    byId('editor-status').classList.remove('editor-status-ready', 'editor-status-hint');
     byId('editor-status').textContent = text;
 }
 
 function saveCategoryEditor() {
     const name = byId('editor-name').value.trim();
     const entries = cleanEditorEntries();
-    if (validateEditor(name, entries)) return updateEditorStatus();
+    if (validateEditor(name, entries)) {
+        editorTriedSave = true;
+        return updateEditorStatus();
+    }
 
     const categories = loadCustomCategories();
     const saved = { id: editedCategoryId || `c-${Date.now().toString(36)}`, name: name, entries: entries };
@@ -324,8 +333,8 @@ function saveCategoryEditor() {
     selectCustomCategory(saved);
 }
 
-function deleteCategoryEditor() {
-    if (!confirm('Usunąć tę kategorię? Tej operacji nie da się cofnąć.')) return;
+async function deleteCategoryEditor() {
+    if (!await askConfirm({ title: 'Usunąć kategorię?', text: 'Tej operacji nie da się cofnąć.', yes: 'Usuń', danger: true })) return;
 
     const wasSelected = isCustomCategorySelected(editedCategoryId);
     saveCustomCategories(loadCustomCategories().filter(c => c.id !== editedCategoryId));

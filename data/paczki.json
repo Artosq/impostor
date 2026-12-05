@@ -1,5 +1,3493 @@
 {
   "$comment": "PŁATNE PACZKI HASEŁ (tryb Impostor). item - rzecz ze sklepu (payments.js), którą musi mieć gospodarz pokoju (albo Pakiet Hosta / darmowy wieczór ze ścieżki). Format haseł jak w data/impostor.json.",
+  "Osoby": {
+    "item": "cat:people",
+    "words": [
+      {
+        "word": "Albert Einstein",
+        "hints": [
+          "Fizyka",
+          "Względność",
+          "Szalone włosy"
+        ],
+        "aliases": [
+          "Einstein"
+        ]
+      },
+      {
+        "word": "Leonardo da Vinci",
+        "hints": [
+          "Renesans",
+          "Malarz",
+          "Wynalazki"
+        ],
+        "aliases": [
+          "da Vinci"
+        ]
+      },
+      {
+        "word": "Wolfgang Amadeus Mozart",
+        "hints": [
+          "Muzyka klasyczna",
+          "Wunderkind",
+          "Peruka"
+        ],
+        "aliases": [
+          "Mozart"
+        ]
+      },
+      {
+        "word": "Ludwig van Beethoven",
+        "hints": [
+          "Muzyka klasyczna",
+          "Głuchy",
+          "Symfonie"
+        ],
+        "aliases": [
+          "Beethoven"
+        ]
+      },
+      {
+        "word": "Fryderyk Chopin",
+        "hints": [
+          "Fortepian",
+          "Polska",
+          "Kompozytor"
+        ],
+        "aliases": [
+          "Chopin"
+        ]
+      },
+      {
+        "word": "Michael Jackson",
+        "hints": [
+          "Muzyka pop",
+          "Taniec",
+          "Rękawiczka"
+        ],
+        "aliases": [
+          "Jackson"
+        ]
+      },
+      {
+        "word": "Elvis Presley",
+        "hints": [
+          "Rock and roll",
+          "Król",
+          "Biodra"
+        ],
+        "aliases": [
+          "Elvis",
+          "Presley"
+        ]
+      },
+      {
+        "word": "Freddie Mercury",
+        "hints": [
+          "Rock",
+          "Zespół",
+          "Wąsy"
+        ],
+        "aliases": [
+          "Mercury"
+        ]
+      },
+      {
+        "word": "John Lennon",
+        "hints": [
+          "Muzyka",
+          "Zespół",
+          "Okulary"
+        ],
+        "aliases": [
+          "Lennon"
+        ]
+      },
+      {
+        "word": "Madonna",
+        "hints": [
+          "Muzyka pop",
+          "Królowa",
+          "Lata 80."
+        ]
+      },
+      {
+        "word": "Beyoncé",
+        "hints": [
+          "Muzyka pop",
+          "Piosenkarka",
+          "Występy"
+        ]
+      },
+      {
+        "word": "Eminem",
+        "hints": [
+          "Rap",
+          "Detroit",
+          "Blondyn"
+        ]
+      },
+      {
+        "word": "Bob Marley",
+        "hints": [
+          "Reggae",
+          "Jamajka",
+          "Dredy"
+        ],
+        "aliases": [
+          "Marley"
+        ]
+      },
+      {
+        "word": "Taylor Swift",
+        "hints": [
+          "Muzyka pop",
+          "Piosenkarka",
+          "Rekordy"
+        ],
+        "aliases": [
+          "Swift"
+        ]
+      },
+      {
+        "word": "Lady Gaga",
+        "hints": [
+          "Muzyka pop",
+          "Kostiumy",
+          "Piosenkarka"
+        ]
+      },
+      {
+        "word": "Rihanna",
+        "hints": [
+          "Muzyka pop",
+          "Piosenkarka",
+          "Biznes"
+        ]
+      },
+      {
+        "word": "Napoleon Bonaparte",
+        "hints": [
+          "Cesarz",
+          "Francja",
+          "Wojna"
+        ],
+        "aliases": [
+          "Napoleon"
+        ]
+      },
+      {
+        "word": "Juliusz Cezar",
+        "hints": [
+          "Rzym",
+          "Wódz",
+          "Zdrada"
+        ],
+        "aliases": [
+          "Cezar",
+          "Julius Caesar"
+        ]
+      },
+      {
+        "word": "Kleopatra",
+        "hints": [
+          "Egipt",
+          "Królowa",
+          "Starożytność"
+        ]
+      },
+      {
+        "word": "Aleksander Wielki",
+        "hints": [
+          "Starożytność",
+          "Podbój",
+          "Król"
+        ],
+        "aliases": [
+          "Aleksander Macedoński"
+        ]
+      },
+      {
+        "word": "Winston Churchill",
+        "hints": [
+          "Wojna",
+          "Premier",
+          "Cygaro"
+        ],
+        "aliases": [
+          "Churchill"
+        ]
+      },
+      {
+        "word": "Abraham Lincoln",
+        "hints": [
+          "Prezydent",
+          "Cylinder",
+          "Niewolnictwo"
+        ],
+        "aliases": [
+          "Lincoln"
+        ]
+      },
+      {
+        "word": "Martin Luther King",
+        "hints": [
+          "Prawa",
+          "Marsz",
+          "Marzenie"
+        ],
+        "aliases": [
+          "MLK"
+        ]
+      },
+      {
+        "word": "Mahatma Gandhi",
+        "hints": [
+          "Indie",
+          "Pokój",
+          "Pokojowy opór"
+        ],
+        "aliases": [
+          "Gandhi"
+        ]
+      },
+      {
+        "word": "Nelson Mandela",
+        "hints": [
+          "Więzień",
+          "Prezydent",
+          "Afryka"
+        ],
+        "aliases": [
+          "Mandela"
+        ]
+      },
+      {
+        "word": "Jan Paweł II",
+        "hints": [
+          "Papież",
+          "Polska",
+          "Podróże"
+        ],
+        "aliases": [
+          "Karol Wojtyła",
+          "Wojtyła",
+          "Papież"
+        ]
+      },
+      {
+        "word": "Mikołaj Kopernik",
+        "hints": [
+          "Astronom",
+          "Polska",
+          "Słońce"
+        ],
+        "aliases": [
+          "Kopernik"
+        ]
+      },
+      {
+        "word": "Maria Skłodowska-Curie",
+        "hints": [
+          "Nobel",
+          "Polska",
+          "Promieniotwórczość"
+        ],
+        "aliases": [
+          "Skłodowska",
+          "Maria Curie"
+        ]
+      },
+      {
+        "word": "Adam Mickiewicz",
+        "hints": [
+          "Poeta",
+          "Polska",
+          "Wieszcz"
+        ],
+        "aliases": [
+          "Mickiewicz"
+        ]
+      },
+      {
+        "word": "Lech Wałęsa",
+        "hints": [
+          "Solidarność",
+          "Polska",
+          "Wąsy"
+        ],
+        "aliases": [
+          "Wałęsa"
+        ]
+      },
+      {
+        "word": "Robert Lewandowski",
+        "hints": [
+          "Piłka",
+          "Polska",
+          "Napastnik"
+        ],
+        "aliases": [
+          "Lewandowski",
+          "Lewy"
+        ]
+      },
+      {
+        "word": "Adam Małysz",
+        "hints": [
+          "Skoki",
+          "Polska",
+          "Zima"
+        ],
+        "aliases": [
+          "Małysz"
+        ]
+      },
+      {
+        "word": "Iga Świątek",
+        "hints": [
+          "Tenis",
+          "Polska",
+          "Kort"
+        ],
+        "aliases": [
+          "Świątek"
+        ]
+      },
+      {
+        "word": "Lionel Messi",
+        "hints": [
+          "Piłka",
+          "Argentyna",
+          "Lewonożny"
+        ],
+        "aliases": [
+          "Messi"
+        ]
+      },
+      {
+        "word": "Cristiano Ronaldo",
+        "hints": [
+          "Piłka",
+          "Portugalia",
+          "Napastnik"
+        ],
+        "aliases": [
+          "Ronaldo",
+          "CR7"
+        ]
+      },
+      {
+        "word": "Diego Maradona",
+        "hints": [
+          "Piłka",
+          "Argentyna",
+          "Ręka"
+        ],
+        "aliases": [
+          "Maradona"
+        ]
+      },
+      {
+        "word": "Pelé",
+        "hints": [
+          "Piłka",
+          "Brazylia",
+          "Król"
+        ]
+      },
+      {
+        "word": "Michael Jordan",
+        "hints": [
+          "Koszykówka",
+          "Chicago",
+          "Numer 23"
+        ],
+        "aliases": [
+          "Jordan"
+        ]
+      },
+      {
+        "word": "LeBron James",
+        "hints": [
+          "Koszykówka",
+          "Los Angeles",
+          "Koszykarz"
+        ],
+        "aliases": [
+          "LeBron"
+        ]
+      },
+      {
+        "word": "Usain Bolt",
+        "hints": [
+          "Sprint",
+          "Jamajka",
+          "Błyskawica"
+        ],
+        "aliases": [
+          "Bolt"
+        ]
+      },
+      {
+        "word": "Muhammad Ali",
+        "hints": [
+          "Boks",
+          "Ring",
+          "Największy"
+        ],
+        "aliases": [
+          "Ali"
+        ]
+      },
+      {
+        "word": "Mike Tyson",
+        "hints": [
+          "Boks",
+          "Ring",
+          "Waga ciężka"
+        ],
+        "aliases": [
+          "Tyson"
+        ]
+      },
+      {
+        "word": "Michael Phelps",
+        "hints": [
+          "Pływanie",
+          "Medale",
+          "Basen"
+        ],
+        "aliases": [
+          "Phelps"
+        ]
+      },
+      {
+        "word": "Serena Williams",
+        "hints": [
+          "Tenis",
+          "Kort",
+          "Rekordy"
+        ],
+        "aliases": [
+          "Serena"
+        ]
+      },
+      {
+        "word": "Roger Federer",
+        "hints": [
+          "Tenis",
+          "Szwajcaria",
+          "Kort"
+        ],
+        "aliases": [
+          "Federer"
+        ]
+      },
+      {
+        "word": "Lewis Hamilton",
+        "hints": [
+          "Wyścigi",
+          "Formuła 1",
+          "Anglia"
+        ],
+        "aliases": [
+          "Hamilton"
+        ]
+      },
+      {
+        "word": "Max Verstappen",
+        "hints": [
+          "Wyścigi",
+          "Formuła 1",
+          "Holandia"
+        ],
+        "aliases": [
+          "Verstappen"
+        ]
+      },
+      {
+        "word": "Pablo Picasso",
+        "hints": [
+          "Malarz",
+          "Kubizm",
+          "Hiszpania"
+        ],
+        "aliases": [
+          "Picasso"
+        ]
+      },
+      {
+        "word": "Vincent van Gogh",
+        "hints": [
+          "Malarz",
+          "Ucho",
+          "Słoneczniki"
+        ],
+        "aliases": [
+          "van Gogh"
+        ]
+      },
+      {
+        "word": "Salvador Dalí",
+        "hints": [
+          "Malarz",
+          "Surrealizm",
+          "Wąsy"
+        ],
+        "aliases": [
+          "Dali"
+        ]
+      },
+      {
+        "word": "Frida Kahlo",
+        "hints": [
+          "Malarka",
+          "Meksyk",
+          "Autoportrety"
+        ],
+        "aliases": [
+          "Frida"
+        ]
+      },
+      {
+        "word": "Michał Anioł",
+        "hints": [
+          "Renesans",
+          "Rzeźbiarz",
+          "Kaplica"
+        ],
+        "aliases": [
+          "Michelangelo"
+        ]
+      },
+      {
+        "word": "William Shakespeare",
+        "hints": [
+          "Pisarz",
+          "Teatr",
+          "Anglia"
+        ],
+        "aliases": [
+          "Shakespeare",
+          "Szekspir"
+        ]
+      },
+      {
+        "word": "Charles Darwin",
+        "hints": [
+          "Ewolucja",
+          "Naukowiec",
+          "Podróż"
+        ],
+        "aliases": [
+          "Darwin"
+        ]
+      },
+      {
+        "word": "Isaac Newton",
+        "hints": [
+          "Grawitacja",
+          "Jabłko",
+          "Fizyka"
+        ],
+        "aliases": [
+          "Newton"
+        ]
+      },
+      {
+        "word": "Galileusz",
+        "hints": [
+          "Astronomia",
+          "Teleskop",
+          "Włochy"
+        ],
+        "aliases": [
+          "Galileo",
+          "Galileo Galilei"
+        ]
+      },
+      {
+        "word": "Nikola Tesla",
+        "hints": [
+          "Wynalazca",
+          "Prąd",
+          "Elektryczność"
+        ],
+        "aliases": [
+          "Tesla"
+        ]
+      },
+      {
+        "word": "Thomas Edison",
+        "hints": [
+          "Wynalazca",
+          "Żarówka",
+          "Prąd"
+        ],
+        "aliases": [
+          "Edison"
+        ]
+      },
+      {
+        "word": "Stephen Hawking",
+        "hints": [
+          "Kosmos",
+          "Wózek",
+          "Fizyka"
+        ],
+        "aliases": [
+          "Hawking"
+        ]
+      },
+      {
+        "word": "Steve Jobs",
+        "hints": [
+          "Technologia",
+          "Jabłko",
+          "Golf"
+        ],
+        "aliases": [
+          "Jobs"
+        ]
+      },
+      {
+        "word": "Bill Gates",
+        "hints": [
+          "Technologia",
+          "Okulary",
+          "Pieniądze"
+        ],
+        "aliases": [
+          "Gates"
+        ]
+      },
+      {
+        "word": "Elon Musk",
+        "hints": [
+          "Technologia",
+          "Rakiety",
+          "Pieniądze"
+        ],
+        "aliases": [
+          "Musk"
+        ]
+      },
+      {
+        "word": "Mark Zuckerberg",
+        "hints": [
+          "Technologia",
+          "Internet",
+          "Bluza"
+        ],
+        "aliases": [
+          "Zuckerberg"
+        ]
+      },
+      {
+        "word": "Walt Disney",
+        "hints": [
+          "Animacja",
+          "Myszka",
+          "Park rozrywki"
+        ],
+        "aliases": [
+          "Disney"
+        ]
+      },
+      {
+        "word": "Charlie Chaplin",
+        "hints": [
+          "Kino nieme",
+          "Wąsik",
+          "Cylinder"
+        ],
+        "aliases": [
+          "Chaplin"
+        ]
+      },
+      {
+        "word": "Marilyn Monroe",
+        "hints": [
+          "Aktorka",
+          "Hollywood",
+          "Blondynka"
+        ],
+        "aliases": [
+          "Monroe"
+        ]
+      },
+      {
+        "word": "Audrey Hepburn",
+        "hints": [
+          "Aktorka",
+          "Hollywood",
+          "Elegancja"
+        ],
+        "aliases": [
+          "Hepburn"
+        ]
+      },
+      {
+        "word": "Leonardo DiCaprio",
+        "hints": [
+          "Aktor",
+          "Hollywood",
+          "Statek"
+        ],
+        "aliases": [
+          "DiCaprio"
+        ]
+      },
+      {
+        "word": "Brad Pitt",
+        "hints": [
+          "Aktor",
+          "Hollywood",
+          "Przystojny"
+        ],
+        "aliases": [
+          "Pitt"
+        ]
+      },
+      {
+        "word": "Johnny Depp",
+        "hints": [
+          "Aktor",
+          "Hollywood",
+          "Piracki"
+        ],
+        "aliases": [
+          "Depp"
+        ]
+      },
+      {
+        "word": "Tom Cruise",
+        "hints": [
+          "Aktor",
+          "Hollywood",
+          "Akcja"
+        ],
+        "aliases": [
+          "Cruise"
+        ]
+      },
+      {
+        "word": "Arnold Schwarzenegger",
+        "hints": [
+          "Aktor",
+          "Mięśnie",
+          "Gubernator"
+        ],
+        "aliases": [
+          "Schwarzenegger",
+          "Arnold"
+        ]
+      },
+      {
+        "word": "Sylvester Stallone",
+        "hints": [
+          "Aktor",
+          "Boks",
+          "Akcja"
+        ],
+        "aliases": [
+          "Stallone"
+        ]
+      },
+      {
+        "word": "Jackie Chan",
+        "hints": [
+          "Aktor",
+          "Sztuki walki",
+          "Akcja"
+        ]
+      },
+      {
+        "word": "Bruce Lee",
+        "hints": [
+          "Aktor",
+          "Sztuki walki",
+          "Legenda"
+        ]
+      },
+      {
+        "word": "Will Smith",
+        "hints": [
+          "Aktor",
+          "Hollywood",
+          "Rap"
+        ]
+      },
+      {
+        "word": "Robert Downey Jr.",
+        "hints": [
+          "Aktor",
+          "Hollywood",
+          "Zbroja"
+        ],
+        "aliases": [
+          "Robert Downey Junior",
+          "Downey"
+        ]
+      },
+      {
+        "word": "Keanu Reeves",
+        "hints": [
+          "Aktor",
+          "Hollywood",
+          "Matrix"
+        ],
+        "aliases": [
+          "Keanu",
+          "Reeves"
+        ]
+      },
+      {
+        "word": "Krzysztof Kolumb",
+        "hints": [
+          "Odkrywca",
+          "Statek",
+          "Ameryka"
+        ],
+        "aliases": [
+          "Kolumb"
+        ]
+      },
+      {
+        "word": "Marco Polo",
+        "hints": [
+          "Odkrywca",
+          "Podróż",
+          "Azja"
+        ]
+      },
+      {
+        "word": "Neil Armstrong",
+        "hints": [
+          "Kosmos",
+          "Księżyc",
+          "Pierwszy"
+        ],
+        "aliases": [
+          "Armstrong"
+        ]
+      },
+      {
+        "word": "Jurij Gagarin",
+        "hints": [
+          "Kosmos",
+          "Pierwszy",
+          "Rosja"
+        ],
+        "aliases": [
+          "Gagarin"
+        ]
+      },
+      {
+        "word": "Królowa Elżbieta II",
+        "hints": [
+          "Wielka Brytania",
+          "Korona",
+          "Monarchini"
+        ],
+        "aliases": [
+          "Elżbieta II",
+          "Królowa Elżbieta"
+        ]
+      },
+      {
+        "word": "Księżna Diana",
+        "hints": [
+          "Wielka Brytania",
+          "Popularność",
+          "Rodzina królewska"
+        ],
+        "aliases": [
+          "Diana",
+          "Lady Di"
+        ]
+      },
+      {
+        "word": "Zygmunt Freud",
+        "hints": [
+          "Psychologia",
+          "Sny",
+          "Gabinet"
+        ],
+        "aliases": [
+          "Freud"
+        ]
+      },
+      {
+        "word": "Karol Marks",
+        "hints": [
+          "Filozofia",
+          "Broda",
+          "Ekonomia"
+        ],
+        "aliases": [
+          "Marks",
+          "Karl Marx"
+        ]
+      },
+      {
+        "word": "Sokrates",
+        "hints": [
+          "Filozof",
+          "Starożytność",
+          "Dialog"
+        ]
+      },
+      {
+        "word": "Arystoteles",
+        "hints": [
+          "Filozof",
+          "Starożytność",
+          "Nauczyciel"
+        ]
+      },
+      {
+        "word": "Platon",
+        "hints": [
+          "Filozof",
+          "Starożytność",
+          "Państwo"
+        ]
+      },
+      {
+        "word": "Archimedes",
+        "hints": [
+          "Starożytność",
+          "Wanna",
+          "Wynalazca"
+        ]
+      },
+      {
+        "word": "Pitagoras",
+        "hints": [
+          "Starożytność",
+          "Trójkąt",
+          "Matematyka"
+        ]
+      },
+      {
+        "word": "Hipokrates",
+        "hints": [
+          "Medycyna",
+          "Starożytność",
+          "Przysięga"
+        ]
+      },
+      {
+        "word": "Joanna d'Arc",
+        "hints": [
+          "Francja",
+          "Wojna",
+          "Dziewica"
+        ],
+        "aliases": [
+          "Joan of Arc"
+        ]
+      },
+      {
+        "word": "Marie Antoinette",
+        "hints": [
+          "Francja",
+          "Królowa",
+          "Wersal"
+        ],
+        "aliases": [
+          "Maria Antonina"
+        ]
+      },
+      {
+        "word": "Cesarz Neron",
+        "hints": [
+          "Rzym",
+          "Pożar",
+          "Starożytność"
+        ],
+        "aliases": [
+          "Neron"
+        ]
+      },
+      {
+        "word": "Dżyngis-chan",
+        "hints": [
+          "Mongolia",
+          "Podbój",
+          "Wódz"
+        ],
+        "aliases": [
+          "Czyngis-chan",
+          "Genghis Khan"
+        ]
+      },
+      {
+        "word": "Hannibal",
+        "hints": [
+          "Starożytność",
+          "Słonie",
+          "Wódz"
+        ]
+      },
+      {
+        "word": "Ed Sheeran",
+        "hints": [
+          "Piosenkarz",
+          "Rude włosy",
+          "Gitara"
+        ],
+        "aliases": [
+          "Sheeran"
+        ]
+      },
+      {
+        "word": "Billie Eilish",
+        "hints": [
+          "Piosenkarka",
+          "Szept",
+          "Zielone włosy"
+        ],
+        "aliases": [
+          "Eilish"
+        ]
+      },
+      {
+        "word": "Adele",
+        "hints": [
+          "Piosenkarka",
+          "Ballady",
+          "Wielka Brytania"
+        ]
+      },
+      {
+        "word": "Justin Bieber",
+        "hints": [
+          "Piosenkarz",
+          "Kanada",
+          "Baby"
+        ],
+        "aliases": [
+          "Bieber"
+        ]
+      },
+      {
+        "word": "Ariana Grande",
+        "hints": [
+          "Piosenkarka",
+          "Kucyk",
+          "Wysoki głos"
+        ],
+        "aliases": [
+          "Grande"
+        ]
+      },
+      {
+        "word": "Shakira",
+        "hints": [
+          "Piosenkarka",
+          "Kolumbia",
+          "Biodra"
+        ]
+      },
+      {
+        "word": "Bruno Mars",
+        "hints": [
+          "Piosenkarz",
+          "Funk",
+          "Kapelusz"
+        ]
+      },
+      {
+        "word": "Snoop Dogg",
+        "hints": [
+          "Rap",
+          "Warkoczyki",
+          "Luz"
+        ],
+        "aliases": [
+          "Snoop"
+        ]
+      },
+      {
+        "word": "Kanye West",
+        "hints": [
+          "Rap",
+          "Kontrowersje",
+          "Moda"
+        ],
+        "aliases": [
+          "Kanye"
+        ]
+      },
+      {
+        "word": "Dua Lipa",
+        "hints": [
+          "Piosenkarka",
+          "Muzyka pop",
+          "Taniec"
+        ]
+      },
+      {
+        "word": "Harry Styles",
+        "hints": [
+          "Piosenkarz",
+          "One Direction",
+          "Moda"
+        ],
+        "aliases": [
+          "Styles"
+        ]
+      },
+      {
+        "word": "Selena Gomez",
+        "hints": [
+          "Piosenkarka",
+          "Aktorka",
+          "Disney"
+        ],
+        "aliases": [
+          "Gomez"
+        ]
+      },
+      {
+        "word": "Miley Cyrus",
+        "hints": [
+          "Piosenkarka",
+          "Hannah Montana",
+          "Kula do burzenia"
+        ],
+        "aliases": [
+          "Cyrus"
+        ]
+      },
+      {
+        "word": "Britney Spears",
+        "hints": [
+          "Piosenkarka",
+          "Muzyka pop",
+          "Szkolny mundurek"
+        ],
+        "aliases": [
+          "Britney"
+        ]
+      },
+      {
+        "word": "Celine Dion",
+        "hints": [
+          "Piosenkarka",
+          "Titanic",
+          "Kanada"
+        ],
+        "aliases": [
+          "Dion"
+        ]
+      },
+      {
+        "word": "Whitney Houston",
+        "hints": [
+          "Piosenkarka",
+          "Ballady",
+          "Bodyguard"
+        ],
+        "aliases": [
+          "Houston"
+        ]
+      },
+      {
+        "word": "Tom Hanks",
+        "hints": [
+          "Aktor",
+          "Hollywood",
+          "Forrest Gump"
+        ],
+        "aliases": [
+          "Hanks"
+        ]
+      },
+      {
+        "word": "Morgan Freeman",
+        "hints": [
+          "Aktor",
+          "Głos",
+          "Hollywood"
+        ],
+        "aliases": [
+          "Freeman"
+        ]
+      },
+      {
+        "word": "Angelina Jolie",
+        "hints": [
+          "Aktorka",
+          "Hollywood",
+          "Usta"
+        ],
+        "aliases": [
+          "Jolie"
+        ]
+      },
+      {
+        "word": "Jennifer Aniston",
+        "hints": [
+          "Aktorka",
+          "Przyjaciele",
+          "Fryzura"
+        ],
+        "aliases": [
+          "Aniston"
+        ]
+      },
+      {
+        "word": "Scarlett Johansson",
+        "hints": [
+          "Aktorka",
+          "Czarna Wdowa",
+          "Hollywood"
+        ],
+        "aliases": [
+          "Johansson"
+        ]
+      },
+      {
+        "word": "Margot Robbie",
+        "hints": [
+          "Aktorka",
+          "Barbie",
+          "Hollywood"
+        ],
+        "aliases": [
+          "Robbie"
+        ]
+      },
+      {
+        "word": "Dwayne Johnson",
+        "hints": [
+          "Aktor",
+          "Zapaśnik",
+          "Skała"
+        ],
+        "aliases": [
+          "The Rock",
+          "Rock"
+        ]
+      },
+      {
+        "word": "Vin Diesel",
+        "hints": [
+          "Aktor",
+          "Szybcy i wściekli",
+          "Łysy"
+        ],
+        "aliases": [
+          "Diesel"
+        ]
+      },
+      {
+        "word": "Jason Statham",
+        "hints": [
+          "Aktor",
+          "Łysy",
+          "Kopniaki"
+        ],
+        "aliases": [
+          "Statham"
+        ]
+      },
+      {
+        "word": "Zendaya",
+        "hints": [
+          "Aktorka",
+          "Diuna",
+          "Moda"
+        ]
+      },
+      {
+        "word": "Tom Holland",
+        "hints": [
+          "Aktor",
+          "Spider-Man",
+          "Młody"
+        ],
+        "aliases": [
+          "Holland"
+        ]
+      },
+      {
+        "word": "Emma Watson",
+        "hints": [
+          "Aktorka",
+          "Hermiona",
+          "Wielka Brytania"
+        ],
+        "aliases": [
+          "Watson"
+        ]
+      },
+      {
+        "word": "Daniel Radcliffe",
+        "hints": [
+          "Aktor",
+          "Harry Potter",
+          "Okulary"
+        ],
+        "aliases": [
+          "Radcliffe"
+        ]
+      },
+      {
+        "word": "Rowan Atkinson",
+        "hints": [
+          "Aktor",
+          "Jaś Fasola",
+          "Miny"
+        ],
+        "aliases": [
+          "Atkinson"
+        ]
+      },
+      {
+        "word": "Jim Carrey",
+        "hints": [
+          "Aktor",
+          "Miny",
+          "Maska"
+        ],
+        "aliases": [
+          "Carrey"
+        ]
+      },
+      {
+        "word": "Meryl Streep",
+        "hints": [
+          "Aktorka",
+          "Oscary",
+          "Hollywood"
+        ],
+        "aliases": [
+          "Streep"
+        ]
+      },
+      {
+        "word": "Kylian Mbappé",
+        "hints": [
+          "Piłka nożna",
+          "Francja",
+          "Szybkość"
+        ],
+        "aliases": [
+          "Mbappe"
+        ]
+      },
+      {
+        "word": "Erling Haaland",
+        "hints": [
+          "Piłka nożna",
+          "Norwegia",
+          "Bramki"
+        ],
+        "aliases": [
+          "Haaland"
+        ]
+      },
+      {
+        "word": "Neymar",
+        "hints": [
+          "Piłka nożna",
+          "Brazylia",
+          "Dryblingi"
+        ]
+      },
+      {
+        "word": "Zlatan Ibrahimović",
+        "hints": [
+          "Piłka nożna",
+          "Szwecja",
+          "Ego"
+        ],
+        "aliases": [
+          "Zlatan",
+          "Ibrahimović"
+        ]
+      },
+      {
+        "word": "Kobe Bryant",
+        "hints": [
+          "Koszykówka",
+          "Los Angeles",
+          "Mamba"
+        ],
+        "aliases": [
+          "Kobe"
+        ]
+      },
+      {
+        "word": "Tiger Woods",
+        "hints": [
+          "Golf",
+          "USA",
+          "Czerwona koszulka"
+        ],
+        "aliases": [
+          "Woods"
+        ]
+      },
+      {
+        "word": "Novak Djokovic",
+        "hints": [
+          "Tenis",
+          "Serbia",
+          "Rekordy"
+        ],
+        "aliases": [
+          "Djokovic",
+          "Dżoković"
+        ]
+      },
+      {
+        "word": "Rafael Nadal",
+        "hints": [
+          "Tenis",
+          "Hiszpania",
+          "Mączka"
+        ],
+        "aliases": [
+          "Nadal"
+        ]
+      },
+      {
+        "word": "Conor McGregor",
+        "hints": [
+          "MMA",
+          "Irlandia",
+          "Gadane"
+        ],
+        "aliases": [
+          "McGregor"
+        ]
+      },
+      {
+        "word": "Jeff Bezos",
+        "hints": [
+          "Biznes",
+          "Amazon",
+          "Kosmos"
+        ],
+        "aliases": [
+          "Bezos"
+        ]
+      },
+      {
+        "word": "MrBeast",
+        "hints": [
+          "YouTube",
+          "Wyzwania",
+          "Nagrody"
+        ],
+        "aliases": [
+          "Mr Beast"
+        ]
+      },
+      {
+        "word": "Kim Kardashian",
+        "hints": [
+          "Celebrytka",
+          "Reality show",
+          "Instagram"
+        ],
+        "aliases": [
+          "Kardashian"
+        ]
+      },
+      {
+        "word": "Gordon Ramsay",
+        "hints": [
+          "Kucharz",
+          "Krzyki",
+          "Telewizja"
+        ],
+        "aliases": [
+          "Ramsay"
+        ]
+      },
+      {
+        "word": "David Attenborough",
+        "hints": [
+          "Przyroda",
+          "Dokumenty",
+          "Głos"
+        ],
+        "aliases": [
+          "Attenborough"
+        ]
+      },
+      {
+        "word": "Bear Grylls",
+        "hints": [
+          "Przetrwanie",
+          "Dzikie tereny",
+          "Telewizja"
+        ],
+        "aliases": [
+          "Grylls"
+        ]
+      },
+      {
+        "word": "Oprah Winfrey",
+        "hints": [
+          "Talk-show",
+          "Telewizja",
+          "USA"
+        ],
+        "aliases": [
+          "Oprah"
+        ]
+      },
+      {
+        "word": "Stanisław Lem",
+        "hints": [
+          "Pisarz",
+          "Fantastyka",
+          "Solaris"
+        ],
+        "aliases": [
+          "Lem"
+        ]
+      },
+      {
+        "word": "Andrzej Sapkowski",
+        "hints": [
+          "Pisarz",
+          "Wiedźmin",
+          "Polska"
+        ],
+        "aliases": [
+          "Sapkowski"
+        ]
+      },
+      {
+        "word": "J.K. Rowling",
+        "hints": [
+          "Pisarka",
+          "Harry Potter",
+          "Wielka Brytania"
+        ],
+        "aliases": [
+          "Rowling"
+        ]
+      },
+      {
+        "word": "Stephen King",
+        "hints": [
+          "Pisarz",
+          "Horrory",
+          "Maine"
+        ],
+        "aliases": [
+          "King"
+        ]
+      },
+      {
+        "word": "Agatha Christie",
+        "hints": [
+          "Pisarka",
+          "Kryminały",
+          "Poirot"
+        ],
+        "aliases": [
+          "Christie"
+        ]
+      },
+      {
+        "word": "J.R.R. Tolkien",
+        "hints": [
+          "Pisarz",
+          "Hobbit",
+          "Fantastyka"
+        ],
+        "aliases": [
+          "Tolkien"
+        ]
+      },
+      {
+        "word": "Hans Christian Andersen",
+        "hints": [
+          "Baśnie",
+          "Dania",
+          "Mała syrenka"
+        ],
+        "aliases": [
+          "Andersen"
+        ]
+      },
+      {
+        "word": "Bracia Grimm",
+        "hints": [
+          "Baśnie",
+          "Niemcy",
+          "Kopciuszek"
+        ],
+        "aliases": [
+          "Grimm"
+        ]
+      },
+      {
+        "word": "Matka Teresa",
+        "hints": [
+          "Zakonnica",
+          "Kalkuta",
+          "Pomoc biednym"
+        ]
+      },
+      {
+        "word": "Jan Sebastian Bach",
+        "hints": [
+          "Kompozytor",
+          "Organy",
+          "Barok"
+        ],
+        "aliases": [
+          "Bach"
+        ]
+      },
+      {
+        "word": "Andy Warhol",
+        "hints": [
+          "Pop-art",
+          "Puszki zupy",
+          "Biała peruka"
+        ],
+        "aliases": [
+          "Warhol"
+        ]
+      },
+      {
+        "word": "Banksy",
+        "hints": [
+          "Graffiti",
+          "Anonim",
+          "Szablony"
+        ]
+      },
+      {
+        "word": "Coco Chanel",
+        "hints": [
+          "Moda",
+          "Perfumy",
+          "Mała czarna"
+        ],
+        "aliases": [
+          "Chanel"
+        ]
+      },
+      {
+        "word": "Barack Obama",
+        "hints": [
+          "Prezydent",
+          "USA",
+          "Przemówienia"
+        ],
+        "aliases": [
+          "Obama"
+        ]
+      },
+      {
+        "word": "John F. Kennedy",
+        "hints": [
+          "Prezydent",
+          "USA",
+          "Zamach"
+        ],
+        "aliases": [
+          "Kennedy"
+        ]
+      },
+      {
+        "word": "Alfred Nobel",
+        "hints": [
+          "Dynamit",
+          "Nagroda",
+          "Szwecja"
+        ],
+        "aliases": [
+          "Nobel"
+        ]
+      },
+      {
+        "word": "Bracia Wright",
+        "hints": [
+          "Samolot",
+          "Pierwszy lot",
+          "USA"
+        ],
+        "aliases": [
+          "Wright"
+        ]
+      },
+      {
+        "word": "Ludwik Pasteur",
+        "hints": [
+          "Szczepionki",
+          "Wścieklizna",
+          "Francja"
+        ],
+        "aliases": [
+          "Pasteur"
+        ]
+      },
+      {
+        "word": "Che Guevara",
+        "hints": [
+          "Rewolucja",
+          "Beret",
+          "Kuba"
+        ],
+        "aliases": [
+          "Che"
+        ]
+      },
+      {
+        "word": "Al Capone",
+        "hints": [
+          "Gangster",
+          "Chicago",
+          "Prohibicja"
+        ],
+        "aliases": [
+          "Capone"
+        ]
+      },
+      {
+        "word": "Elton John",
+        "hints": [
+          "Piosenkarz",
+          "Okulary",
+          "Fortepian"
+        ],
+        "aliases": [
+          "Elton"
+        ]
+      },
+      {
+        "word": "David Bowie",
+        "hints": [
+          "Rock",
+          "Błyskawica na twarzy",
+          "Kosmos"
+        ],
+        "aliases": [
+          "Bowie"
+        ]
+      },
+      {
+        "word": "Kurt Cobain",
+        "hints": [
+          "Grunge",
+          "Nirvana",
+          "Gitara"
+        ],
+        "aliases": [
+          "Cobain"
+        ]
+      },
+      {
+        "word": "Ozzy Osbourne",
+        "hints": [
+          "Metal",
+          "Książę ciemności",
+          "Nietoperz"
+        ],
+        "aliases": [
+          "Ozzy"
+        ]
+      },
+      {
+        "word": "Jimi Hendrix",
+        "hints": [
+          "Gitara",
+          "Woodstock",
+          "Lata 60."
+        ],
+        "aliases": [
+          "Hendrix"
+        ]
+      },
+      {
+        "word": "Frank Sinatra",
+        "hints": [
+          "Śpiewak",
+          "Las Vegas",
+          "My Way"
+        ],
+        "aliases": [
+          "Sinatra"
+        ]
+      },
+      {
+        "word": "Louis Armstrong",
+        "hints": [
+          "Jazz",
+          "Trąbka",
+          "Chrypka"
+        ]
+      },
+      {
+        "word": "Stevie Wonder",
+        "hints": [
+          "Niewidomy",
+          "Soul",
+          "Okulary"
+        ],
+        "aliases": [
+          "Wonder"
+        ]
+      },
+      {
+        "word": "Tina Turner",
+        "hints": [
+          "Piosenkarka",
+          "Energia",
+          "Rock"
+        ],
+        "aliases": [
+          "Turner"
+        ]
+      },
+      {
+        "word": "Mariah Carey",
+        "hints": [
+          "Piosenkarka",
+          "Święta",
+          "Wysokie dźwięki"
+        ],
+        "aliases": [
+          "Carey"
+        ]
+      },
+      {
+        "word": "Katy Perry",
+        "hints": [
+          "Piosenkarka",
+          "Kolorowe stroje",
+          "Muzyka pop"
+        ],
+        "aliases": [
+          "Perry"
+        ]
+      },
+      {
+        "word": "Sean Connery",
+        "hints": [
+          "Aktor",
+          "Szkocja",
+          "Agent 007"
+        ],
+        "aliases": [
+          "Connery"
+        ]
+      },
+      {
+        "word": "Clint Eastwood",
+        "hints": [
+          "Aktor",
+          "Western",
+          "Reżyser"
+        ],
+        "aliases": [
+          "Eastwood"
+        ]
+      },
+      {
+        "word": "Al Pacino",
+        "hints": [
+          "Aktor",
+          "Ojciec chrzestny",
+          "Mafia"
+        ],
+        "aliases": [
+          "Pacino"
+        ]
+      },
+      {
+        "word": "Robert De Niro",
+        "hints": [
+          "Aktor",
+          "Mafia",
+          "Taksówkarz"
+        ],
+        "aliases": [
+          "De Niro"
+        ]
+      },
+      {
+        "word": "Harrison Ford",
+        "hints": [
+          "Aktor",
+          "Indiana Jones",
+          "Han Solo"
+        ],
+        "aliases": [
+          "Ford"
+        ]
+      },
+      {
+        "word": "Bruce Willis",
+        "hints": [
+          "Aktor",
+          "Szklana pułapka",
+          "Łysy"
+        ],
+        "aliases": [
+          "Willis"
+        ]
+      },
+      {
+        "word": "Samuel L. Jackson",
+        "hints": [
+          "Aktor",
+          "Pulp Fiction",
+          "Nick Fury"
+        ],
+        "aliases": [
+          "Samuel Jackson"
+        ]
+      },
+      {
+        "word": "Julia Roberts",
+        "hints": [
+          "Aktorka",
+          "Pretty Woman",
+          "Uśmiech"
+        ],
+        "aliases": [
+          "Roberts"
+        ]
+      },
+      {
+        "word": "Hugh Jackman",
+        "hints": [
+          "Aktor",
+          "Wolverine",
+          "Australia"
+        ],
+        "aliases": [
+          "Jackman"
+        ]
+      },
+      {
+        "word": "Ryan Reynolds",
+        "hints": [
+          "Aktor",
+          "Deadpool",
+          "Żarty"
+        ],
+        "aliases": [
+          "Reynolds"
+        ]
+      },
+      {
+        "word": "Chris Hemsworth",
+        "hints": [
+          "Aktor",
+          "Thor",
+          "Australia"
+        ],
+        "aliases": [
+          "Hemsworth"
+        ]
+      },
+      {
+        "word": "Ryan Gosling",
+        "hints": [
+          "Aktor",
+          "Ken",
+          "La La Land"
+        ],
+        "aliases": [
+          "Gosling"
+        ]
+      },
+      {
+        "word": "Eddie Murphy",
+        "hints": [
+          "Aktor",
+          "Komedie",
+          "Osioł ze Shreka"
+        ],
+        "aliases": [
+          "Murphy"
+        ]
+      },
+      {
+        "word": "Adam Sandler",
+        "hints": [
+          "Aktor",
+          "Komedie",
+          "Luz"
+        ],
+        "aliases": [
+          "Sandler"
+        ]
+      },
+      {
+        "word": "Steven Spielberg",
+        "hints": [
+          "Reżyser",
+          "Szczęki",
+          "E.T."
+        ],
+        "aliases": [
+          "Spielberg"
+        ]
+      },
+      {
+        "word": "Quentin Tarantino",
+        "hints": [
+          "Reżyser",
+          "Pulp Fiction",
+          "Krew"
+        ],
+        "aliases": [
+          "Tarantino"
+        ]
+      },
+      {
+        "word": "James Cameron",
+        "hints": [
+          "Reżyser",
+          "Titanic",
+          "Avatar"
+        ],
+        "aliases": [
+          "Cameron"
+        ]
+      },
+      {
+        "word": "Alfred Hitchcock",
+        "hints": [
+          "Reżyser",
+          "Suspens",
+          "Ptaki"
+        ],
+        "aliases": [
+          "Hitchcock"
+        ]
+      },
+      {
+        "word": "Michael Schumacher",
+        "hints": [
+          "Formuła 1",
+          "Ferrari",
+          "Niemcy"
+        ],
+        "aliases": [
+          "Schumacher"
+        ]
+      },
+      {
+        "word": "Ayrton Senna",
+        "hints": [
+          "Formuła 1",
+          "Brazylia",
+          "Legenda"
+        ],
+        "aliases": [
+          "Senna"
+        ]
+      },
+      {
+        "word": "Zinedine Zidane",
+        "hints": [
+          "Piłka nożna",
+          "Francja",
+          "Główka w finale"
+        ],
+        "aliases": [
+          "Zidane"
+        ]
+      },
+      {
+        "word": "Ronaldinho",
+        "hints": [
+          "Piłka nożna",
+          "Brazylia",
+          "Uśmiech"
+        ]
+      },
+      {
+        "word": "David Beckham",
+        "hints": [
+          "Piłka nożna",
+          "Anglia",
+          "Rzuty wolne"
+        ],
+        "aliases": [
+          "Beckham"
+        ]
+      },
+      {
+        "word": "Shaquille O'Neal",
+        "hints": [
+          "Koszykówka",
+          "Olbrzym",
+          "Wsady"
+        ],
+        "aliases": [
+          "Shaq"
+        ]
+      },
+      {
+        "word": "Stephen Curry",
+        "hints": [
+          "Koszykówka",
+          "Rzuty za trzy",
+          "Golden State"
+        ],
+        "aliases": [
+          "Curry"
+        ]
+      },
+      {
+        "word": "Floyd Mayweather",
+        "hints": [
+          "Boks",
+          "Niepokonany",
+          "Pieniądze"
+        ],
+        "aliases": [
+          "Mayweather"
+        ]
+      },
+      {
+        "word": "Simone Biles",
+        "hints": [
+          "Gimnastyka",
+          "Złote medale",
+          "USA"
+        ],
+        "aliases": [
+          "Biles"
+        ]
+      },
+      {
+        "word": "Magnus Carlsen",
+        "hints": [
+          "Szachy",
+          "Norwegia",
+          "Mistrz świata"
+        ],
+        "aliases": [
+          "Carlsen"
+        ]
+      },
+      {
+        "word": "Warren Buffett",
+        "hints": [
+          "Inwestor",
+          "Giełda",
+          "Miliarder"
+        ],
+        "aliases": [
+          "Buffett"
+        ]
+      },
+      {
+        "word": "Henry Ford",
+        "hints": [
+          "Samochody",
+          "Taśma produkcyjna",
+          "USA"
+        ]
+      },
+      {
+        "word": "Greta Thunberg",
+        "hints": [
+          "Klimat",
+          "Szwecja",
+          "Strajk"
+        ],
+        "aliases": [
+          "Greta",
+          "Thunberg"
+        ]
+      },
+      {
+        "word": "Anna Frank",
+        "hints": [
+          "Pamiętnik",
+          "Wojna",
+          "Kryjówka"
+        ],
+        "aliases": [
+          "Anne Frank"
+        ]
+      },
+      {
+        "word": "George Washington",
+        "hints": [
+          "Prezydent",
+          "USA",
+          "Banknot"
+        ],
+        "aliases": [
+          "Washington"
+        ]
+      },
+      {
+        "word": "Tutanchamon",
+        "hints": [
+          "Faraon",
+          "Złota maska",
+          "Grobowiec"
+        ]
+      },
+      {
+        "word": "Henryk VIII",
+        "hints": [
+          "Król",
+          "Anglia",
+          "Sześć żon"
+        ]
+      },
+      {
+        "word": "Królowa Wiktoria",
+        "hints": [
+          "Monarchini",
+          "Anglia",
+          "Epoka"
+        ],
+        "aliases": [
+          "Wiktoria"
+        ]
+      },
+      {
+        "word": "Ludwik XIV",
+        "hints": [
+          "Król Słońce",
+          "Wersal",
+          "Francja"
+        ]
+      },
+      {
+        "word": "Rasputin",
+        "hints": [
+          "Rosja",
+          "Mnich",
+          "Car"
+        ]
+      },
+      {
+        "word": "Margaret Thatcher",
+        "hints": [
+          "Żelazna dama",
+          "Anglia",
+          "Premier"
+        ],
+        "aliases": [
+          "Thatcher"
+        ]
+      },
+      {
+        "word": "Antonio Vivaldi",
+        "hints": [
+          "Kompozytor",
+          "Cztery pory roku",
+          "Wenecja"
+        ],
+        "aliases": [
+          "Vivaldi"
+        ]
+      },
+      {
+        "word": "Claude Monet",
+        "hints": [
+          "Malarz",
+          "Lilie wodne",
+          "Impresjonizm"
+        ],
+        "aliases": [
+          "Monet"
+        ]
+      },
+      {
+        "word": "Rembrandt",
+        "hints": [
+          "Malarz",
+          "Holandia",
+          "Światłocień"
+        ]
+      },
+      {
+        "word": "Charles Dickens",
+        "hints": [
+          "Pisarz",
+          "Opowieść wigilijna",
+          "Londyn"
+        ],
+        "aliases": [
+          "Dickens"
+        ]
+      },
+      {
+        "word": "Juliusz Verne",
+        "hints": [
+          "Pisarz",
+          "Podróże",
+          "80 dni"
+        ],
+        "aliases": [
+          "Verne"
+        ]
+      },
+      {
+        "word": "Homer",
+        "hints": [
+          "Poeta",
+          "Grecja",
+          "Odyseja"
+        ]
+      },
+      {
+        "word": "Alan Turing",
+        "hints": [
+          "Matematyk",
+          "Komputer",
+          "Szyfry"
+        ],
+        "aliases": [
+          "Turing"
+        ]
+      },
+      {
+        "word": "Ferdynand Magellan",
+        "hints": [
+          "Podróżnik",
+          "Dookoła świata",
+          "Statki"
+        ],
+        "aliases": [
+          "Magellan"
+        ]
+      },
+      {
+        "word": "Harry Houdini",
+        "hints": [
+          "Iluzjonista",
+          "Ucieczki",
+          "Kajdany"
+        ],
+        "aliases": [
+          "Houdini"
+        ]
+      },
+      {
+        "word": "Paris Hilton",
+        "hints": [
+          "Celebrytka",
+          "Hotele",
+          "Różowy"
+        ],
+        "aliases": [
+          "Hilton"
+        ]
+      },
+      {
+        "word": "PewDiePie",
+        "hints": [
+          "YouTube",
+          "Szwecja",
+          "Gry"
+        ]
+      }
+    ]
+  },
+  "Kraje": {
+    "item": "cat:countries",
+    "words": [
+      {
+        "word": "Polska",
+        "hints": [
+          "Europa Środkowa",
+          "Bałtyk",
+          "Pierogi"
+        ]
+      },
+      {
+        "word": "Niemcy",
+        "hints": [
+          "Europa Zachodnia",
+          "Piwo",
+          "Samochody"
+        ]
+      },
+      {
+        "word": "Francja",
+        "hints": [
+          "Europa Zachodnia",
+          "Wino",
+          "Moda"
+        ]
+      },
+      {
+        "word": "Włochy",
+        "hints": [
+          "Europa Południowa",
+          "Kształt buta",
+          "Makaron"
+        ]
+      },
+      {
+        "word": "Hiszpania",
+        "hints": [
+          "Półwysep Iberyjski",
+          "Flamenco",
+          "Sjesta"
+        ]
+      },
+      {
+        "word": "Portugalia",
+        "hints": [
+          "Półwysep Iberyjski",
+          "Ocean",
+          "Fado"
+        ]
+      },
+      {
+        "word": "Wielka Brytania",
+        "hints": [
+          "Wyspa",
+          "Herbata",
+          "Deszcz"
+        ],
+        "aliases": [
+          "UK",
+          "Zjednoczone Królestwo",
+          "Anglia"
+        ]
+      },
+      {
+        "word": "Irlandia",
+        "hints": [
+          "Zielona wyspa",
+          "Pub",
+          "Koniczyna"
+        ]
+      },
+      {
+        "word": "Holandia",
+        "hints": [
+          "Rowery",
+          "Tulipany",
+          "Niziny"
+        ],
+        "aliases": [
+          "Niderlandy"
+        ]
+      },
+      {
+        "word": "Belgia",
+        "hints": [
+          "Czekolada",
+          "Waffle",
+          "Europa Zachodnia"
+        ]
+      },
+      {
+        "word": "Szwajcaria",
+        "hints": [
+          "Alpy",
+          "Zegarki",
+          "Banki"
+        ]
+      },
+      {
+        "word": "Austria",
+        "hints": [
+          "Alpy",
+          "Muzyka klasyczna",
+          "Narty"
+        ]
+      },
+      {
+        "word": "Czechy",
+        "hints": [
+          "Europa Środkowa",
+          "Piwo",
+          "Zamki"
+        ],
+        "aliases": [
+          "Czechia",
+          "Republika Czeska"
+        ]
+      },
+      {
+        "word": "Słowacja",
+        "hints": [
+          "Europa Środkowa",
+          "Tatry",
+          "Zamki"
+        ]
+      },
+      {
+        "word": "Węgry",
+        "hints": [
+          "Europa Środkowa",
+          "Papryka",
+          "Naddunajska"
+        ]
+      },
+      {
+        "word": "Rumunia",
+        "hints": [
+          "Karpaty",
+          "Legendy",
+          "Europa Wschodnia"
+        ]
+      },
+      {
+        "word": "Bułgaria",
+        "hints": [
+          "Bałkany",
+          "Róże",
+          "Morze Czarne"
+        ]
+      },
+      {
+        "word": "Grecja",
+        "hints": [
+          "Bałkany",
+          "Mitologia",
+          "Wyspy"
+        ]
+      },
+      {
+        "word": "Chorwacja",
+        "hints": [
+          "Bałkany",
+          "Adriatyk",
+          "Wakacje"
+        ]
+      },
+      {
+        "word": "Serbia",
+        "hints": [
+          "Bałkany",
+          "Dunaj",
+          "Europa Wschodnia"
+        ]
+      },
+      {
+        "word": "Słowenia",
+        "hints": [
+          "Alpy",
+          "Jeziora",
+          "Mały"
+        ]
+      },
+      {
+        "word": "Bośnia i Hercegowina",
+        "hints": [
+          "Bałkany",
+          "Góry",
+          "Most"
+        ],
+        "aliases": [
+          "Bośnia"
+        ]
+      },
+      {
+        "word": "Albania",
+        "hints": [
+          "Bałkany",
+          "Orzeł",
+          "Adriatyk"
+        ]
+      },
+      {
+        "word": "Czarnogóra",
+        "hints": [
+          "Bałkany",
+          "Zatoka Kotorska",
+          "Adriatyk"
+        ]
+      },
+      {
+        "word": "Macedonia Północna",
+        "hints": [
+          "Bałkany",
+          "Jezioro",
+          "Góry"
+        ],
+        "aliases": [
+          "Macedonia"
+        ]
+      },
+      {
+        "word": "Ukraina",
+        "hints": [
+          "Europa Wschodnia",
+          "Czarnoziem",
+          "Pola"
+        ]
+      },
+      {
+        "word": "Białoruś",
+        "hints": [
+          "Europa Wschodnia",
+          "Lasy",
+          "Sąsiad Polski"
+        ]
+      },
+      {
+        "word": "Litwa",
+        "hints": [
+          "Kraje bałtyckie",
+          "Jeziora",
+          "Sąsiad Polski"
+        ]
+      },
+      {
+        "word": "Łotwa",
+        "hints": [
+          "Kraje bałtyckie",
+          "Ryga",
+          "Bałtyk"
+        ]
+      },
+      {
+        "word": "Estonia",
+        "hints": [
+          "Kraje bałtyckie",
+          "Cyfryzacja",
+          "Bałtyk"
+        ]
+      },
+      {
+        "word": "Rosja",
+        "hints": [
+          "Największy kraj",
+          "Zima",
+          "Surowce"
+        ]
+      },
+      {
+        "word": "Finlandia",
+        "hints": [
+          "Kraina tysiąca jezior",
+          "Sauna",
+          "Zima"
+        ]
+      },
+      {
+        "word": "Szwecja",
+        "hints": [
+          "Skandynawia",
+          "Meble",
+          "Łosie"
+        ]
+      },
+      {
+        "word": "Norwegia",
+        "hints": [
+          "Skandynawia",
+          "Fiordy",
+          "Ropa"
+        ]
+      },
+      {
+        "word": "Dania",
+        "hints": [
+          "Skandynawia",
+          "Klocki",
+          "Wikingowie"
+        ]
+      },
+      {
+        "word": "Islandia",
+        "hints": [
+          "Wyspa",
+          "Wulkany",
+          "Zorza"
+        ]
+      },
+      {
+        "word": "Turcja",
+        "hints": [
+          "Dwa kontynenty",
+          "Kebab",
+          "Bazary"
+        ]
+      },
+      {
+        "word": "Malta",
+        "hints": [
+          "Wyspa",
+          "Morze Śródziemne",
+          "Rycerze"
+        ]
+      },
+      {
+        "word": "Cypr",
+        "hints": [
+          "Wyspa",
+          "Morze Śródziemne",
+          "Wakacje"
+        ]
+      },
+      {
+        "word": "Luksemburg",
+        "hints": [
+          "Mały",
+          "Bank",
+          "Europa Zachodnia"
+        ]
+      },
+      {
+        "word": "Monako",
+        "hints": [
+          "Mikropaństwo",
+          "Kasyno",
+          "Wyścigi"
+        ]
+      },
+      {
+        "word": "Liechtenstein",
+        "hints": [
+          "Mikropaństwo",
+          "Alpy",
+          "Książę"
+        ]
+      },
+      {
+        "word": "Watykan",
+        "hints": [
+          "Najmniejszy kraj",
+          "Rzym",
+          "Szwajcarska Gwardia"
+        ],
+        "aliases": [
+          "Państwo Watykańskie"
+        ]
+      },
+      {
+        "word": "San Marino",
+        "hints": [
+          "Mikropaństwo",
+          "Włochy",
+          "Góra"
+        ]
+      },
+      {
+        "word": "Andora",
+        "hints": [
+          "Mikropaństwo",
+          "Pireneje",
+          "Narty"
+        ]
+      },
+      {
+        "word": "Mołdawia",
+        "hints": [
+          "Europa Wschodnia",
+          "Wino",
+          "Mała"
+        ]
+      },
+      {
+        "word": "Gruzja",
+        "hints": [
+          "Kaukaz",
+          "Wino",
+          "Góry"
+        ]
+      },
+      {
+        "word": "Armenia",
+        "hints": [
+          "Kaukaz",
+          "Góry",
+          "Starożytna"
+        ]
+      },
+      {
+        "word": "Azerbejdżan",
+        "hints": [
+          "Kaukaz",
+          "Ropa",
+          "Morze Kaspijskie"
+        ]
+      },
+      {
+        "word": "Chiny",
+        "hints": [
+          "Azja",
+          "Mur",
+          "Największa populacja"
+        ]
+      },
+      {
+        "word": "Japonia",
+        "hints": [
+          "Wyspy",
+          "Technologia",
+          "Samurajowie"
+        ]
+      },
+      {
+        "word": "Korea Południowa",
+        "hints": [
+          "Azja",
+          "Pop",
+          "Technologia"
+        ],
+        "aliases": [
+          "Korea"
+        ]
+      },
+      {
+        "word": "Korea Północna",
+        "hints": [
+          "Azja",
+          "Zamknięty",
+          "Granica"
+        ]
+      },
+      {
+        "word": "Indie",
+        "hints": [
+          "Azja",
+          "Przyprawy",
+          "Kolory"
+        ]
+      },
+      {
+        "word": "Pakistan",
+        "hints": [
+          "Azja",
+          "Góry",
+          "Granica"
+        ]
+      },
+      {
+        "word": "Bangladesz",
+        "hints": [
+          "Azja",
+          "Delta",
+          "Duża populacja"
+        ]
+      },
+      {
+        "word": "Nepal",
+        "hints": [
+          "Himalaje",
+          "Góry",
+          "Wspinaczka"
+        ]
+      },
+      {
+        "word": "Tajlandia",
+        "hints": [
+          "Azja",
+          "Wyspy",
+          "Słonie"
+        ]
+      },
+      {
+        "word": "Wietnam",
+        "hints": [
+          "Azja",
+          "Ryż",
+          "Motocykle"
+        ]
+      },
+      {
+        "word": "Indonezja",
+        "hints": [
+          "Archipelag",
+          "Wulkany",
+          "Wyspy"
+        ]
+      },
+      {
+        "word": "Filipiny",
+        "hints": [
+          "Archipelag",
+          "Tropiki",
+          "Azja"
+        ]
+      },
+      {
+        "word": "Malezja",
+        "hints": [
+          "Azja",
+          "Dżungla",
+          "Wieżowce"
+        ]
+      },
+      {
+        "word": "Singapur",
+        "hints": [
+          "Miasto-państwo",
+          "Czystość",
+          "Port"
+        ]
+      },
+      {
+        "word": "Kambodża",
+        "hints": [
+          "Azja",
+          "Świątynie",
+          "Dżungla"
+        ]
+      },
+      {
+        "word": "Laos",
+        "hints": [
+          "Azja",
+          "Dżungla",
+          "Rzeka"
+        ]
+      },
+      {
+        "word": "Mongolia",
+        "hints": [
+          "Azja",
+          "Stepy",
+          "Koczownicy"
+        ]
+      },
+      {
+        "word": "Kazachstan",
+        "hints": [
+          "Azja",
+          "Stepy",
+          "Surowce"
+        ]
+      },
+      {
+        "word": "Uzbekistan",
+        "hints": [
+          "Azja",
+          "Jedwabny szlak",
+          "Meczety"
+        ]
+      },
+      {
+        "word": "Iran",
+        "hints": [
+          "Azja",
+          "Pustynia",
+          "Dywany"
+        ]
+      },
+      {
+        "word": "Irak",
+        "hints": [
+          "Azja",
+          "Rzeki",
+          "Pustynia"
+        ]
+      },
+      {
+        "word": "Izrael",
+        "hints": [
+          "Bliski Wschód",
+          "Morze Martwe",
+          "Jerozolima"
+        ]
+      },
+      {
+        "word": "Arabia Saudyjska",
+        "hints": [
+          "Pustynia",
+          "Ropa",
+          "Półwysep"
+        ]
+      },
+      {
+        "word": "Zjednoczone Emiraty Arabskie",
+        "hints": [
+          "Pustynia",
+          "Wieżowce",
+          "Ropa"
+        ],
+        "aliases": [
+          "ZEA",
+          "Emiraty",
+          "UAE"
+        ]
+      },
+      {
+        "word": "Katar",
+        "hints": [
+          "Pustynia",
+          "Półwysep",
+          "Piłka"
+        ]
+      },
+      {
+        "word": "Liban",
+        "hints": [
+          "Bliski Wschód",
+          "Cedr",
+          "Morze Śródziemne"
+        ]
+      },
+      {
+        "word": "Syria",
+        "hints": [
+          "Bliski Wschód",
+          "Pustynia",
+          "Historia"
+        ]
+      },
+      {
+        "word": "Jordania",
+        "hints": [
+          "Bliski Wschód",
+          "Pustynia",
+          "Skalne miasto"
+        ]
+      },
+      {
+        "word": "Afganistan",
+        "hints": [
+          "Azja",
+          "Góry",
+          "Konflikt"
+        ]
+      },
+      {
+        "word": "Sri Lanka",
+        "hints": [
+          "Wyspa",
+          "Herbata",
+          "Ocean Indyjski"
+        ]
+      },
+      {
+        "word": "Malediwy",
+        "hints": [
+          "Wyspy",
+          "Rajskie plaże",
+          "Ocean Indyjski"
+        ]
+      },
+      {
+        "word": "Tajwan",
+        "hints": [
+          "Wyspa",
+          "Technologia",
+          "Azja"
+        ]
+      },
+      {
+        "word": "Egipt",
+        "hints": [
+          "Afryka",
+          "Piramidy",
+          "Nil"
+        ]
+      },
+      {
+        "word": "Maroko",
+        "hints": [
+          "Afryka",
+          "Pustynia",
+          "Targi"
+        ]
+      },
+      {
+        "word": "Algieria",
+        "hints": [
+          "Afryka",
+          "Pustynia",
+          "Sahara"
+        ]
+      },
+      {
+        "word": "Tunezja",
+        "hints": [
+          "Afryka",
+          "Wakacje",
+          "Morze Śródziemne"
+        ]
+      },
+      {
+        "word": "Libia",
+        "hints": [
+          "Afryka",
+          "Pustynia",
+          "Sahara"
+        ]
+      },
+      {
+        "word": "Nigeria",
+        "hints": [
+          "Afryka",
+          "Ropa",
+          "Duża populacja"
+        ]
+      },
+      {
+        "word": "Kenia",
+        "hints": [
+          "Afryka",
+          "Safari",
+          "Maratończycy"
+        ]
+      },
+      {
+        "word": "Etiopia",
+        "hints": [
+          "Afryka",
+          "Kawa",
+          "Biegacze"
+        ]
+      },
+      {
+        "word": "RPA",
+        "hints": [
+          "Afryka",
+          "Złoto",
+          "Kontynent południowy"
+        ],
+        "aliases": [
+          "Republika Południowej Afryki"
+        ]
+      },
+      {
+        "word": "Tanzania",
+        "hints": [
+          "Afryka",
+          "Safari",
+          "Kilimandżaro"
+        ]
+      },
+      {
+        "word": "Ghana",
+        "hints": [
+          "Afryka",
+          "Kakao",
+          "Wybrzeże"
+        ]
+      },
+      {
+        "word": "Senegal",
+        "hints": [
+          "Afryka",
+          "Zachód",
+          "Wybrzeże"
+        ]
+      },
+      {
+        "word": "Demokratyczna Republika Konga",
+        "hints": [
+          "Afryka",
+          "Dżungla",
+          "Rzeka"
+        ],
+        "aliases": [
+          "Kongo",
+          "DRK"
+        ]
+      },
+      {
+        "word": "Madagaskar",
+        "hints": [
+          "Wyspa",
+          "Lemury",
+          "Ocean Indyjski"
+        ]
+      },
+      {
+        "word": "Angola",
+        "hints": [
+          "Afryka",
+          "Ropa",
+          "Wybrzeże"
+        ]
+      },
+      {
+        "word": "Namibia",
+        "hints": [
+          "Afryka",
+          "Pustynia",
+          "Wydmy"
+        ]
+      },
+      {
+        "word": "Botswana",
+        "hints": [
+          "Afryka",
+          "Delta",
+          "Safari"
+        ]
+      },
+      {
+        "word": "Zimbabwe",
+        "hints": [
+          "Afryka",
+          "Wodospad",
+          "Rzeka"
+        ]
+      },
+      {
+        "word": "Uganda",
+        "hints": [
+          "Afryka",
+          "Jezioro",
+          "Goryle"
+        ]
+      },
+      {
+        "word": "Somalia",
+        "hints": [
+          "Afryka",
+          "Róg",
+          "Wybrzeże"
+        ]
+      },
+      {
+        "word": "Sudan",
+        "hints": [
+          "Afryka",
+          "Nil",
+          "Pustynia"
+        ]
+      },
+      {
+        "word": "Stany Zjednoczone",
+        "hints": [
+          "Ameryka Północna",
+          "Wieżowce",
+          "Hollywood"
+        ],
+        "aliases": [
+          "USA",
+          "US",
+          "Ameryka",
+          "Stany"
+        ]
+      },
+      {
+        "word": "Kanada",
+        "hints": [
+          "Ameryka Północna",
+          "Klon",
+          "Zima"
+        ]
+      },
+      {
+        "word": "Meksyk",
+        "hints": [
+          "Ameryka Północna",
+          "Kaktusy",
+          "Tacos"
+        ]
+      },
+      {
+        "word": "Kuba",
+        "hints": [
+          "Wyspa",
+          "Cygara",
+          "Stare samochody"
+        ]
+      },
+      {
+        "word": "Jamajka",
+        "hints": [
+          "Wyspa",
+          "Reggae",
+          "Sprinterzy"
+        ]
+      },
+      {
+        "word": "Haiti",
+        "hints": [
+          "Wyspa",
+          "Karaiby",
+          "Trzęsienie"
+        ]
+      },
+      {
+        "word": "Dominikana",
+        "hints": [
+          "Karaiby",
+          "Wyspa",
+          "Wakacje"
+        ],
+        "aliases": [
+          "Republika Dominikany"
+        ]
+      },
+      {
+        "word": "Brazylia",
+        "hints": [
+          "Ameryka Południowa",
+          "Karnawał",
+          "Amazonia"
+        ]
+      },
+      {
+        "word": "Argentyna",
+        "hints": [
+          "Ameryka Południowa",
+          "Tango",
+          "Pampa"
+        ]
+      },
+      {
+        "word": "Chile",
+        "hints": [
+          "Ameryka Południowa",
+          "Wąski",
+          "Andy"
+        ]
+      },
+      {
+        "word": "Peru",
+        "hints": [
+          "Ameryka Południowa",
+          "Andy",
+          "Lamy"
+        ]
+      },
+      {
+        "word": "Kolumbia",
+        "hints": [
+          "Ameryka Południowa",
+          "Kawa",
+          "Karaiby"
+        ]
+      },
+      {
+        "word": "Wenezuela",
+        "hints": [
+          "Ameryka Południowa",
+          "Ropa",
+          "Wodospad"
+        ]
+      },
+      {
+        "word": "Boliwia",
+        "hints": [
+          "Ameryka Południowa",
+          "Wysoko",
+          "Andy"
+        ]
+      },
+      {
+        "word": "Ekwador",
+        "hints": [
+          "Ameryka Południowa",
+          "Równik",
+          "Wyspy"
+        ]
+      },
+      {
+        "word": "Urugwaj",
+        "hints": [
+          "Ameryka Południowa",
+          "Małe",
+          "Piłka"
+        ]
+      },
+      {
+        "word": "Paragwaj",
+        "hints": [
+          "Ameryka Południowa",
+          "Bez morza",
+          "Rzeki"
+        ]
+      },
+      {
+        "word": "Panama",
+        "hints": [
+          "Ameryka Środkowa",
+          "Kanał",
+          "Przesmyk"
+        ]
+      },
+      {
+        "word": "Kostaryka",
+        "hints": [
+          "Ameryka Środkowa",
+          "Dżungla",
+          "Spokój"
+        ]
+      },
+      {
+        "word": "Gwatemala",
+        "hints": [
+          "Ameryka Środkowa",
+          "Majowie",
+          "Wulkany"
+        ]
+      },
+      {
+        "word": "Australia",
+        "hints": [
+          "Półkula południowa",
+          "Torbacze",
+          "Rafa"
+        ]
+      },
+      {
+        "word": "Nowa Zelandia",
+        "hints": [
+          "Półkula południowa",
+          "Owce",
+          "Wyspy"
+        ]
+      },
+      {
+        "word": "Fidżi",
+        "hints": [
+          "Pacyfik",
+          "Wyspy",
+          "Tropiki"
+        ]
+      },
+      {
+        "word": "Papua-Nowa Gwinea",
+        "hints": [
+          "Pacyfik",
+          "Wyspa",
+          "Dżungla"
+        ],
+        "aliases": [
+          "Papua"
+        ]
+      },
+      {
+        "word": "Grenlandia",
+        "hints": [
+          "Największa wyspa",
+          "Lód",
+          "Daleka północ"
+        ]
+      },
+      {
+        "word": "Szkocja",
+        "hints": [
+          "Wyspa",
+          "Dudy",
+          "Zamki"
+        ]
+      },
+      {
+        "word": "Walia",
+        "hints": [
+          "Wyspa",
+          "Zamki",
+          "Smok"
+        ]
+      }
+    ]
+  },
   "Seriale": {
     "item": "cat:movies",
     "words": [
@@ -7,7 +3495,7 @@
         "word": "Gra o tron",
         "hints": [
           "Smoki",
-          "Żelazny tron",
+          "Siedem królestw",
           "Zima"
         ]
       },
@@ -95,7 +3583,7 @@
         "word": "Czterej pancerni i pies",
         "hints": [
           "Czołg",
-          "Pies",
+          "Szarik",
           "Wojna"
         ]
       },
@@ -103,7 +3591,7 @@
         "word": "Rodzina zastępcza",
         "hints": [
           "Dzieci",
-          "Rodzina",
+          "Adopcja",
           "Komedia"
         ]
       },
@@ -375,7 +3863,7 @@
         "word": "Ród smoka",
         "hints": [
           "Targaryenowie",
-          "Smoki",
+          "Westeros",
           "Wojna"
         ]
       },
@@ -792,7 +4280,7 @@
         "hints": [
           "Kowboj",
           "Kopniak",
-          "Teksas"
+          "Ranger"
         ]
       },
       {
@@ -1872,7 +5360,7 @@
       {
         "word": "Człowiek-Zagadka",
         "hints": [
-          "Zagadki",
+          "Gotham",
           "Znak zapytania",
           "Zielony"
         ]
@@ -1938,7 +5426,7 @@
         "hints": [
           "Pierścień",
           "Przysięga",
-          "Zielone światło"
+          "Moc woli"
         ]
       },
       {
@@ -2034,7 +5522,7 @@
         "hints": [
           "Deska",
           "Kosmos",
-          "Srebro"
+          "Herold"
         ]
       },
       {
@@ -2080,7 +5568,7 @@
       {
         "word": "Niewidzialna Kobieta",
         "hints": [
-          "Niewidzialność",
+          "Znikanie",
           "Pole siłowe",
           "Czwórka"
         ]
@@ -2304,7 +5792,7 @@
       {
         "word": "Czarodziejka z Księżyca",
         "hints": [
-          "Księżyc",
+          "Kot Luna",
           "Mundurek",
           "Przemiana"
         ]
@@ -3109,7 +6597,7 @@
       {
         "word": "Fasolka po bretońsku",
         "hints": [
-          "Fasola",
+          "Puszka",
           "Sos pomidorowy",
           "Kiełbasa"
         ]
@@ -3652,7 +7140,7 @@
         "hints": [
           "Kopacze",
           "Kalifornia",
-          "Złoto"
+          "Bryłki"
         ]
       },
       {
@@ -4335,7 +7823,7 @@
       {
         "word": "Dziobak",
         "hints": [
-          "Dziób",
+          "Kaczy nos",
           "Jaja",
           "Australia"
         ]
@@ -4727,7 +8215,7 @@
       {
         "word": "Mrówka",
         "hints": [
-          "Mrowisko",
+          "Kolonia",
           "Pracowita",
           "Mała"
         ]
@@ -4826,6 +8314,4031 @@
           "Smukła",
           "Drapieżnik",
           "Kurnik"
+        ]
+      }
+    ]
+  },
+  "Zawody": {
+    "item": "cat:jobs",
+    "words": [
+      {
+        "word": "Strażak",
+        "hints": [
+          "Pożar",
+          "Wóz",
+          "Drabina"
+        ]
+      },
+      {
+        "word": "Policjant",
+        "hints": [
+          "Mundur",
+          "Radiowóz",
+          "Mandat"
+        ]
+      },
+      {
+        "word": "Lekarz",
+        "hints": [
+          "Stetoskop",
+          "Recepta",
+          "Fartuch"
+        ]
+      },
+      {
+        "word": "Pielęgniarka",
+        "hints": [
+          "Zastrzyk",
+          "Szpital",
+          "Dyżur"
+        ]
+      },
+      {
+        "word": "Dentysta",
+        "hints": [
+          "Wiertło",
+          "Zęby",
+          "Fotel"
+        ]
+      },
+      {
+        "word": "Weterynarz",
+        "hints": [
+          "Zwierzęta",
+          "Szczepienie",
+          "Gabinet"
+        ]
+      },
+      {
+        "word": "Nauczyciel",
+        "hints": [
+          "Klasa",
+          "Dziennik",
+          "Tablica"
+        ]
+      },
+      {
+        "word": "Kucharz",
+        "hints": [
+          "Czapka",
+          "Kuchnia",
+          "Garnki"
+        ]
+      },
+      {
+        "word": "Kelner",
+        "hints": [
+          "Taca",
+          "Napiwek",
+          "Zamówienie"
+        ]
+      },
+      {
+        "word": "Fryzjer",
+        "hints": [
+          "Nożyczki",
+          "Grzebień",
+          "Strzyżenie"
+        ]
+      },
+      {
+        "word": "Mechanik",
+        "hints": [
+          "Klucz",
+          "Samochód",
+          "Smar"
+        ]
+      },
+      {
+        "word": "Elektryk",
+        "hints": [
+          "Kable",
+          "Prąd",
+          "Gniazdko"
+        ]
+      },
+      {
+        "word": "Hydraulik",
+        "hints": [
+          "Rury",
+          "Przeciek",
+          "Kran"
+        ]
+      },
+      {
+        "word": "Stolarz",
+        "hints": [
+          "Drewno",
+          "Piła",
+          "Meble"
+        ]
+      },
+      {
+        "word": "Murarz",
+        "hints": [
+          "Cegły",
+          "Kielnia",
+          "Budowa"
+        ]
+      },
+      {
+        "word": "Pilot",
+        "hints": [
+          "Samolot",
+          "Kokpit",
+          "Lądowanie"
+        ]
+      },
+      {
+        "word": "Stewardesa",
+        "hints": [
+          "Samolot",
+          "Pasy",
+          "Wózek z napojami"
+        ]
+      },
+      {
+        "word": "Kierowca autobusu",
+        "hints": [
+          "Przystanek",
+          "Bilet",
+          "Trasa"
+        ]
+      },
+      {
+        "word": "Taksówkarz",
+        "hints": [
+          "Taksometr",
+          "Kurs",
+          "Miasto"
+        ]
+      },
+      {
+        "word": "Kurier",
+        "hints": [
+          "Paczka",
+          "Furgonetka",
+          "Dostawa"
+        ]
+      },
+      {
+        "word": "Listonosz",
+        "hints": [
+          "Listy",
+          "Torba",
+          "Skrzynka"
+        ]
+      },
+      {
+        "word": "Rolnik",
+        "hints": [
+          "Pole",
+          "Traktor",
+          "Zboże"
+        ]
+      },
+      {
+        "word": "Piekarz",
+        "hints": [
+          "Chleb",
+          "Piec",
+          "Wcześnie rano"
+        ]
+      },
+      {
+        "word": "Kasjer",
+        "hints": [
+          "Kasa",
+          "Paragon",
+          "Kolejka"
+        ]
+      },
+      {
+        "word": "Ochroniarz",
+        "hints": [
+          "Bramka",
+          "Czarny strój",
+          "Krótkofalówka"
+        ]
+      },
+      {
+        "word": "Sędzia",
+        "hints": [
+          "Młotek",
+          "Wyrok",
+          "Toga"
+        ]
+      },
+      {
+        "word": "Prawnik",
+        "hints": [
+          "Paragrafy",
+          "Rozprawa",
+          "Klient"
+        ]
+      },
+      {
+        "word": "Ksiądz",
+        "hints": [
+          "Kościół",
+          "Msza",
+          "Sutanna"
+        ]
+      },
+      {
+        "word": "Żołnierz",
+        "hints": [
+          "Mundur",
+          "Karabin",
+          "Koszary"
+        ]
+      },
+      {
+        "word": "Marynarz",
+        "hints": [
+          "Statek",
+          "Morze",
+          "Kotwica"
+        ]
+      },
+      {
+        "word": "Astronauta",
+        "hints": [
+          "Kosmos",
+          "Skafander",
+          "Rakieta"
+        ]
+      },
+      {
+        "word": "Naukowiec",
+        "hints": [
+          "Laboratorium",
+          "Probówki",
+          "Eksperyment"
+        ]
+      },
+      {
+        "word": "Programista",
+        "hints": [
+          "Kod",
+          "Komputer",
+          "Błędy"
+        ]
+      },
+      {
+        "word": "Fotograf",
+        "hints": [
+          "Aparat",
+          "Zdjęcia",
+          "Lampa"
+        ]
+      },
+      {
+        "word": "Dziennikarz",
+        "hints": [
+          "Wywiad",
+          "Gazeta",
+          "Mikrofon"
+        ]
+      },
+      {
+        "word": "Prezenter pogody",
+        "hints": [
+          "Mapa",
+          "Telewizja",
+          "Prognoza"
+        ]
+      },
+      {
+        "word": "Aktor",
+        "hints": [
+          "Scena",
+          "Rola",
+          "Kamera"
+        ]
+      },
+      {
+        "word": "Piosenkarz",
+        "hints": [
+          "Mikrofon",
+          "Koncert",
+          "Scena"
+        ]
+      },
+      {
+        "word": "Tancerz",
+        "hints": [
+          "Ruch",
+          "Scena",
+          "Choreografia"
+        ]
+      },
+      {
+        "word": "Klaun",
+        "hints": [
+          "Czerwony nos",
+          "Cyrk",
+          "Peruka"
+        ]
+      },
+      {
+        "word": "Magik",
+        "hints": [
+          "Królik",
+          "Kapelusz",
+          "Sztuczki"
+        ]
+      },
+      {
+        "word": "Pisarz",
+        "hints": [
+          "Książka",
+          "Wydawca",
+          "Klawiatura"
+        ]
+      },
+      {
+        "word": "Architekt",
+        "hints": [
+          "Projekt",
+          "Budynek",
+          "Plany"
+        ]
+      },
+      {
+        "word": "Inżynier",
+        "hints": [
+          "Obliczenia",
+          "Kask",
+          "Projekt"
+        ]
+      },
+      {
+        "word": "Operator dźwigu",
+        "hints": [
+          "Budowa",
+          "Wysokość",
+          "Kabina"
+        ]
+      },
+      {
+        "word": "Księgowy",
+        "hints": [
+          "Faktury",
+          "Podatki",
+          "Tabelki"
+        ]
+      },
+      {
+        "word": "Bankier",
+        "hints": [
+          "Pieniądze",
+          "Kredyt",
+          "Garnitur"
+        ]
+      },
+      {
+        "word": "Sekretarka",
+        "hints": [
+          "Biuro",
+          "Telefon",
+          "Kalendarz"
+        ]
+      },
+      {
+        "word": "Recepcjonista",
+        "hints": [
+          "Hotel",
+          "Klucze",
+          "Lada"
+        ]
+      },
+      {
+        "word": "Bibliotekarz",
+        "hints": [
+          "Książki",
+          "Cisza",
+          "Wypożyczenia"
+        ]
+      },
+      {
+        "word": "Ogrodnik",
+        "hints": [
+          "Rośliny",
+          "Konewka",
+          "Sekator"
+        ]
+      },
+      {
+        "word": "Leśnik",
+        "hints": [
+          "Las",
+          "Drzewa",
+          "Mundur"
+        ]
+      },
+      {
+        "word": "Rybak",
+        "hints": [
+          "Sieci",
+          "Łódź",
+          "Ryby"
+        ]
+      },
+      {
+        "word": "Górnik",
+        "hints": [
+          "Kopalnia",
+          "Węgiel",
+          "Lampa na kasku"
+        ]
+      },
+      {
+        "word": "Kowal",
+        "hints": [
+          "Kuźnia",
+          "Młot",
+          "Podkowy"
+        ]
+      },
+      {
+        "word": "Krawiec",
+        "hints": [
+          "Igła",
+          "Nici",
+          "Miara"
+        ]
+      },
+      {
+        "word": "Szewc",
+        "hints": [
+          "Buty",
+          "Naprawa",
+          "Podeszwa"
+        ]
+      },
+      {
+        "word": "Zegarmistrz",
+        "hints": [
+          "Zegarki",
+          "Lupa",
+          "Precyzja"
+        ]
+      },
+      {
+        "word": "Optyk",
+        "hints": [
+          "Okulary",
+          "Soczewki",
+          "Badanie wzroku"
+        ]
+      },
+      {
+        "word": "Farmaceuta",
+        "hints": [
+          "Apteka",
+          "Leki",
+          "Recepta"
+        ]
+      },
+      {
+        "word": "Ratownik medyczny",
+        "hints": [
+          "Karetka",
+          "Sygnał",
+          "Pierwsza pomoc"
+        ]
+      },
+      {
+        "word": "Ratownik wodny",
+        "hints": [
+          "Basen",
+          "Gwizdek",
+          "Czerwony strój"
+        ]
+      },
+      {
+        "word": "Chirurg",
+        "hints": [
+          "Operacja",
+          "Skalpel",
+          "Maska"
+        ]
+      },
+      {
+        "word": "Psycholog",
+        "hints": [
+          "Rozmowa",
+          "Kozetka",
+          "Emocje"
+        ]
+      },
+      {
+        "word": "Fizjoterapeuta",
+        "hints": [
+          "Masaż",
+          "Ćwiczenia",
+          "Kręgosłup"
+        ]
+      },
+      {
+        "word": "Trener personalny",
+        "hints": [
+          "Siłownia",
+          "Ćwiczenia",
+          "Motywacja"
+        ]
+      },
+      {
+        "word": "Instruktor jazdy",
+        "hints": [
+          "Kursant",
+          "Samochód",
+          "Egzamin"
+        ]
+      },
+      {
+        "word": "Niania",
+        "hints": [
+          "Dzieci",
+          "Opieka",
+          "Bajki"
+        ]
+      },
+      {
+        "word": "Sprzątaczka",
+        "hints": [
+          "Mop",
+          "Wiadro",
+          "Porządek"
+        ]
+      },
+      {
+        "word": "Śmieciarz",
+        "hints": [
+          "Pomarańczowa kamizelka",
+          "Kontenery",
+          "Rano"
+        ]
+      },
+      {
+        "word": "Kominiarz",
+        "hints": [
+          "Komin",
+          "Sadza",
+          "Szczęście"
+        ]
+      },
+      {
+        "word": "Ślusarz",
+        "hints": [
+          "Zamki",
+          "Klucze",
+          "Drzwi"
+        ]
+      },
+      {
+        "word": "Spawacz",
+        "hints": [
+          "Maska",
+          "Iskry",
+          "Metal"
+        ]
+      },
+      {
+        "word": "Florystka",
+        "hints": [
+          "Kwiaty",
+          "Bukiety",
+          "Kwiaciarnia"
+        ]
+      },
+      {
+        "word": "Kosmetyczka",
+        "hints": [
+          "Paznokcie",
+          "Kremy",
+          "Salon"
+        ]
+      },
+      {
+        "word": "Tatuażysta",
+        "hints": [
+          "Igła",
+          "Tusz",
+          "Wzory"
+        ]
+      },
+      {
+        "word": "Barista",
+        "hints": [
+          "Kawa",
+          "Ekspres",
+          "Pianka"
+        ]
+      },
+      {
+        "word": "Barman",
+        "hints": [
+          "Drinki",
+          "Shaker",
+          "Lada"
+        ]
+      },
+      {
+        "word": "Cukiernik",
+        "hints": [
+          "Torty",
+          "Krem",
+          "Ciastka"
+        ]
+      },
+      {
+        "word": "Influencer",
+        "hints": [
+          "Instagram",
+          "Reklama",
+          "Obserwujący"
+        ]
+      },
+      {
+        "word": "Youtuber",
+        "hints": [
+          "Filmiki",
+          "Subskrypcje",
+          "Kamera"
+        ]
+      },
+      {
+        "word": "Streamer",
+        "hints": [
+          "Transmisja",
+          "Czat",
+          "Gry"
+        ]
+      },
+      {
+        "word": "Kierowca wyścigowy",
+        "hints": [
+          "Tor",
+          "Kask",
+          "Prędkość"
+        ]
+      },
+      {
+        "word": "Archeolog",
+        "hints": [
+          "Wykopaliska",
+          "Pędzelek",
+          "Kości"
+        ]
+      },
+      {
+        "word": "Konduktor",
+        "hints": [
+          "Bilety",
+          "Pociąg",
+          "Kasownik"
+        ]
+      },
+      {
+        "word": "Maszynista",
+        "hints": [
+          "Lokomotywa",
+          "Tory",
+          "Rozkład"
+        ]
+      },
+      {
+        "word": "Celnik",
+        "hints": [
+          "Granica",
+          "Kontrola",
+          "Bagaż"
+        ]
+      },
+      {
+        "word": "Przewodnik turystyczny",
+        "hints": [
+          "Wycieczka",
+          "Parasolka",
+          "Zabytki"
+        ]
+      },
+      {
+        "word": "Animator",
+        "hints": [
+          "Zabawy",
+          "Hotel",
+          "Dzieci"
+        ]
+      },
+      {
+        "word": "Ratownik górski",
+        "hints": [
+          "Góry",
+          "Śmigłowiec",
+          "Lawina"
+        ]
+      },
+      {
+        "word": "Sołtys",
+        "hints": [
+          "Wieś",
+          "Zebranie",
+          "Gmina"
+        ]
+      },
+      {
+        "word": "Polityk",
+        "hints": [
+          "Wybory",
+          "Przemówienie",
+          "Partia"
+        ]
+      },
+      {
+        "word": "Makler",
+        "hints": [
+          "Giełda",
+          "Akcje",
+          "Wykresy"
+        ]
+      },
+      {
+        "word": "Rzeźnik",
+        "hints": [
+          "Mięso",
+          "Tasak",
+          "Lada"
+        ]
+      },
+      {
+        "word": "Szklarz",
+        "hints": [
+          "Szyby",
+          "Okna",
+          "Ostrożnie"
+        ]
+      },
+      {
+        "word": "Dekarz",
+        "hints": [
+          "Dach",
+          "Dachówki",
+          "Wysokość"
+        ]
+      },
+      {
+        "word": "Malarz pokojowy",
+        "hints": [
+          "Wałek",
+          "Ściany",
+          "Farba"
+        ]
+      },
+      {
+        "word": "Hostessa",
+        "hints": [
+          "Uśmiech",
+          "Ulotki",
+          "Targi"
+        ]
+      },
+      {
+        "word": "Detektyw prywatny",
+        "hints": [
+          "Śledztwo",
+          "Zdjęcia",
+          "Zdrada"
+        ]
+      },
+      {
+        "word": "Sprzedawca",
+        "hints": [
+          "Sklep",
+          "Lada",
+          "Klient"
+        ]
+      }
+    ]
+  },
+  "Miejsca": {
+    "item": "cat:places",
+    "words": [
+      {
+        "word": "Lotnisko",
+        "hints": [
+          "Samoloty",
+          "Bramki",
+          "Walizki"
+        ]
+      },
+      {
+        "word": "Szpital",
+        "hints": [
+          "Lekarze",
+          "Łóżka",
+          "Izba przyjęć"
+        ]
+      },
+      {
+        "word": "Siłownia",
+        "hints": [
+          "Ciężary",
+          "Bieżnia",
+          "Pot"
+        ]
+      },
+      {
+        "word": "Zoo",
+        "hints": [
+          "Zwierzęta",
+          "Klatki",
+          "Bilety"
+        ]
+      },
+      {
+        "word": "Kino",
+        "hints": [
+          "Ekran",
+          "Popcorn",
+          "Fotele"
+        ]
+      },
+      {
+        "word": "Teatr",
+        "hints": [
+          "Scena",
+          "Kurtyna",
+          "Aktorzy"
+        ]
+      },
+      {
+        "word": "Muzeum",
+        "hints": [
+          "Eksponaty",
+          "Przewodnik",
+          "Cisza"
+        ]
+      },
+      {
+        "word": "Biblioteka",
+        "hints": [
+          "Książki",
+          "Cisza",
+          "Półki"
+        ]
+      },
+      {
+        "word": "Kościół",
+        "hints": [
+          "Ołtarz",
+          "Ławki",
+          "Dzwony"
+        ]
+      },
+      {
+        "word": "Cmentarz",
+        "hints": [
+          "Znicze",
+          "Groby",
+          "Listopad"
+        ]
+      },
+      {
+        "word": "Plaża",
+        "hints": [
+          "Piasek",
+          "Ręcznik",
+          "Fale"
+        ]
+      },
+      {
+        "word": "Basen",
+        "hints": [
+          "Woda",
+          "Czepek",
+          "Ratownik"
+        ]
+      },
+      {
+        "word": "Aquapark",
+        "hints": [
+          "Zjeżdżalnie",
+          "Woda",
+          "Dzieci"
+        ]
+      },
+      {
+        "word": "Park rozrywki",
+        "hints": [
+          "Kolejka górska",
+          "Wata cukrowa",
+          "Karuzela"
+        ]
+      },
+      {
+        "word": "Cyrk",
+        "hints": [
+          "Namiot",
+          "Akrobaci",
+          "Arena"
+        ]
+      },
+      {
+        "word": "Stadion",
+        "hints": [
+          "Kibice",
+          "Trybuny",
+          "Mecz"
+        ]
+      },
+      {
+        "word": "Lodowisko",
+        "hints": [
+          "Łyżwy",
+          "Lód",
+          "Zimno"
+        ]
+      },
+      {
+        "word": "Kręgielnia",
+        "hints": [
+          "Kule",
+          "Kręgle",
+          "Tor"
+        ]
+      },
+      {
+        "word": "Escape room",
+        "hints": [
+          "Zagadki",
+          "Kłódki",
+          "Godzina"
+        ]
+      },
+      {
+        "word": "Dyskoteka",
+        "hints": [
+          "Muzyka",
+          "Taniec",
+          "Światła"
+        ]
+      },
+      {
+        "word": "Restauracja",
+        "hints": [
+          "Menu",
+          "Kelner",
+          "Stoliki"
+        ]
+      },
+      {
+        "word": "Kawiarnia",
+        "hints": [
+          "Kawa",
+          "Ciastka",
+          "Laptopy"
+        ]
+      },
+      {
+        "word": "Bar mleczny",
+        "hints": [
+          "Pierogi",
+          "Tanio",
+          "PRL"
+        ]
+      },
+      {
+        "word": "Piekarnia",
+        "hints": [
+          "Chleb",
+          "Zapach",
+          "Rano"
+        ]
+      },
+      {
+        "word": "Supermarket",
+        "hints": [
+          "Wózki",
+          "Półki",
+          "Kasy"
+        ]
+      },
+      {
+        "word": "Galeria handlowa",
+        "hints": [
+          "Sklepy",
+          "Ruchome schody",
+          "Weekend"
+        ]
+      },
+      {
+        "word": "Targ",
+        "hints": [
+          "Stragany",
+          "Owoce",
+          "Handlarze"
+        ]
+      },
+      {
+        "word": "Stacja benzynowa",
+        "hints": [
+          "Paliwo",
+          "Hot dog",
+          "Dystrybutor"
+        ]
+      },
+      {
+        "word": "Myjnia samochodowa",
+        "hints": [
+          "Piana",
+          "Szczotki",
+          "Auto"
+        ]
+      },
+      {
+        "word": "Parking",
+        "hints": [
+          "Miejsca",
+          "Bilet",
+          "Samochody"
+        ]
+      },
+      {
+        "word": "Dworzec kolejowy",
+        "hints": [
+          "Peron",
+          "Tablica odjazdów",
+          "Pociągi"
+        ]
+      },
+      {
+        "word": "Przystanek autobusowy",
+        "hints": [
+          "Wiata",
+          "Rozkład",
+          "Czekanie"
+        ]
+      },
+      {
+        "word": "Metro",
+        "hints": [
+          "Podziemie",
+          "Tunel",
+          "Pociąg"
+        ]
+      },
+      {
+        "word": "Port",
+        "hints": [
+          "Statki",
+          "Kontenery",
+          "Nabrzeże"
+        ]
+      },
+      {
+        "word": "Latarnia morska",
+        "hints": [
+          "Światło",
+          "Wybrzeże",
+          "Statki"
+        ]
+      },
+      {
+        "word": "Molo",
+        "hints": [
+          "Morze",
+          "Spacer",
+          "Deski"
+        ]
+      },
+      {
+        "word": "Kemping",
+        "hints": [
+          "Namiot",
+          "Ognisko",
+          "Przyczepa"
+        ]
+      },
+      {
+        "word": "Hotel",
+        "hints": [
+          "Pokój",
+          "Recepcja",
+          "Klucz"
+        ]
+      },
+      {
+        "word": "Schronisko górskie",
+        "hints": [
+          "Szlak",
+          "Herbata",
+          "Nocleg"
+        ]
+      },
+      {
+        "word": "Stok narciarski",
+        "hints": [
+          "Wyciąg",
+          "Śnieg",
+          "Narty"
+        ]
+      },
+      {
+        "word": "Jaskinia",
+        "hints": [
+          "Ciemność",
+          "Nietoperze",
+          "Stalaktyty"
+        ]
+      },
+      {
+        "word": "Wodospad",
+        "hints": [
+          "Woda",
+          "Huk",
+          "Skały"
+        ]
+      },
+      {
+        "word": "Plac zabaw",
+        "hints": [
+          "Huśtawka",
+          "Zjeżdżalnia",
+          "Piaskownica"
+        ]
+      },
+      {
+        "word": "Przedszkole",
+        "hints": [
+          "Dzieci",
+          "Leżakowanie",
+          "Zabawki"
+        ]
+      },
+      {
+        "word": "Uniwersytet",
+        "hints": [
+          "Studenci",
+          "Wykład",
+          "Sesja"
+        ]
+      },
+      {
+        "word": "Akademik",
+        "hints": [
+          "Studenci",
+          "Pokój",
+          "Imprezy"
+        ]
+      },
+      {
+        "word": "Poczta",
+        "hints": [
+          "Listy",
+          "Paczki",
+          "Kolejka"
+        ]
+      },
+      {
+        "word": "Bank",
+        "hints": [
+          "Pieniądze",
+          "Konto",
+          "Sejf"
+        ]
+      },
+      {
+        "word": "Komisariat",
+        "hints": [
+          "Policja",
+          "Przesłuchanie",
+          "Areszt"
+        ]
+      },
+      {
+        "word": "Więzienie",
+        "hints": [
+          "Krata",
+          "Cela",
+          "Strażnik"
+        ]
+      },
+      {
+        "word": "Sąd",
+        "hints": [
+          "Sędzia",
+          "Rozprawa",
+          "Wyrok"
+        ]
+      },
+      {
+        "word": "Urząd",
+        "hints": [
+          "Formularze",
+          "Okienko",
+          "Pieczątka"
+        ]
+      },
+      {
+        "word": "Remiza strażacka",
+        "hints": [
+          "Wóz",
+          "Ochotnicy",
+          "Syrena"
+        ]
+      },
+      {
+        "word": "Apteka",
+        "hints": [
+          "Leki",
+          "Recepta",
+          "Zielony krzyż"
+        ]
+      },
+      {
+        "word": "Przychodnia",
+        "hints": [
+          "Lekarz",
+          "Poczekalnia",
+          "Rejestracja"
+        ]
+      },
+      {
+        "word": "Schronisko dla zwierząt",
+        "hints": [
+          "Psy",
+          "Adopcja",
+          "Klatki"
+        ]
+      },
+      {
+        "word": "Salon fryzjerski",
+        "hints": [
+          "Fotel",
+          "Lustro",
+          "Suszarka"
+        ]
+      },
+      {
+        "word": "Pralnia",
+        "hints": [
+          "Pralki",
+          "Proszek",
+          "Ubrania"
+        ]
+      },
+      {
+        "word": "Warsztat samochodowy",
+        "hints": [
+          "Podnośnik",
+          "Narzędzia",
+          "Olej"
+        ]
+      },
+      {
+        "word": "Fabryka",
+        "hints": [
+          "Maszyny",
+          "Taśma",
+          "Pracownicy"
+        ]
+      },
+      {
+        "word": "Biuro",
+        "hints": [
+          "Open space",
+          "Komputery",
+          "Kawa"
+        ]
+      },
+      {
+        "word": "Farma",
+        "hints": [
+          "Zwierzęta",
+          "Traktor",
+          "Pole"
+        ]
+      },
+      {
+        "word": "Stajnia",
+        "hints": [
+          "Konie",
+          "Siano",
+          "Boksy"
+        ]
+      },
+      {
+        "word": "Szklarnia",
+        "hints": [
+          "Rośliny",
+          "Ciepło",
+          "Szkło"
+        ]
+      },
+      {
+        "word": "Ogród botaniczny",
+        "hints": [
+          "Rośliny",
+          "Palmiarnia",
+          "Spacer"
+        ]
+      },
+      {
+        "word": "Planetarium",
+        "hints": [
+          "Gwiazdy",
+          "Kopuła",
+          "Pokaz"
+        ]
+      },
+      {
+        "word": "Laboratorium",
+        "hints": [
+          "Probówki",
+          "Fartuch",
+          "Eksperyment"
+        ]
+      },
+      {
+        "word": "Stacja kosmiczna",
+        "hints": [
+          "Orbita",
+          "Astronauci",
+          "Nieważkość"
+        ]
+      },
+      {
+        "word": "Statek wycieczkowy",
+        "hints": [
+          "Rejs",
+          "Baseny",
+          "Kabiny"
+        ]
+      },
+      {
+        "word": "Winda",
+        "hints": [
+          "Przyciski",
+          "Piętra",
+          "Ciasno"
+        ]
+      },
+      {
+        "word": "Piwnica",
+        "hints": [
+          "Ciemno",
+          "Słoiki",
+          "Schody w dół"
+        ]
+      },
+      {
+        "word": "Strych",
+        "hints": [
+          "Kurz",
+          "Pudła",
+          "Pod dachem"
+        ]
+      },
+      {
+        "word": "Garaż",
+        "hints": [
+          "Samochód",
+          "Narzędzia",
+          "Brama"
+        ]
+      },
+      {
+        "word": "Łazienka",
+        "hints": [
+          "Wanna",
+          "Lustro",
+          "Ręcznik"
+        ]
+      },
+      {
+        "word": "Kuchnia",
+        "hints": [
+          "Lodówka",
+          "Garnki",
+          "Gotowanie"
+        ]
+      },
+      {
+        "word": "Sypialnia",
+        "hints": [
+          "Łóżko",
+          "Szafa",
+          "Sen"
+        ]
+      },
+      {
+        "word": "Balkon",
+        "hints": [
+          "Doniczki",
+          "Widok",
+          "Krzesełko"
+        ]
+      },
+      {
+        "word": "Sauna",
+        "hints": [
+          "Gorąco",
+          "Pot",
+          "Drewno"
+        ]
+      },
+      {
+        "word": "Boisko",
+        "hints": [
+          "Bramki",
+          "Trawa",
+          "Piłka"
+        ]
+      },
+      {
+        "word": "Kort tenisowy",
+        "hints": [
+          "Siatka",
+          "Rakiety",
+          "Linie"
+        ]
+      },
+      {
+        "word": "Pole golfowe",
+        "hints": [
+          "Dołki",
+          "Trawa",
+          "Kije"
+        ]
+      },
+      {
+        "word": "Tor wyścigowy",
+        "hints": [
+          "Samochody",
+          "Zakręty",
+          "Meta"
+        ]
+      },
+      {
+        "word": "Skatepark",
+        "hints": [
+          "Deskorolki",
+          "Rampy",
+          "Triki"
+        ]
+      },
+      {
+        "word": "Pałac",
+        "hints": [
+          "Królowie",
+          "Komnaty",
+          "Ogrody"
+        ]
+      },
+      {
+        "word": "Ratusz",
+        "hints": [
+          "Burmistrz",
+          "Wieża",
+          "Rynek"
+        ]
+      },
+      {
+        "word": "Rynek",
+        "hints": [
+          "Kamienice",
+          "Gołębie",
+          "Kawiarnie"
+        ]
+      },
+      {
+        "word": "Plac budowy",
+        "hints": [
+          "Dźwig",
+          "Kaski",
+          "Beton"
+        ]
+      },
+      {
+        "word": "Złomowisko",
+        "hints": [
+          "Wraki",
+          "Metal",
+          "Prasa"
+        ]
+      },
+      {
+        "word": "Wysypisko śmieci",
+        "hints": [
+          "Odpady",
+          "Mewy",
+          "Smród"
+        ]
+      },
+      {
+        "word": "Elektrownia",
+        "hints": [
+          "Prąd",
+          "Kominy",
+          "Turbiny"
+        ]
+      },
+      {
+        "word": "Bagno",
+        "hints": [
+          "Błoto",
+          "Komary",
+          "Mokro"
+        ]
+      },
+      {
+        "word": "Lodowiec",
+        "hints": [
+          "Lód",
+          "Zimno",
+          "Góry"
+        ]
+      },
+      {
+        "word": "Rafa koralowa",
+        "hints": [
+          "Ryby",
+          "Nurkowanie",
+          "Kolory"
+        ]
+      },
+      {
+        "word": "Dżungla",
+        "hints": [
+          "Liany",
+          "Wilgoć",
+          "Małpy"
+        ]
+      },
+      {
+        "word": "Biegun północny",
+        "hints": [
+          "Lód",
+          "Mróz",
+          "Niedźwiedzie"
+        ]
+      },
+      {
+        "word": "Saloon",
+        "hints": [
+          "Dziki Zachód",
+          "Kowboje",
+          "Wahadłowe drzwi"
+        ]
+      },
+      {
+        "word": "Cukiernia",
+        "hints": [
+          "Ciastka",
+          "Torty",
+          "Witryna"
+        ]
+      },
+      {
+        "word": "Księgarnia",
+        "hints": [
+          "Książki",
+          "Półki",
+          "Nowości"
+        ]
+      },
+      {
+        "word": "Kantor",
+        "hints": [
+          "Waluty",
+          "Kurs",
+          "Okienko"
+        ]
+      },
+      {
+        "word": "Kwiaciarnia",
+        "hints": [
+          "Kwiaty",
+          "Bukiety",
+          "Doniczki"
+        ]
+      }
+    ]
+  },
+  "Sport": {
+    "item": "cat:sport",
+    "words": [
+      {
+        "word": "Piłka nożna",
+        "hints": [
+          "Bramka",
+          "Jedenastu",
+          "Murawa"
+        ]
+      },
+      {
+        "word": "Koszykówka",
+        "hints": [
+          "Kosz",
+          "Wysocy",
+          "Kozłowanie"
+        ]
+      },
+      {
+        "word": "Siatkówka",
+        "hints": [
+          "Siatka",
+          "Zagrywka",
+          "Sześciu"
+        ]
+      },
+      {
+        "word": "Tenis",
+        "hints": [
+          "Rakieta",
+          "Kort",
+          "Gem"
+        ]
+      },
+      {
+        "word": "Tenis stołowy",
+        "hints": [
+          "Paletka",
+          "Stół",
+          "Mała piłeczka"
+        ]
+      },
+      {
+        "word": "Badminton",
+        "hints": [
+          "Lotka",
+          "Rakietka",
+          "Siatka"
+        ]
+      },
+      {
+        "word": "Piłka ręczna",
+        "hints": [
+          "Bramka",
+          "Rzut",
+          "Hala"
+        ]
+      },
+      {
+        "word": "Hokej",
+        "hints": [
+          "Lód",
+          "Krążek",
+          "Kij"
+        ]
+      },
+      {
+        "word": "Rugby",
+        "hints": [
+          "Jajowata piłka",
+          "Młyn",
+          "Przyłożenie"
+        ]
+      },
+      {
+        "word": "Futbol amerykański",
+        "hints": [
+          "Kask",
+          "Jajowata piłka",
+          "USA"
+        ]
+      },
+      {
+        "word": "Baseball",
+        "hints": [
+          "Kij",
+          "Rękawica",
+          "Bazy"
+        ]
+      },
+      {
+        "word": "Golf",
+        "hints": [
+          "Dołek",
+          "Kije",
+          "Pole"
+        ]
+      },
+      {
+        "word": "Boks",
+        "hints": [
+          "Rękawice",
+          "Ring",
+          "Nokaut"
+        ]
+      },
+      {
+        "word": "MMA",
+        "hints": [
+          "Klatka",
+          "Walka",
+          "Duszenie"
+        ]
+      },
+      {
+        "word": "Judo",
+        "hints": [
+          "Kimono",
+          "Rzuty",
+          "Pas"
+        ]
+      },
+      {
+        "word": "Karate",
+        "hints": [
+          "Kimono",
+          "Pas",
+          "Ciosy"
+        ]
+      },
+      {
+        "word": "Zapasy",
+        "hints": [
+          "Mata",
+          "Chwyty",
+          "Siła"
+        ]
+      },
+      {
+        "word": "Szermierka",
+        "hints": [
+          "Szpada",
+          "Maska",
+          "Pchnięcie"
+        ]
+      },
+      {
+        "word": "Łucznictwo",
+        "hints": [
+          "Łuk",
+          "Tarcza",
+          "Strzały"
+        ]
+      },
+      {
+        "word": "Pływanie",
+        "hints": [
+          "Basen",
+          "Okularki",
+          "Kraul"
+        ]
+      },
+      {
+        "word": "Skoki do wody",
+        "hints": [
+          "Trampolina",
+          "Wieża",
+          "Salto"
+        ]
+      },
+      {
+        "word": "Surfing",
+        "hints": [
+          "Deska",
+          "Fala",
+          "Ocean"
+        ]
+      },
+      {
+        "word": "Kajakarstwo",
+        "hints": [
+          "Wiosło",
+          "Rzeka",
+          "Łódka"
+        ]
+      },
+      {
+        "word": "Żeglarstwo",
+        "hints": [
+          "Żagiel",
+          "Wiatr",
+          "Jacht"
+        ]
+      },
+      {
+        "word": "Narciarstwo",
+        "hints": [
+          "Narty",
+          "Stok",
+          "Kijki"
+        ]
+      },
+      {
+        "word": "Snowboard",
+        "hints": [
+          "Deska",
+          "Śnieg",
+          "Halfpipe"
+        ]
+      },
+      {
+        "word": "Skoki narciarskie",
+        "hints": [
+          "Skocznia",
+          "Telemark",
+          "Wiatr"
+        ]
+      },
+      {
+        "word": "Łyżwiarstwo figurowe",
+        "hints": [
+          "Łyżwy",
+          "Piruet",
+          "Lód"
+        ]
+      },
+      {
+        "word": "Biathlon",
+        "hints": [
+          "Karabin",
+          "Narty",
+          "Strzelnica"
+        ]
+      },
+      {
+        "word": "Bobsleje",
+        "hints": [
+          "Rynna",
+          "Lód",
+          "Ekipa"
+        ]
+      },
+      {
+        "word": "Curling",
+        "hints": [
+          "Kamień",
+          "Szczotki",
+          "Lód"
+        ]
+      },
+      {
+        "word": "Kolarstwo",
+        "hints": [
+          "Rower",
+          "Kask",
+          "Peleton"
+        ]
+      },
+      {
+        "word": "Wspinaczka",
+        "hints": [
+          "Ściana",
+          "Lina",
+          "Chwyty"
+        ]
+      },
+      {
+        "word": "Maraton",
+        "hints": [
+          "42 km",
+          "Bieg",
+          "Wytrzymałość"
+        ]
+      },
+      {
+        "word": "Bieg na 100 metrów",
+        "hints": [
+          "Sprint",
+          "Bieżnia",
+          "Sekundy"
+        ]
+      },
+      {
+        "word": "Skok wzwyż",
+        "hints": [
+          "Poprzeczka",
+          "Materac",
+          "Wybicie"
+        ]
+      },
+      {
+        "word": "Skok o tyczce",
+        "hints": [
+          "Kij z włókna",
+          "Poprzeczka",
+          "Wysokość"
+        ]
+      },
+      {
+        "word": "Skok w dal",
+        "hints": [
+          "Piasek",
+          "Rozbieg",
+          "Deska"
+        ]
+      },
+      {
+        "word": "Rzut oszczepem",
+        "hints": [
+          "Włócznia",
+          "Rozbieg",
+          "Daleko"
+        ]
+      },
+      {
+        "word": "Pchnięcie kulą",
+        "hints": [
+          "Metalowa piłka",
+          "Koło",
+          "Siła"
+        ]
+      },
+      {
+        "word": "Rzut młotem",
+        "hints": [
+          "Kula na łańcuchu",
+          "Obrót",
+          "Klatka"
+        ]
+      },
+      {
+        "word": "Gimnastyka",
+        "hints": [
+          "Poręcze",
+          "Kółka",
+          "Akrobacje"
+        ]
+      },
+      {
+        "word": "Joga",
+        "hints": [
+          "Mata",
+          "Pozycje",
+          "Oddech"
+        ]
+      },
+      {
+        "word": "Kulturystyka",
+        "hints": [
+          "Mięśnie",
+          "Opalenizna",
+          "Pozowanie"
+        ]
+      },
+      {
+        "word": "Szachy",
+        "hints": [
+          "Plansza",
+          "Król",
+          "Mat"
+        ]
+      },
+      {
+        "word": "E-sport",
+        "hints": [
+          "Gry",
+          "Turniej",
+          "Komputer"
+        ]
+      },
+      {
+        "word": "Darts",
+        "hints": [
+          "Lotki",
+          "Tarcza",
+          "Pub"
+        ]
+      },
+      {
+        "word": "Bilard",
+        "hints": [
+          "Kij",
+          "Bile",
+          "Łuza"
+        ]
+      },
+      {
+        "word": "Kręgle",
+        "hints": [
+          "Kula",
+          "Tor",
+          "Strike"
+        ]
+      },
+      {
+        "word": "Formuła 1",
+        "hints": [
+          "Bolid",
+          "Pit stop",
+          "Grand Prix"
+        ]
+      },
+      {
+        "word": "Rajdy samochodowe",
+        "hints": [
+          "Pilot",
+          "Szutry",
+          "Odcinek specjalny"
+        ]
+      },
+      {
+        "word": "Żużel",
+        "hints": [
+          "Motocykle",
+          "Owal",
+          "Bez hamulców"
+        ]
+      },
+      {
+        "word": "Motocross",
+        "hints": [
+          "Motocykl",
+          "Błoto",
+          "Skoki"
+        ]
+      },
+      {
+        "word": "Jeździectwo",
+        "hints": [
+          "Koń",
+          "Przeszkody",
+          "Siodło"
+        ]
+      },
+      {
+        "word": "Triathlon",
+        "hints": [
+          "Pływanie",
+          "Rower",
+          "Bieg"
+        ]
+      },
+      {
+        "word": "Nordic walking",
+        "hints": [
+          "Kijki",
+          "Spacer",
+          "Emeryci"
+        ]
+      },
+      {
+        "word": "Parkour",
+        "hints": [
+          "Skoki",
+          "Miasto",
+          "Murki"
+        ]
+      },
+      {
+        "word": "Deskorolka",
+        "hints": [
+          "Kółka",
+          "Triki",
+          "Rampa"
+        ]
+      },
+      {
+        "word": "Rolki",
+        "hints": [
+          "Kółka",
+          "Ochraniacze",
+          "Park"
+        ]
+      },
+      {
+        "word": "Skoki spadochronowe",
+        "hints": [
+          "Samolot",
+          "Spadochron",
+          "Wolny spadek"
+        ]
+      },
+      {
+        "word": "Bungee",
+        "hints": [
+          "Lina",
+          "Most",
+          "Adrenalina"
+        ]
+      },
+      {
+        "word": "Nurkowanie",
+        "hints": [
+          "Butla",
+          "Płetwy",
+          "Głębina"
+        ]
+      },
+      {
+        "word": "Wędkarstwo",
+        "hints": [
+          "Wędka",
+          "Haczyk",
+          "Cierpliwość"
+        ]
+      },
+      {
+        "word": "Mundial",
+        "hints": [
+          "Piłka",
+          "Co cztery lata",
+          "Reprezentacje"
+        ]
+      },
+      {
+        "word": "Liga Mistrzów",
+        "hints": [
+          "Hymn",
+          "Kluby",
+          "Gwiazdki"
+        ]
+      },
+      {
+        "word": "Rzut karny",
+        "hints": [
+          "Jedenasty metr",
+          "Bramkarz",
+          "Nerwy"
+        ]
+      },
+      {
+        "word": "Spalony",
+        "hints": [
+          "Linia",
+          "Chorągiewka",
+          "Sędzia"
+        ]
+      },
+      {
+        "word": "Czerwona kartka",
+        "hints": [
+          "Faul",
+          "Zejście z boiska",
+          "Sędzia"
+        ]
+      },
+      {
+        "word": "Dogrywka",
+        "hints": [
+          "Remis",
+          "Dodatkowy czas",
+          "Zmęczenie"
+        ]
+      },
+      {
+        "word": "Doping",
+        "hints": [
+          "Zakaz",
+          "Kontrola",
+          "Wyniki"
+        ]
+      },
+      {
+        "word": "VAR",
+        "hints": [
+          "Powtórka",
+          "Ekran",
+          "Kontrowersje"
+        ]
+      },
+      {
+        "word": "Bramkarz",
+        "hints": [
+          "Rękawice",
+          "Interwencja",
+          "Słupek"
+        ]
+      },
+      {
+        "word": "Kibic",
+        "hints": [
+          "Szalik",
+          "Doping",
+          "Trybuny"
+        ]
+      },
+      {
+        "word": "Trener",
+        "hints": [
+          "Taktyka",
+          "Gwizdek",
+          "Ławka"
+        ]
+      },
+      {
+        "word": "Medal",
+        "hints": [
+          "Złoto",
+          "Podium",
+          "Wstążka"
+        ]
+      },
+      {
+        "word": "Puchar",
+        "hints": [
+          "Trofeum",
+          "Zwycięzca",
+          "Uszy"
+        ]
+      },
+      {
+        "word": "Rekord świata",
+        "hints": [
+          "Najlepszy",
+          "Wynik",
+          "Historia"
+        ]
+      },
+      {
+        "word": "Podium",
+        "hints": [
+          "Trzy stopnie",
+          "Medale",
+          "Hymn"
+        ]
+      },
+      {
+        "word": "Maskotka",
+        "hints": [
+          "Kostium",
+          "Kibice",
+          "Zabawna"
+        ]
+      },
+      {
+        "word": "Meksykańska fala",
+        "hints": [
+          "Trybuny",
+          "Kibice",
+          "Ręce w górę"
+        ]
+      },
+      {
+        "word": "Gwizdek",
+        "hints": [
+          "Sędzia",
+          "Start",
+          "Koniec"
+        ]
+      },
+      {
+        "word": "Tour de France",
+        "hints": [
+          "Rower",
+          "Żółta koszulka",
+          "Etapy"
+        ]
+      },
+      {
+        "word": "Wimbledon",
+        "hints": [
+          "Trawa",
+          "Truskawki",
+          "Londyn"
+        ]
+      },
+      {
+        "word": "Super Bowl",
+        "hints": [
+          "Reklamy",
+          "Finał",
+          "USA"
+        ]
+      },
+      {
+        "word": "NBA",
+        "hints": [
+          "Koszykówka",
+          "USA",
+          "Liga"
+        ]
+      },
+      {
+        "word": "Wsad",
+        "hints": [
+          "Kosz",
+          "Skok",
+          "Obręcz"
+        ]
+      },
+      {
+        "word": "Nokaut",
+        "hints": [
+          "Ring",
+          "Liczenie",
+          "Koniec walki"
+        ]
+      },
+      {
+        "word": "Falstart",
+        "hints": [
+          "Start",
+          "Za wcześnie",
+          "Dyskwalifikacja"
+        ]
+      },
+      {
+        "word": "Rozgrzewka",
+        "hints": [
+          "Przed treningiem",
+          "Rozciąganie",
+          "Krążenia"
+        ]
+      },
+      {
+        "word": "Zakwasy",
+        "hints": [
+          "Ból",
+          "Mięśnie",
+          "Dzień po"
+        ]
+      },
+      {
+        "word": "Hantle",
+        "hints": [
+          "Ciężarki",
+          "Siłownia",
+          "Biceps"
+        ]
+      },
+      {
+        "word": "Sztanga",
+        "hints": [
+          "Ciężar",
+          "Wyciskanie",
+          "Talerze"
+        ]
+      },
+      {
+        "word": "Bieżnia",
+        "hints": [
+          "Bieganie",
+          "Taśma",
+          "Siłownia"
+        ]
+      },
+      {
+        "word": "Rzut za trzy punkty",
+        "hints": [
+          "Koszykówka",
+          "Linia",
+          "Daleko"
+        ]
+      },
+      {
+        "word": "Pas mistrzowski",
+        "hints": [
+          "Boks",
+          "Złoto",
+          "Tytuł"
+        ]
+      },
+      {
+        "word": "Igrzyska zimowe",
+        "hints": [
+          "Śnieg",
+          "Lód",
+          "Medale"
+        ]
+      },
+      {
+        "word": "Kapitan drużyny",
+        "hints": [
+          "Opaska",
+          "Lider",
+          "Rzut monetą"
+        ]
+      },
+      {
+        "word": "Transfer",
+        "hints": [
+          "Klub",
+          "Miliony",
+          "Okno"
+        ]
+      },
+      {
+        "word": "Polo",
+        "hints": [
+          "Konie",
+          "Kije",
+          "Elegancja"
+        ]
+      },
+      {
+        "word": "Kickboxing",
+        "hints": [
+          "Kopnięcia",
+          "Rękawice",
+          "Ring"
+        ]
+      }
+    ]
+  },
+  "Muzyka": {
+    "item": "cat:music",
+    "words": [
+      {
+        "word": "Gitara",
+        "hints": [
+          "Struny",
+          "Kostka",
+          "Akordy"
+        ]
+      },
+      {
+        "word": "Fortepian",
+        "hints": [
+          "Klawisze",
+          "Czarno-biały",
+          "Pedały"
+        ]
+      },
+      {
+        "word": "Perkusja",
+        "hints": [
+          "Bębny",
+          "Pałeczki",
+          "Rytm"
+        ]
+      },
+      {
+        "word": "Skrzypce",
+        "hints": [
+          "Smyczek",
+          "Struny",
+          "Podbródek"
+        ]
+      },
+      {
+        "word": "Wiolonczela",
+        "hints": [
+          "Smyczek",
+          "Siedząc",
+          "Duża"
+        ]
+      },
+      {
+        "word": "Kontrabas",
+        "hints": [
+          "Wielki",
+          "Jazz",
+          "Smyczek"
+        ]
+      },
+      {
+        "word": "Trąbka",
+        "hints": [
+          "Dęta",
+          "Wentyle",
+          "Głośna"
+        ]
+      },
+      {
+        "word": "Saksofon",
+        "hints": [
+          "Jazz",
+          "Dęty",
+          "Złoty"
+        ]
+      },
+      {
+        "word": "Puzon",
+        "hints": [
+          "Suwak",
+          "Dęty",
+          "Orkiestra"
+        ]
+      },
+      {
+        "word": "Flet",
+        "hints": [
+          "Dęty",
+          "Dziurki",
+          "Szkoła"
+        ]
+      },
+      {
+        "word": "Harfa",
+        "hints": [
+          "Struny",
+          "Anioły",
+          "Duża"
+        ]
+      },
+      {
+        "word": "Akordeon",
+        "hints": [
+          "Miechy",
+          "Klawisze",
+          "Wesele"
+        ]
+      },
+      {
+        "word": "Harmonijka",
+        "hints": [
+          "Usta",
+          "Blues",
+          "Mała"
+        ]
+      },
+      {
+        "word": "Ukulele",
+        "hints": [
+          "Małe",
+          "Hawaje",
+          "Cztery struny"
+        ]
+      },
+      {
+        "word": "Dudy",
+        "hints": [
+          "Szkocja",
+          "Worek",
+          "Kilt"
+        ]
+      },
+      {
+        "word": "Ksylofon",
+        "hints": [
+          "Pałeczki",
+          "Sztabki",
+          "Dzieci"
+        ]
+      },
+      {
+        "word": "Trójkąt",
+        "hints": [
+          "Metal",
+          "Dzwonienie",
+          "Mały"
+        ]
+      },
+      {
+        "word": "Organy",
+        "hints": [
+          "Kościół",
+          "Piszczałki",
+          "Potężne"
+        ]
+      },
+      {
+        "word": "Syntezator",
+        "hints": [
+          "Elektronika",
+          "Klawisze",
+          "Lata 80."
+        ]
+      },
+      {
+        "word": "Tamburyn",
+        "hints": [
+          "Brzęczyki",
+          "Potrząsanie",
+          "Okrągły"
+        ]
+      },
+      {
+        "word": "Rock",
+        "hints": [
+          "Gitary",
+          "Bunt",
+          "Koncert"
+        ]
+      },
+      {
+        "word": "Metal",
+        "hints": [
+          "Długie włosy",
+          "Ciężkie",
+          "Headbanging"
+        ]
+      },
+      {
+        "word": "Rap",
+        "hints": [
+          "Rymy",
+          "Bit",
+          "Flow"
+        ]
+      },
+      {
+        "word": "Pop",
+        "hints": [
+          "Radio",
+          "Przeboje",
+          "Listy"
+        ]
+      },
+      {
+        "word": "Jazz",
+        "hints": [
+          "Improwizacja",
+          "Saksofon",
+          "Klub"
+        ]
+      },
+      {
+        "word": "Blues",
+        "hints": [
+          "Smutek",
+          "Gitara",
+          "Południe USA"
+        ]
+      },
+      {
+        "word": "Reggae",
+        "hints": [
+          "Jamajka",
+          "Dredy",
+          "Luz"
+        ]
+      },
+      {
+        "word": "Disco polo",
+        "hints": [
+          "Wesele",
+          "Remiza",
+          "Taniec"
+        ]
+      },
+      {
+        "word": "Techno",
+        "hints": [
+          "Bit",
+          "Klub",
+          "Elektronika"
+        ]
+      },
+      {
+        "word": "Muzyka klasyczna",
+        "hints": [
+          "Orkiestra",
+          "Kompozytorzy",
+          "Filharmonia"
+        ]
+      },
+      {
+        "word": "Opera",
+        "hints": [
+          "Śpiew",
+          "Teatr",
+          "Arie"
+        ]
+      },
+      {
+        "word": "Country",
+        "hints": [
+          "Kowboje",
+          "USA",
+          "Gitara"
+        ]
+      },
+      {
+        "word": "Punk",
+        "hints": [
+          "Irokez",
+          "Bunt",
+          "Szybko"
+        ]
+      },
+      {
+        "word": "K-pop",
+        "hints": [
+          "Korea",
+          "Zespoły",
+          "Choreografie"
+        ]
+      },
+      {
+        "word": "Koncert",
+        "hints": [
+          "Scena",
+          "Bilety",
+          "Tłum"
+        ]
+      },
+      {
+        "word": "Festiwal",
+        "hints": [
+          "Namioty",
+          "Lato",
+          "Wiele zespołów"
+        ]
+      },
+      {
+        "word": "Chór",
+        "hints": [
+          "Głosy",
+          "Razem",
+          "Dyrygent"
+        ]
+      },
+      {
+        "word": "Orkiestra",
+        "hints": [
+          "Instrumenty",
+          "Dyrygent",
+          "Filharmonia"
+        ]
+      },
+      {
+        "word": "Dyrygent",
+        "hints": [
+          "Batuta",
+          "Orkiestra",
+          "Plecami do widzów"
+        ]
+      },
+      {
+        "word": "Karaoke",
+        "hints": [
+          "Mikrofon",
+          "Tekst na ekranie",
+          "Fałsz"
+        ]
+      },
+      {
+        "word": "Teledysk",
+        "hints": [
+          "Klip",
+          "Telewizja",
+          "YouTube"
+        ]
+      },
+      {
+        "word": "Playlista",
+        "hints": [
+          "Lista",
+          "Spotify",
+          "Ulubione"
+        ]
+      },
+      {
+        "word": "Płyta winylowa",
+        "hints": [
+          "Gramofon",
+          "Igła",
+          "Retro"
+        ]
+      },
+      {
+        "word": "Kaseta",
+        "hints": [
+          "Taśma",
+          "Ołówek",
+          "Lata 90."
+        ]
+      },
+      {
+        "word": "Mikrofon",
+        "hints": [
+          "Śpiew",
+          "Kabel",
+          "Scena"
+        ]
+      },
+      {
+        "word": "Słuchawki",
+        "hints": [
+          "Uszy",
+          "Muzyka",
+          "Bezprzewodowe"
+        ]
+      },
+      {
+        "word": "Głośnik",
+        "hints": [
+          "Dźwięk",
+          "Bas",
+          "Impreza"
+        ]
+      },
+      {
+        "word": "Nuty",
+        "hints": [
+          "Pięciolinia",
+          "Klucz wiolinowy",
+          "Zapis"
+        ]
+      },
+      {
+        "word": "Metronom",
+        "hints": [
+          "Tempo",
+          "Tykanie",
+          "Wahadło"
+        ]
+      },
+      {
+        "word": "Refren",
+        "hints": [
+          "Powtórka",
+          "Wpada w ucho",
+          "Chórek"
+        ]
+      },
+      {
+        "word": "Solówka",
+        "hints": [
+          "Gitara",
+          "Popis",
+          "Na stojąco"
+        ]
+      },
+      {
+        "word": "Bis",
+        "hints": [
+          "Jeszcze raz",
+          "Koniec koncertu",
+          "Oklaski"
+        ]
+      },
+      {
+        "word": "Playback",
+        "hints": [
+          "Udawanie",
+          "Nagranie",
+          "Usta"
+        ]
+      },
+      {
+        "word": "Duet",
+        "hints": [
+          "Dwoje",
+          "Razem",
+          "Śpiew"
+        ]
+      },
+      {
+        "word": "Cover",
+        "hints": [
+          "Inna wersja",
+          "Znana piosenka",
+          "Nowy wykonawca"
+        ]
+      },
+      {
+        "word": "Złota płyta",
+        "hints": [
+          "Sprzedaż",
+          "Nagroda",
+          "Ściana"
+        ]
+      },
+      {
+        "word": "Grammy",
+        "hints": [
+          "Nagroda",
+          "Statuetka",
+          "USA"
+        ]
+      },
+      {
+        "word": "Eurowizja",
+        "hints": [
+          "Konkurs",
+          "Europa",
+          "Punkty"
+        ]
+      },
+      {
+        "word": "Festiwal w Opolu",
+        "hints": [
+          "Amfiteatr",
+          "Polskie piosenki",
+          "Czerwiec"
+        ]
+      },
+      {
+        "word": "Pol'and'Rock",
+        "hints": [
+          "Owsiak",
+          "Błoto",
+          "Kostrzyn"
+        ]
+      },
+      {
+        "word": "Open'er",
+        "hints": [
+          "Gdynia",
+          "Lato",
+          "Gwiazdy"
+        ]
+      },
+      {
+        "word": "Pogo",
+        "hints": [
+          "Skakanie",
+          "Pod sceną",
+          "Tłum"
+        ]
+      },
+      {
+        "word": "Boysband",
+        "hints": [
+          "Chłopaki",
+          "Fanki",
+          "Taniec"
+        ]
+      },
+      {
+        "word": "Kołysanka",
+        "hints": [
+          "Usypianie",
+          "Dzieci",
+          "Cicho"
+        ]
+      },
+      {
+        "word": "Hymn narodowy",
+        "hints": [
+          "Na baczność",
+          "Mecz",
+          "Państwo"
+        ]
+      },
+      {
+        "word": "Sto lat",
+        "hints": [
+          "Urodziny",
+          "Tort",
+          "Wszyscy śpiewają"
+        ]
+      },
+      {
+        "word": "Kolęda",
+        "hints": [
+          "Święta",
+          "Choinka",
+          "Śpiewanie"
+        ]
+      },
+      {
+        "word": "Szanty",
+        "hints": [
+          "Żeglarze",
+          "Morze",
+          "Rejs"
+        ]
+      },
+      {
+        "word": "Walc",
+        "hints": [
+          "Taniec",
+          "Trzy na cztery",
+          "Bal"
+        ]
+      },
+      {
+        "word": "Tango",
+        "hints": [
+          "Argentyna",
+          "Para",
+          "Namiętność"
+        ]
+      },
+      {
+        "word": "The Beatles",
+        "hints": [
+          "Liverpool",
+          "Czwórka",
+          "Lata 60."
+        ]
+      },
+      {
+        "word": "ABBA",
+        "hints": [
+          "Szwecja",
+          "Eurowizja",
+          "Mamma Mia"
+        ]
+      },
+      {
+        "word": "Metallica",
+        "hints": [
+          "Metal",
+          "Czarne koszulki",
+          "Gitary"
+        ]
+      },
+      {
+        "word": "Queen",
+        "hints": [
+          "Freddie",
+          "Stadiony",
+          "Korona"
+        ]
+      },
+      {
+        "word": "Rolling Stones",
+        "hints": [
+          "Język",
+          "Rock",
+          "Mick"
+        ]
+      },
+      {
+        "word": "BTS",
+        "hints": [
+          "Korea",
+          "K-pop",
+          "Armia fanów"
+        ]
+      },
+      {
+        "word": "Lady Pank",
+        "hints": [
+          "Polski rock",
+          "Lata 80.",
+          "Mniej niż zero"
+        ]
+      },
+      {
+        "word": "Budka Suflera",
+        "hints": [
+          "Polski rock",
+          "Jolka",
+          "Lublin"
+        ]
+      },
+      {
+        "word": "Bohemian Rhapsody",
+        "hints": [
+          "Queen",
+          "Opera",
+          "Długa piosenka"
+        ]
+      },
+      {
+        "word": "Despacito",
+        "hints": [
+          "Hiszpański",
+          "Wakacje",
+          "Hit"
+        ]
+      },
+      {
+        "word": "Gangnam Style",
+        "hints": [
+          "Korea",
+          "Taniec na koniu",
+          "Viral"
+        ]
+      },
+      {
+        "word": "Macarena",
+        "hints": [
+          "Taniec",
+          "Ręce",
+          "Lata 90."
+        ]
+      },
+      {
+        "word": "Thriller",
+        "hints": [
+          "Zombie",
+          "Taniec",
+          "Halloween"
+        ]
+      },
+      {
+        "word": "Baby Shark",
+        "hints": [
+          "Dzieci",
+          "Rodzina rekinów",
+          "Doo doo"
+        ]
+      },
+      {
+        "word": "Jesteś szalona",
+        "hints": [
+          "Disco polo",
+          "Wesele",
+          "Przebój"
+        ]
+      },
+      {
+        "word": "Majteczki w kropeczki",
+        "hints": [
+          "Disco polo",
+          "Plaża",
+          "Zabawa"
+        ]
+      },
+      {
+        "word": "We Will Rock You",
+        "hints": [
+          "Tupanie",
+          "Klaskanie",
+          "Stadion"
+        ]
+      },
+      {
+        "word": "Last Christmas",
+        "hints": [
+          "Święta",
+          "Radio",
+          "Grudzień"
+        ]
+      },
+      {
+        "word": "Hej sokoły",
+        "hints": [
+          "Wesele",
+          "Ukraina",
+          "Śpiewanie"
+        ]
+      },
+      {
+        "word": "Bałkanica",
+        "hints": [
+          "Wesele",
+          "Szybka",
+          "Taniec"
+        ]
+      },
+      {
+        "word": "Gramofon",
+        "hints": [
+          "Płyty",
+          "Igła",
+          "Retro"
+        ]
+      },
+      {
+        "word": "Smyczek",
+        "hints": [
+          "Struny",
+          "Skrzypce",
+          "Włosie"
+        ]
+      },
+      {
+        "word": "Fałsz",
+        "hints": [
+          "Nie czysto",
+          "Uszy bolą",
+          "Karaoke"
+        ]
+      },
+      {
+        "word": "Hit lata",
+        "hints": [
+          "Wakacje",
+          "Radio",
+          "Wszędzie"
+        ]
+      },
+      {
+        "word": "Muzyka filmowa",
+        "hints": [
+          "Soundtrack",
+          "Kino",
+          "Orkiestra"
+        ]
+      },
+      {
+        "word": "Filharmonia",
+        "hints": [
+          "Koncerty",
+          "Elegancko",
+          "Orkiestra"
+        ]
+      },
+      {
+        "word": "Kapela weselna",
+        "hints": [
+          "Do białego rana",
+          "Oczepiny",
+          "Akordeon"
+        ]
+      },
+      {
+        "word": "Beatbox",
+        "hints": [
+          "Usta",
+          "Dźwięki",
+          "Rytm"
+        ]
+      },
+      {
+        "word": "Didżej",
+        "hints": [
+          "Konsola",
+          "Klub",
+          "Miksowanie"
+        ]
+      },
+      {
+        "word": "Gwiazda rocka",
+        "hints": [
+          "Gitara",
+          "Skórzana kurtka",
+          "Stadion"
+        ]
+      }
+    ]
+  },
+  "Bajki i postacie": {
+    "item": "cat:cartoons",
+    "words": [
+      {
+        "word": "Reksio",
+        "hints": [
+          "Pies",
+          "Polska bajka",
+          "Przygody"
+        ]
+      },
+      {
+        "word": "Bolek i Lolek",
+        "hints": [
+          "Bracia",
+          "Polska bajka",
+          "Podróże"
+        ]
+      },
+      {
+        "word": "Miś Uszatek",
+        "hints": [
+          "Klapnięte ucho",
+          "Dobranocka",
+          "Miś"
+        ]
+      },
+      {
+        "word": "Pszczółka Maja",
+        "hints": [
+          "Ul",
+          "Gucio",
+          "Łąka"
+        ]
+      },
+      {
+        "word": "Smerfy",
+        "hints": [
+          "Niebieskie",
+          "Gargamel",
+          "Grzyby"
+        ]
+      },
+      {
+        "word": "Muminki",
+        "hints": [
+          "Dolina",
+          "Hipopotamy",
+          "Finlandia"
+        ]
+      },
+      {
+        "word": "Kubuś Puchatek",
+        "hints": [
+          "Miód",
+          "Miś",
+          "Stumilowy Las"
+        ]
+      },
+      {
+        "word": "Prosiaczek",
+        "hints": [
+          "Różowy",
+          "Strachliwy",
+          "Przyjaciel"
+        ]
+      },
+      {
+        "word": "Kłapouchy",
+        "hints": [
+          "Osiołek",
+          "Smutny",
+          "Ogon"
+        ]
+      },
+      {
+        "word": "Tygrysek",
+        "hints": [
+          "Skacze",
+          "Paski",
+          "Wesoły"
+        ]
+      },
+      {
+        "word": "Myszka Miki",
+        "hints": [
+          "Uszy",
+          "Disney",
+          "Czerwone spodenki"
+        ]
+      },
+      {
+        "word": "Kaczor Donald",
+        "hints": [
+          "Marynarz",
+          "Złość",
+          "Siostrzeńcy"
+        ]
+      },
+      {
+        "word": "Simba",
+        "hints": [
+          "Lew",
+          "Król",
+          "Sawanna"
+        ]
+      },
+      {
+        "word": "Nemo",
+        "hints": [
+          "Rybka",
+          "Ocean",
+          "Zaginiony"
+        ]
+      },
+      {
+        "word": "Shrek",
+        "hints": [
+          "Zielony",
+          "Ogr",
+          "Bagno"
+        ]
+      },
+      {
+        "word": "Kot w butach",
+        "hints": [
+          "Szpada",
+          "Kapelusz",
+          "Duże oczy"
+        ]
+      },
+      {
+        "word": "Elsa",
+        "hints": [
+          "Lód",
+          "Królowa",
+          "Mam tę moc"
+        ]
+      },
+      {
+        "word": "Olaf",
+        "hints": [
+          "Bałwan",
+          "Marchewka",
+          "Lato"
+        ]
+      },
+      {
+        "word": "Roszpunka",
+        "hints": [
+          "Długie włosy",
+          "Wieża",
+          "Patelnia"
+        ]
+      },
+      {
+        "word": "Kopciuszek",
+        "hints": [
+          "Pantofelek",
+          "Bal",
+          "Północ"
+        ]
+      },
+      {
+        "word": "Śpiąca Królewna",
+        "hints": [
+          "Sen",
+          "Wrzeciono",
+          "Pocałunek"
+        ]
+      },
+      {
+        "word": "Królewna Śnieżka",
+        "hints": [
+          "Jabłko",
+          "Krasnoludki",
+          "Lustro"
+        ]
+      },
+      {
+        "word": "Arielka",
+        "hints": [
+          "Syrenka",
+          "Ocean",
+          "Głos"
+        ]
+      },
+      {
+        "word": "Aladyn",
+        "hints": [
+          "Lampa",
+          "Dywan",
+          "Dżin"
+        ]
+      },
+      {
+        "word": "Mulan",
+        "hints": [
+          "Chiny",
+          "Wojowniczka",
+          "Smok"
+        ]
+      },
+      {
+        "word": "Piotruś Pan",
+        "hints": [
+          "Nibylandia",
+          "Latanie",
+          "Hak"
+        ]
+      },
+      {
+        "word": "Dzwoneczek",
+        "hints": [
+          "Wróżka",
+          "Pył",
+          "Zielona sukienka"
+        ]
+      },
+      {
+        "word": "Pinokio",
+        "hints": [
+          "Nos",
+          "Drewno",
+          "Kłamstwa"
+        ]
+      },
+      {
+        "word": "Dumbo",
+        "hints": [
+          "Słoń",
+          "Uszy",
+          "Latanie"
+        ]
+      },
+      {
+        "word": "Bambi",
+        "hints": [
+          "Jelonek",
+          "Las",
+          "Mama"
+        ]
+      },
+      {
+        "word": "Tom i Jerry",
+        "hints": [
+          "Kot",
+          "Mysz",
+          "Gonitwa"
+        ]
+      },
+      {
+        "word": "Scooby-Doo",
+        "hints": [
+          "Pies",
+          "Zagadki",
+          "Furgonetka"
+        ]
+      },
+      {
+        "word": "SpongeBob",
+        "hints": [
+          "Gąbka",
+          "Ananas",
+          "Kraby"
+        ]
+      },
+      {
+        "word": "Patryk Rozgwiazda",
+        "hints": [
+          "Różowy",
+          "Głupiutki",
+          "Kamień"
+        ]
+      },
+      {
+        "word": "Buzz Astral",
+        "hints": [
+          "Kosmos",
+          "Zabawka",
+          "Skrzydła"
+        ]
+      },
+      {
+        "word": "Chudy",
+        "hints": [
+          "Kowboj",
+          "Zabawka",
+          "Kapelusz"
+        ]
+      },
+      {
+        "word": "Zygzak McQueen",
+        "hints": [
+          "Auto",
+          "Czerwony",
+          "Wyścigi"
+        ]
+      },
+      {
+        "word": "Świnka Peppa",
+        "hints": [
+          "Różowa",
+          "Kałuże",
+          "Rodzina"
+        ]
+      },
+      {
+        "word": "Psi Patrol",
+        "hints": [
+          "Pieski",
+          "Ratunek",
+          "Pojazdy"
+        ]
+      },
+      {
+        "word": "Strażak Sam",
+        "hints": [
+          "Hełm",
+          "Pontypandy",
+          "Wóz"
+        ]
+      },
+      {
+        "word": "Bob Budowniczy",
+        "hints": [
+          "Kask",
+          "Budowa",
+          "Maszyny"
+        ]
+      },
+      {
+        "word": "Lokomotywa Tomek",
+        "hints": [
+          "Pociąg",
+          "Twarz",
+          "Tory"
+        ]
+      },
+      {
+        "word": "Teletubisie",
+        "hints": [
+          "Brzuszki",
+          "Kolorowi",
+          "Słoneczko"
+        ]
+      },
+      {
+        "word": "Kermit",
+        "hints": [
+          "Żaba",
+          "Muppety",
+          "Zielony"
+        ]
+      },
+      {
+        "word": "Ciasteczkowy Potwór",
+        "hints": [
+          "Ciasteczka",
+          "Niebieski",
+          "Ulica Sezamkowa"
+        ]
+      },
+      {
+        "word": "Garfield",
+        "hints": [
+          "Kot",
+          "Lazania",
+          "Poniedziałki"
+        ]
+      },
+      {
+        "word": "Snoopy",
+        "hints": [
+          "Pies",
+          "Buda",
+          "Czerwony daszek"
+        ]
+      },
+      {
+        "word": "Różowa Pantera",
+        "hints": [
+          "Kot",
+          "Detektyw",
+          "Melodia"
+        ]
+      },
+      {
+        "word": "Struś Pędziwiatr",
+        "hints": [
+          "Szybki",
+          "Kojot",
+          "Pustynia"
+        ]
+      },
+      {
+        "word": "Królik Bugs",
+        "hints": [
+          "Uszy",
+          "Marchewka",
+          "Co jest, doktorku"
+        ]
+      },
+      {
+        "word": "Flintstonowie",
+        "hints": [
+          "Epoka kamienia",
+          "Rodzina",
+          "Dinozaur"
+        ]
+      },
+      {
+        "word": "Simpsonowie",
+        "hints": [
+          "Żółci",
+          "Rodzina",
+          "Springfield"
+        ]
+      },
+      {
+        "word": "Wilk i Zając",
+        "hints": [
+          "Gonitwa",
+          "Radziecka bajka",
+          "Pogoń"
+        ]
+      },
+      {
+        "word": "Kot Filemon",
+        "hints": [
+          "Kot",
+          "Bonifacy",
+          "Wieś"
+        ]
+      },
+      {
+        "word": "Pomysłowy Dobromir",
+        "hints": [
+          "Wynalazki",
+          "Polska bajka",
+          "Pomysły"
+        ]
+      },
+      {
+        "word": "Koziołek Matołek",
+        "hints": [
+          "Pacanów",
+          "Rogi",
+          "Podróż"
+        ]
+      },
+      {
+        "word": "Król Julian",
+        "hints": [
+          "Lemur",
+          "Korona",
+          "Wyginam śmiało"
+        ]
+      },
+      {
+        "word": "Gumisie",
+        "hints": [
+          "Sok",
+          "Skakanie",
+          "Niedźwiadki"
+        ]
+      },
+      {
+        "word": "Sknerus McKwacz",
+        "hints": [
+          "Pieniądze",
+          "Skarbiec",
+          "Kaczor"
+        ]
+      },
+      {
+        "word": "Chip i Dale",
+        "hints": [
+          "Wiewiórki",
+          "Ratownicy",
+          "Dwójka"
+        ]
+      },
+      {
+        "word": "Dora",
+        "hints": [
+          "Podróżniczka",
+          "Plecak",
+          "Mapa"
+        ]
+      },
+      {
+        "word": "Masza i Niedźwiedź",
+        "hints": [
+          "Dziewczynka",
+          "Rosja",
+          "Psoty"
+        ]
+      },
+      {
+        "word": "Hello Kitty",
+        "hints": [
+          "Kotek",
+          "Kokardka",
+          "Japonia"
+        ]
+      },
+      {
+        "word": "Pikachu",
+        "hints": [
+          "Żółty",
+          "Błyskawica",
+          "Pokemon"
+        ]
+      },
+      {
+        "word": "Mario",
+        "hints": [
+          "Hydraulik",
+          "Wąsy",
+          "Grzybki"
+        ]
+      },
+      {
+        "word": "Sonic",
+        "hints": [
+          "Jeż",
+          "Szybki",
+          "Niebieski"
+        ]
+      },
+      {
+        "word": "Pac-Man",
+        "hints": [
+          "Kropki",
+          "Duchy",
+          "Labirynt"
+        ]
+      },
+      {
+        "word": "Smok Wawelski",
+        "hints": [
+          "Kraków",
+          "Ogień",
+          "Szewczyk"
+        ]
+      },
+      {
+        "word": "Baba Jaga",
+        "hints": [
+          "Chatka",
+          "Las",
+          "Czarownica"
+        ]
+      },
+      {
+        "word": "Krasnoludki",
+        "hints": [
+          "Czapki",
+          "Kopalnia",
+          "Siedmiu"
+        ]
+      },
+      {
+        "word": "Calineczka",
+        "hints": [
+          "Malutka",
+          "Kwiat",
+          "Dziewczynka"
+        ]
+      },
+      {
+        "word": "Jaś i Małgosia",
+        "hints": [
+          "Piernikowa chatka",
+          "Las",
+          "Rodzeństwo"
+        ]
+      },
+      {
+        "word": "Czerwony Kapturek",
+        "hints": [
+          "Wilk",
+          "Babcia",
+          "Koszyk"
+        ]
+      },
+      {
+        "word": "Trzy świnki",
+        "hints": [
+          "Domki",
+          "Wilk",
+          "Dmuchanie"
+        ]
+      },
+      {
+        "word": "Brzydkie kaczątko",
+        "hints": [
+          "Łabędź",
+          "Odrzucenie",
+          "Przemiana"
+        ]
+      },
+      {
+        "word": "Pippi Pończoszanka",
+        "hints": [
+          "Rude warkocze",
+          "Siła",
+          "Koń"
+        ]
+      },
+      {
+        "word": "Mikołajek",
+        "hints": [
+          "Francja",
+          "Szkoła",
+          "Koledzy"
+        ]
+      },
+      {
+        "word": "Gargamel",
+        "hints": [
+          "Czarodziej",
+          "Kot Klakier",
+          "Smerfy"
+        ]
+      },
+      {
+        "word": "Krecik",
+        "hints": [
+          "Kret",
+          "Czechy",
+          "Spodenki"
+        ]
+      },
+      {
+        "word": "Pingwiny z Madagaskaru",
+        "hints": [
+          "Szeregowy",
+          "Kowalski",
+          "Misja"
+        ]
+      },
+      {
+        "word": "Smerfetka",
+        "hints": [
+          "Smerf",
+          "Blondynka",
+          "Sukienka"
+        ]
+      },
+      {
+        "word": "Ben 10",
+        "hints": [
+          "Zegarek",
+          "Kosmici",
+          "Przemiany"
+        ]
+      },
+      {
+        "word": "Atomówki",
+        "hints": [
+          "Dziewczynki",
+          "Supermoce",
+          "Profesor"
+        ]
+      },
+      {
+        "word": "Szczerbatek",
+        "hints": [
+          "Smok",
+          "Wiking",
+          "Czarny"
+        ]
+      },
+      {
+        "word": "Sid",
+        "hints": [
+          "Leniwiec",
+          "Gaduła",
+          "Lodowiec"
+        ]
+      },
+      {
+        "word": "Mamut Maniek",
+        "hints": [
+          "Trąba",
+          "Kły",
+          "Epoka lodowcowa"
+        ]
+      },
+      {
+        "word": "Scrat",
+        "hints": [
+          "Wiewiórka",
+          "Żołądź",
+          "Pech"
+        ]
+      },
+      {
+        "word": "Mike Wazowski",
+        "hints": [
+          "Jedno oko",
+          "Zielony",
+          "Potwór"
+        ]
+      },
+      {
+        "word": "Stitch",
+        "hints": [
+          "Niebieski",
+          "Kosmita",
+          "Hawaje"
+        ]
+      },
+      {
+        "word": "Miś Paddington",
+        "hints": [
+          "Marmolada",
+          "Kapelusz",
+          "Londyn"
+        ]
+      },
+      {
+        "word": "Myszka Minnie",
+        "hints": [
+          "Kokarda",
+          "Kropki",
+          "Disney"
+        ]
+      },
+      {
+        "word": "Goofy",
+        "hints": [
+          "Pies",
+          "Niezdarny",
+          "Disney"
+        ]
+      },
+      {
+        "word": "Asterix",
+        "hints": [
+          "Galowie",
+          "Wąsy",
+          "Magiczny napój"
+        ]
+      },
+      {
+        "word": "Obelix",
+        "hints": [
+          "Menhir",
+          "Dziki",
+          "Gruby"
+        ]
+      },
+      {
+        "word": "Lucky Luke",
+        "hints": [
+          "Kowboj",
+          "Szybszy niż cień",
+          "Koń"
+        ]
+      },
+      {
+        "word": "Kajko i Kokosz",
+        "hints": [
+          "Wojowie",
+          "Mirmiłowo",
+          "Komiks"
+        ]
+      },
+      {
+        "word": "Tytus, Romek i A'Tomek",
+        "hints": [
+          "Szympans",
+          "Komiks",
+          "Wehikuły"
+        ]
+      },
+      {
+        "word": "Fineasz i Ferb",
+        "hints": [
+          "Wakacje",
+          "Wynalazki",
+          "Dziobak"
+        ]
+      },
+      {
+        "word": "Johnny Bravo",
+        "hints": [
+          "Mięśnie",
+          "Fryzura",
+          "Okulary"
+        ]
+      },
+      {
+        "word": "Rumcajs",
+        "hints": [
+          "Rozbójnik",
+          "Las",
+          "Broda"
         ]
       }
     ]

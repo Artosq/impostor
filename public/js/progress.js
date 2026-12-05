@@ -120,7 +120,7 @@
             host: Boolean(ctx.host),
             players: result.players.length,
             playerNames: result.players.filter(p => p.id !== myId).map(p => p.name),
-            votedImpostor: impostorVoters.has(myId),
+            votedImpostor: !impostorIds.has(myId) && impostorVoters.has(myId),   // tylko głos gracza (impostor głosujący na wspólnika się nie liczy)
             votesAgainstMe: me.votes || 0,
             unanimous: innocent.length >= 2 && innocent.every(p => impostorVoters.has(p.id)),
             guess,

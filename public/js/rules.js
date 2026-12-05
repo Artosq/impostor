@@ -1,95 +1,95 @@
-// ZASADY GRY W 3 OBRAZKACH: okno otwiera się samo przy pierwszej wizycie,
-// a potem po kliknięciu znaku zapytania w rogu menu. Obrazki to proste SVG rysowane tutaj.
+// ZASADY GRY W 5 SCENKACH: okno otwiera się samo przy pierwszej wizycie,
+// a potem po kliknięciu znaku zapytania w rogu menu. Scenki to małe kopie ekranów gry z prawdziwymi botami
+// (awatary z serwera) i animacjami CSS (style.css, "JAK GRAĆ: scenki"). Resztę tłumaczą podpowiedzi w miejscu (hints.js).
 
 const RULES_SEEN_KEY = 'rulesSeen';
 const RULES_CLOSE_MS = 250;     // długość animacji wyjścia okna (style.css)
 
-// ===== rysowanie =====
-const RULE_INK = '#000';
+// Boty samouczka (części z katalogu bottts: oczy / buzia / wzór / tło)
+const TUTORIAL_BOTS = {
+    kuba: { name: 'Kuba', eyes: 'happy', mouth: 'smile01', pattern: 'dots', background: '2196f3' },
+    ola: { name: 'Ola', eyes: 'wink', mouth: 'grin', pattern: '-', background: 'ffc107' },
+    zosia: { name: 'Zosia', eyes: 'bulging', mouth: 'smile02', pattern: 'stripes', background: 'e91e63' },
+    adam: { name: 'Adam', eyes: 'sus', mouth: 'smirk', pattern: 'camo01', background: '9c27b0' }      // impostor
+};
+const TUTORIAL_WORD = 'Toster';
 
-// Głowa bota jak w awatarach: kolorowy kafelek z oczami i buzią
-function ruleBot(x, y, size, color, { eyes = 'round', mouth = 'smile' } = {}) {
-    const s = size / 40;
-    const at = (px, py) => `${x + px * s} ${y + py * s}`;
-    const eye = ex => {
-        if (eyes === 'shifty') return `<rect x="${x + (ex - 4) * s}" y="${y + 14 * s}" width="${8 * s}" height="${4 * s}" rx="${2 * s}" fill="${RULE_INK}"/>`;
-        if (eyes === 'x') return `<path d="M${at(ex - 3, 13)}L${at(ex + 3, 19)}M${at(ex + 3, 13)}L${at(ex - 3, 19)}" stroke="${RULE_INK}" stroke-width="${2.2 * s}" stroke-linecap="round"/>`;
-        return `<circle cx="${x + ex * s}" cy="${y + 16 * s}" r="${4 * s}" fill="white"/><circle cx="${x + (ex + 1) * s}" cy="${y + 16.5 * s}" r="${2 * s}" fill="${RULE_INK}"/>`;
-    };
-    const mouths = {
-        smile: `<path d="M${at(13, 27)}Q${at(20, 32)} ${at(27, 27)}" fill="none" stroke="${RULE_INK}" stroke-width="${2.4 * s}" stroke-linecap="round"/>`,
-        flat: `<path d="M${at(14, 28)}H${x + 26 * s}" stroke="${RULE_INK}" stroke-width="${2.4 * s}" stroke-linecap="round"/>`,
-        open: `<ellipse cx="${x + 20 * s}" cy="${y + 28 * s}" rx="${4 * s}" ry="${3 * s}" fill="${RULE_INK}"/>`
-    };
-    return `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="${6 * s}" fill="${color}" stroke="${RULE_INK}" stroke-width="${3 * s}"/>`
-        + eye(13) + eye(27) + mouths[mouth];
+const tuBotUrl = (id, state) => {
+    const { eyes, mouth, pattern, background } = TUTORIAL_BOTS[id];
+    return avatarUrl({ style: 'bottts', eyes, mouth, pattern, background }, state);
+};
+const tuImg = (id, cls = 'tu-face', state) => `<img class="${cls}" src="${tuBotUrl(id, state)}" alt="" draggable="false">`;
+const tuBot = (id, { delay = 0, extra = '', cls = '' } = {}) =>
+    `<div class="tu-bot ${cls}" style="--d:${delay}s">${extra}${tuImg(id)}<span class="tu-name">${TUTORIAL_BOTS[id].name}</span></div>`;
+
+// mała karta "Akta" jak w grze (rc-D): zakryta, palec przytrzymuje, zasłona znika
+function tuCard({ role, color, icon, label, word, note = '', delay = 0 }) {
+    return `<div class="tu-card" style="--role:${color};--d:${delay}s">`
+        + `<span class="tu-card-tab">Akta</span>`
+        + `<div class="tu-card-sheet">`
+        + `<div class="tu-card-head"><span class="tu-card-icon">${GameIcons.svg(icon)}</span><div><p class="tu-label">Twoja rola</p><p class="tu-card-role">${role}</p></div></div>`
+        + `<p class="tu-label">${label}</p><p class="tu-card-word">${word}</p>${note ? `<p class="tu-card-note">${note}</p>` : ''}`
+        + `</div>`
+        + `<div class="tu-card-cover"><span class="tu-stamp">Ściśle tajne</span><span class="tu-cover-text">Przytrzymaj</span></div>`
+        + `<span class="tu-touch"></span>`
+        + `</div>`;
 }
 
-const ruleText = (x, y, value, { size = 12, color = 'white', anchor = 'middle' } = {}) =>
-    `<text x="${x}" y="${y}" font-family="Silkscreen, sans-serif" font-size="${size}" fill="${color}" text-anchor="${anchor}">${value}</text>`;
-
-// Telefon z kartą roli
-function rulePhone(x, color, botColor, word, opts) {
-    return `<rect x="${x}" y="18" width="78" height="138" rx="12" fill="#161616" stroke="${color}" stroke-width="4"/>`
-        + `<rect x="${x + 28}" y="26" width="22" height="4" rx="2" fill="#333"/>`
-        + ruleBot(x + 19, 44, 40, botColor, opts)
-        + ruleText(x + 39, 112, word, { size: word.length > 6 ? 10 : 13, color })
-        + (word === '???' ? ruleText(x + 39, 132, 'podp: ser', { size: 8, color: '#999' }) : ruleText(x + 39, 132, 'hasło', { size: 8, color: '#999' }));
-}
-
-function ruleBubble(x, y, w, value, color = 'white', tail = 'left') {
-    const tx = tail === 'left' ? x + 14 : x + w - 14;
-    return `<rect x="${x}" y="${y}" width="${w}" height="26" rx="8" fill="${color}" stroke="${RULE_INK}" stroke-width="2.5"/>`
-        + `<path d="M${tx - 6} ${y + 24}L${tx} ${y + 34}L${tx + 6} ${y + 24}Z" fill="${color}" stroke="${RULE_INK}" stroke-width="2.5" stroke-linejoin="round"/>`
-        + `<rect x="${tx - 5}" y="${y + 21}" width="10" height="4" fill="${color}"/>`
-        + ruleText(x + w / 2, y + 17, value, { size: 9, color: '#141414' });
-}
-
-const ruleSvg = inner => `<svg viewBox="0 0 300 175" xmlns="http://www.w3.org/2000/svg" role="img">${inner}</svg>`;
+const tuBubble = (text, delay, cls = '') => `<span class="tu-bubble ${cls}" style="--d:${delay}s">${text}</span>`;
 
 const RULES = [
     {
-        title: 'Każdy dostaje hasło',
-        text: 'Wszyscy widzą to samo hasło. <b class="rules-red">Impostor</b> go nie zna - ma tylko kategorię i małą podpowiedź. W trybie Pytania impostor dostaje inne pytanie i nawet o tym nie wie.',
-        art: ruleSvg(
-            rulePhone(14, '#2ecc71', '#3498db', 'PIZZA')
-            + rulePhone(111, '#e74c3c', '#9b59b6', '???', { eyes: 'shifty', mouth: 'flat' })
-            + rulePhone(208, '#2ecc71', '#f1c40f', 'PIZZA')
-        )
+        title: 'Zbierzcie się',
+        text: 'Każdy gra na <b>swoim telefonie</b>. Jedna osoba zakłada pokój, reszta wpisuje jego kod albo otwiera link.',
+        art: () => `<div class="tu-scene tu-s1">`
+            + `<div class="tu-code">Kod pokoju: <span>6547</span></div>`
+            + `<div class="tu-row">`
+            + tuBot('kuba', { cls: 'tu-host', extra: `<span class="tu-crown">${GameIcons.svg('host')}</span>` })
+            + tuBot('ola', { delay: 0.5, cls: 'tu-join' })
+            + tuBot('zosia', { delay: 1.0, cls: 'tu-join' })
+            + tuBot('adam', { delay: 1.5, cls: 'tu-join' })
+            + `</div></div>`
     },
     {
-        title: 'Mówcie na żywo',
-        text: 'Po kolei rzućcie skojarzenie z hasłem - tak, żeby swoi wiedzieli, że je znacie, ale impostor się nie domyślił. Gra wskaże, kto zaczyna. <b class="rules-red">Impostor</b> blefuje.',
-        art: ruleSvg(
-            ruleBot(22, 110, 50, '#3498db') + ruleBubble(8, 62, 86, 'Okrągła!')
-            + ruleBot(125, 110, 50, '#9b59b6', { eyes: 'shifty', mouth: 'open' }) + ruleBubble(104, 22, 92, 'Eee... pyszna?', '#ffd6d1')
-            + `<path d="M182 112q4 7 0 10q-4-3 0-10z" fill="#4fb3ff" stroke="${RULE_INK}" stroke-width="1.5"/>`
-            + ruleBot(228, 110, 50, '#f1c40f') + ruleBubble(206, 62, 86, 'Z serem', 'white', 'right')
-        )
+        title: 'Sprawdź kartę',
+        text: 'Przytrzymaj kartę, żeby zobaczyć hasło. <b class="rules-red">Impostor</b> go nie zna - widzi tylko kategorię i podpowiedź. Nie pokazuj nikomu ekranu!',
+        art: () => `<div class="tu-scene tu-s2">`
+            + tuCard({ role: 'Gracz', color: '#2ecc71', icon: 'clean', label: 'Hasło', word: TUTORIAL_WORD })
+            + tuCard({ role: 'Impostor', color: '#e74c3c', icon: 'bluffer', label: 'Podpowiedź', word: 'Kuchnia', note: 'Nie daj się złapać', delay: 2.5 })
+            + `</div>`
     },
     {
-        title: 'Złapcie impostora',
+        title: 'Mówcie po kolei',
+        text: 'Każdy mówi na głos <b>jedno skojarzenie</b> z hasłem. Nie za proste, bo <b class="rules-red">impostor</b> podsłuchuje i blefuje. Gra wskaże, kto zaczyna.',
+        art: () => `<div class="tu-scene tu-s3">`
+            + `<div class="tu-row tu-talk">`
+            + `<div class="tu-speaker">${tuBubble('Chleb', 0)}${tuBot('kuba')}</div>`
+            + `<div class="tu-speaker">${tuBubble('Rano', 1.1)}${tuBot('ola')}</div>`
+            + `<div class="tu-speaker tu-liar">${tuBubble('Eee... ciepły?', 2.2, 'tu-bubble-sus')}<span class="tu-sweat" style="--d:2.2s"></span>${tuBot('adam')}</div>`
+            + `<div class="tu-speaker">${tuBubble('Kabel', 3.3)}${tuBot('zosia')}</div>`
+            + `</div></div>`
+    },
+    {
+        title: 'Głosujcie',
         text: 'Host otwiera głosowanie i każdy wskazuje podejrzanego. Wyrzucicie <b class="rules-red">impostora</b> - wygrywacie. Ukryje się - wygrywa on.',
-        art: ruleSvg(
-            ruleBot(20, 98, 46, '#3498db') + ruleBot(234, 98, 46, '#f1c40f')
-            + `<path d="M70 118Q110 92 116 102" fill="none" stroke="#e74c3c" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 7"/>`
-            + `<path d="M230 118Q190 92 184 102" fill="none" stroke="#e74c3c" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 7"/>`
-            + `<rect x="114" y="52" width="72" height="72" rx="12" fill="none" stroke="#e74c3c" stroke-width="4" opacity="0.6"/>`
-            + ruleBot(122, 60, 56, '#9b59b6', { eyes: 'x', mouth: 'open' })
-            + ruleText(150, 148, 'IMPOSTOR!', { size: 14, color: '#e74c3c' })
-            + `<rect x="128" y="20" width="44" height="22" rx="6" fill="#e74c3c" stroke="${RULE_INK}" stroke-width="2.5"/>` + ruleText(150, 36, '2 głosy', { size: 8 })
-        )
+        art: () => `<div class="tu-scene tu-s4">`
+            + `<div class="tu-vote-title">Kto jest impostorem?</div>`
+            + `<div class="tu-vote-grid">`
+            + ['kuba', 'ola', 'adam', 'zosia'].map(id => `<div class="tu-tile${id === 'adam' ? ' tu-tile-imp' : ''}">${tuImg(id, 'tu-tile-face')}${id === 'adam' ? tuImg(id, 'tu-tile-face tu-tile-kicked', 'kicked') : ''}<span class="tu-tile-name">${TUTORIAL_BOTS[id].name}</span>`
+                + (id === 'adam' ? `<span class="tu-votes"><i style="--d:.6s"></i><i style="--d:1.1s"></i><i style="--d:1.6s"></i></span><span class="tu-caught">Impostor!</span>` : id === 'ola' ? `<span class="tu-votes"><i style="--d:2.1s"></i></span>` : '')
+                + `</div>`).join('')
+            + `</div></div>`
     },
     {
-        title: 'Role specjalne',
-        text: 'Host może je włączyć w <b>Ustawieniach gry</b> - wszyscy wiedzą, które są w grze, ale nie kto je ma. <b>Wspólnik</b> wie, kto jest impostorem i gra z nim. <b>Błazen</b> wygrywa, gdy go wyrzucą. <b>Detektyw</b> zna jedną niewinną osobę. <b>Podmieniec</b> ma inne hasło i nawet o tym nie wie.',
-        art: ruleSvg(
-            ruleBot(14, 70, 52, '#8e44ad', { eyes: 'shifty', mouth: 'flat' }) + ruleText(40, 146, 'WSPÓLNIK', { size: 9, color: '#c08be0' })
-            + ruleBot(86, 70, 52, '#f1c40f', { mouth: 'open' }) + ruleText(112, 146, 'BŁAZEN', { size: 9, color: '#f1c40f' })
-            + ruleBot(158, 70, 52, '#3498db') + ruleText(184, 146, 'DETEKTYW', { size: 9, color: '#5dade2' })
-            + ruleBot(230, 70, 52, '#2ecc71', { mouth: 'flat' }) + ruleText(256, 146, 'PODMIENIEC', { size: 8, color: '#58d68d' })
-            + ruleText(256, 58, '?', { size: 22, color: '#2ecc71' }) + ruleText(112, 58, 'HA!', { size: 14, color: '#f1c40f' })
-        )
+        title: 'Ostatnia szansa',
+        text: 'W trakcie głosowania <b class="rules-red">impostor</b> może raz zgadnąć hasło. Trafi - wygrywa. Pomyli się - przegrywa.',
+        art: () => `<div class="tu-scene tu-s5">`
+            + `<div class="tu-guesser">${tuImg('adam', 'tu-face tu-face-big')}<span class="tu-guess-icon">${GameIcons.svg('lastChance')}</span></div>`
+            + `<div class="tu-guess">`
+            + `<p class="tu-label">Hasło to...</p>`
+            + `<div class="tu-input"><span class="tu-typed">${TUTORIAL_WORD.toUpperCase()}</span><span class="tu-caret"></span></div>`
+            + `<div class="tu-verdict">Trafione!</div>`
+            + `</div></div>`
     }
 ];
 
@@ -100,8 +100,8 @@ let rulesTouchX = null;
 function renderRulesSlide() {
     const rule = RULES[rulesSlide];
     const slide = byId('rules-slide');
-    slide.innerHTML = `<div class="rules-art">${rule.art}</div>`
-        + `<div class="rules-step">${rulesSlide + 1} / ${RULES.length}</div>`
+    // scenka rysowana przy pokazaniu - boty biorą aktualną wersję awatarów z katalogu
+    slide.innerHTML = `<div class="rules-art">${rule.art()}</div>`
         + `<div class="rules-heading">${rule.title}</div>`
         + `<p class="rules-text">${rule.text}</p>`;
     slide.classList.remove('rules-enter');
@@ -113,7 +113,8 @@ function renderRulesSlide() {
         dot.onclick = () => { rulesSlide = index; renderRulesSlide(); };
         return dot;
     }));
-    byId('rules-prev').classList.toggle('invisible', rulesSlide === 0);
+    // na pierwszej scence zamiast "Wstecz" jest "Pomiń"
+    byId('rules-prev').textContent = rulesSlide === 0 ? 'Pomiń' : 'Wstecz';
     byId('rules-next').textContent = rulesSlide === RULES.length - 1 ? 'Gramy!' : 'Dalej';
 }
 
@@ -139,7 +140,7 @@ function closeRules() {
 function changeRulesSlide(step) {
     const next = rulesSlide + step;
     if (next >= RULES.length) return closeRules();
-    if (next < 0) return;
+    if (next < 0) return closeRules();      // "Pomiń" na pierwszej scence
     rulesSlide = next;
     renderRulesSlide();
 }
